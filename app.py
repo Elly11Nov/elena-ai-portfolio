@@ -1,4 +1,5 @@
 import os
+import time
 import streamlit as st
 from google import genai
 from google.genai import types
@@ -14,7 +15,7 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------
-# Executive Light Theme with Sleek Animated Wave / Constellation Graphic
+# Executive Light Theme
 # ---------------------------------------------------------
 st.markdown("""<style>
 /* Main App Light Canvas */
@@ -34,49 +35,6 @@ st.markdown("""<style>
     margin-bottom: 1.8rem;
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
     position: relative;
-    overflow: hidden; /* Clips animations cleanly to card boundaries */
-}
-
-.hero-card-content {
-    position: relative;
-    z-index: 2;
-    max-width: 820px;
-}
-
-/* Sleek Animated Background Graphic inside Hero Card */
-@keyframes sleekFloat {
-    0% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
-    50% { transform: translateY(-12px) rotate(2deg); opacity: 0.85; }
-    100% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
-}
-
-@keyframes pulseGlow {
-    0%, 100% { opacity: 0.3; transform: scale(0.98); }
-    50% { opacity: 0.65; transform: scale(1.03); }
-}
-
-.hero-graphic-accent {
-    position: absolute;
-    top: -30px;
-    right: -20px;
-    width: 420px;
-    height: 120%;
-    z-index: 1;
-    pointer-events: none;
-    animation: sleekFloat 12s ease-in-out infinite;
-}
-
-.hero-glow-ring {
-    position: absolute;
-    top: -40px;
-    right: 40px;
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(2, 132, 199, 0.03) 65%, transparent 100%);
-    z-index: 1;
-    pointer-events: none;
-    animation: pulseGlow 8s ease-in-out infinite;
 }
 
 .hero-name {
@@ -98,6 +56,7 @@ st.markdown("""<style>
     font-size: 0.98rem;
     color: #475569;
     line-height: 1.6;
+    max-width: 850px;
 }
 
 /* Badges Styling */
@@ -177,52 +136,23 @@ with st.sidebar:
         st.rerun()
 
 # ---------------------------------------------------------
-# Header Hero Card with Animated Tech Wave Accent
+# Header Hero Card
 # ---------------------------------------------------------
 st.markdown("""
     <div class="hero-card">
-        <div class="hero-glow-ring"></div>
-        <div class="hero-graphic-accent">
-            <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
-                <defs>
-                    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#0284C7" stop-opacity="0.22"/>
-                        <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.12"/>
-                        <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.02"/>
-                    </linearGradient>
-                    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#0284C7" stop-opacity="0.45"/>
-                        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.1"/>
-                    </linearGradient>
-                </defs>
-                <!-- Sleek Flowing Geometric Mesh Wave -->
-                <path d="M 40,120 Q 140,40 240,110 T 360,90 L 360,240 L 40,240 Z" fill="url(#waveGrad)"/>
-                <path d="M 20,150 Q 120,80 220,140 T 360,120" stroke="url(#lineGrad)" stroke-width="1.8" fill="none"/>
-                <path d="M 60,90 Q 160,20 260,80 T 360,60" stroke="#0284C7" stroke-width="1" stroke-dasharray="4 4" fill="none" opacity="0.35"/>
-                <!-- Interconnecting Nodes -->
-                <circle cx="140" cy="78" r="4.5" fill="#0284C7"/>
-                <circle cx="240" cy="110" r="4" fill="#38BDF8"/>
-                <circle cx="220" cy="140" r="3.5" fill="#06B6D4"/>
-                <circle cx="260" cy="80" r="4.5" fill="#0284C7"/>
-                <line x1="140" y1="78" x2="260" y2="80" stroke="#38BDF8" stroke-width="0.8" opacity="0.4"/>
-                <line x1="240" y1="110" x2="220" y2="140" stroke="#0284C7" stroke-width="0.8" opacity="0.4"/>
-            </svg>
+        <div class="hero-name">Maria-Elena Amandola</div>
+        <div class="hero-tagline">AI Digital Twin — Senior Technical Writer & CPRE Requirements Engineer</div>
+        <div class="hero-desc">
+            Welcome! I am an interactive AI representative trained strictly on Maria-Elena's verified resume and portfolio. 
+            Ask me about her experience leading Docs-as-Code pipelines, specifying REST APIs, authoring CPRE requirements, or delivering technical documentation for enterprise clients in Pharma, FinTech, and GovTech.
         </div>
-        <div class="hero-card-content">
-            <div class="hero-name">Maria-Elena Amandola</div>
-            <div class="hero-tagline">AI Digital Twin — Senior Technical Writer & CPRE Requirements Engineer</div>
-            <div class="hero-desc">
-                Welcome! I am an interactive AI representative trained strictly on Maria-Elena's verified resume and portfolio. 
-                Ask me about her experience leading Docs-as-Code pipelines, specifying REST APIs, authoring CPRE requirements, or delivering technical documentation for enterprise clients in Pharma, FinTech, and GovTech.
-            </div>
-            <div class="badge-container">
-                <span class="badge">Docs-as-Code</span>
-                <span class="badge">REST APIs & OpenAPI</span>
-                <span class="badge">CPRE Certified (IREB)</span>
-                <span class="badge">DITA / XML</span>
-                <span class="badge">Agile & Business Analysis</span>
-                <span class="badge">xMBA Applied AI</span>
-            </div>
+        <div class="badge-container">
+            <span class="badge">Docs-as-Code</span>
+            <span class="badge">REST APIs & OpenAPI</span>
+            <span class="badge">CPRE Certified (IREB)</span>
+            <span class="badge">DITA / XML</span>
+            <span class="badge">Agile & Business Analysis</span>
+            <span class="badge">xMBA Applied AI</span>
         </div>
     </div>
 """, unsafe_allow_html=True)
@@ -317,7 +247,46 @@ for msg in st.session_state.messages:
         st.markdown(msg["content"])
 
 # ---------------------------------------------------------
-# Chat Input & Robust API Error Handling (with Model Fallback)
+# Resilient Generation Function (Retry on 503 + Valid Fallbacks)
+# ---------------------------------------------------------
+def generate_response_with_retry(client, prompt, system_instruction):
+    # Standard active supported Gemini models in Google GenAI SDK
+    candidate_models = ["gemini-2.5-flash", "gemini-1.5-flash", "gemini-2.5-pro"]
+    
+    last_exception = None
+    for model_name in candidate_models:
+        # Up to 3 retries per model with backoff if experiencing 503/429 high demand
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_instruction,
+                        temperature=0.2,
+                    )
+                )
+                if response and response.text:
+                    return response.text
+            except Exception as e:
+                last_exception = e
+                err_str = str(e).lower()
+                # If 503 (Unavailable / Overloaded) or 429 (Rate limit), wait 1 sec and retry
+                if "503" in err_str or "unavailable" in err_str or "overloaded" in err_str or "429" in err_str:
+                    time.sleep(1.2)
+                    continue
+                # If 404 (Not Found / Model deprecated), break inner loop immediately to try next candidate model
+                elif "404" in err_str or "not_found" in err_str:
+                    break
+                else:
+                    time.sleep(1.0)
+                    continue
+    
+    # If all candidate models and retries failed, raise the last exception
+    raise last_exception or Exception("Unable to contact Gemini API service. Please try again.")
+
+# ---------------------------------------------------------
+# Chat Input & Response Handling
 # ---------------------------------------------------------
 if prompt := st.chat_input("Ask anything about Elena's technical stack, project history, or methodology..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
@@ -327,29 +296,10 @@ if prompt := st.chat_input("Ask anything about Elena's technical stack, project 
     with st.chat_message("assistant"):
         response_placeholder = st.empty()
         with st.spinner("Analyzing profile background..."):
-            # Fallback models in case primary model hits 503 high demand spike
-            candidate_models = ["gemini-2.5-flash", "gemini-1.5-flash", "gemini-2.0-flash"]
-            success = False
-            last_error = None
-            
-            for model_name in candidate_models:
-                try:
-                    response = client.models.generate_content(
-                        model=model_name,
-                        contents=prompt,
-                        config=types.GenerateContentConfig(
-                            system_instruction=SYSTEM_INSTRUCTION,
-                            temperature=0.2,
-                        )
-                    )
-                    if response and response.text:
-                        response_placeholder.markdown(response.text)
-                        st.session_state.messages.append({"role": "assistant", "content": response.text})
-                        success = True
-                        break
-                except Exception as e:
-                    last_error = e
-                    continue
-            
-            if not success:
-                st.error(f"⚠️ **Gemini API Error:** Service is currently overloaded (503). Please try sending your question again in a moment. ({last_error})")
+            try:
+                answer_text = generate_response_with_retry(client, prompt, SYSTEM_INSTRUCTION)
+                response_placeholder.markdown(answer_text)
+                st.session_state.messages.append({"role": "assistant", "content": answer_text})
+            except Exception as e:
+                st.error("⚠️ **Google Gemini API is currently experiencing peak server demand.** Please wait 5 seconds and press Enter to retry your question.")
+                st.caption(f"Technical error detail: {e}")
