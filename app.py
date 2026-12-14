@@ -15,7 +15,7 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------
-# Clean Executive UI Styling (No Heavy Background Animations)
+# Clean Executive UI Styling
 # ---------------------------------------------------------
 st.markdown("""<style>
 .stApp {
@@ -120,7 +120,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ---------------------------------------------------------
-# System Instruction
+# System Instruction (Strictly Grounded Knowledge)
 # ---------------------------------------------------------
 SYSTEM_INSTRUCTION = """
 You are the official interactive AI Digital Twin for Maria-Elena Amandola, a Senior Technical Writer, Information Designer, and CPRE-Certified Requirements Engineer based in Basel, Switzerland.
@@ -212,7 +212,9 @@ for msg in st.session_state.messages:
         st.markdown(msg["content"])
 
 def query_gemini(client, prompt, system_instruction):
-    models_to_try = ["gemini-2.5-flash", "gemini-1.5-flash"]
+    # Active Gemini models in the google-genai SDK
+    models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash-latest"]
+    
     last_err = None
     for model_name in models_to_try:
         try:
@@ -228,9 +230,14 @@ def query_gemini(client, prompt, system_instruction):
                 return response.text
         except Exception as e:
             last_err = e
+            err_text = str(e).lower()
+            # Skip 404 deprecated endpoints and move directly to next valid model
+            if "404" in err_text or "not_found" in err_text or "not found" in err_text:
+                continue
             time.sleep(0.5)
             continue
-    raise last_err or Exception("Service unavailable.")
+            
+    raise last_err or Exception("All model endpoints returned errors.")
 
 if prompt := st.chat_input("Ask anything about Elena's technical stack, project history, or methodology..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
@@ -238,11 +245,11 @@ if prompt := st.chat_input("Ask anything about Elena's technical stack, project 
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
+        with st.spinner("Analyzing profile background..."):
             try:
                 answer = query_gemini(client, prompt, SYSTEM_INSTRUCTION)
                 st.markdown(answer)
                 st.session_state.messages.append({"role": "assistant", "content": answer})
             except Exception as e:
                 st.error("⚠️ Connection busy. Please try asking again in a moment.")
-                st.caption(f"Detail: {e}")
+                st.caption(f"Error details: {e}")
