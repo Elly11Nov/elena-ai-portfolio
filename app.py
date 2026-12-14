@@ -337,48 +337,30 @@ with st.sidebar:
         st.session_state.pending_prompt = None
         st.rerun()
 
+
 # =========================================================
-# 7. HERO HEADER
+# 7. HERO HEADER - ORIGINAL CUSTOM DESIGN
 # =========================================================
 
-hero_html = textwrap.dedent("""
+st.markdown("""
 <div class="hero-card">
-    <div class="hero-name">Maria-Elena Amandola</div>
-
-    <div class="hero-tagline">
-        AI Digital Twin — Senior Technical Writer
-        &amp; CPRE Requirements Engineer
-    </div>
-
-    <div class="hero-desc">
-        Welcome! I am an interactive AI representative
-        trained strictly on Maria-Elena's verified resume
-        and portfolio.
-        <br><br>
-        Ask me about her experience leading Docs-as-Code
-        pipelines, specifying REST APIs, authoring CPRE
-        requirements, or delivering technical documentation
-        for enterprise clients in Pharma, FinTech, and GovTech.
-    </div>
-
-    <div class="badge-container">
-        <span class="badge">Docs-as-Code</span>
-        <span class="badge">REST APIs &amp; OpenAPI</span>
-        <span class="badge">CPRE Certified (IREB)</span>
-        <span class="badge">DITA / XML</span>
-        <span class="badge">Agile &amp; Business Analysis</span>
-        <span class="badge">xMBA Applied AI</span>
-    </div>
+  <div class="hero-name">Maria-Elena Amandola</div>
+  <div class="hero-tagline">AI Digital Twin — Senior Technical Writer &amp; CPRE Requirements Engineer</div>
+  <div class="hero-desc">
+    Welcome! I am an interactive AI representative trained strictly on Maria-Elena's verified resume and portfolio.
+    <br><br>
+    Ask me about her experience leading Docs-as-Code pipelines, specifying REST APIs, authoring CPRE requirements, or delivering technical documentation for enterprise clients in Pharma, FinTech, and GovTech.
+  </div>
+  <div class="badge-container">
+    <span class="badge">Docs-as-Code</span>
+    <span class="badge">REST APIs &amp; OpenAPI</span>
+    <span class="badge">CPRE Certified (IREB)</span>
+    <span class="badge">DITA / XML</span>
+    <span class="badge">Agile &amp; Business Analysis</span>
+    <span class="badge">xMBA Applied AI</span>
+  </div>
 </div>
-""")
-
-st.markdown(hero_html, unsafe_allow_html=True)
-
-
-
-
-
-
+""", unsafe_allow_html=True)
 
 
 # =========================================================
@@ -584,4 +566,3 @@ if user_prompt:
             # Remove unanswered user message so that
             # the conversation remains consistent.
             st.session_state.messages.pop()
-
