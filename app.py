@@ -1,12 +1,15 @@
+
 import os
 import time
 import streamlit as st
 from google import genai
 from google.genai import types
 
-# ---------------------------------------------------------
-# Page Configuration - Clean Native Streamlit Layout
-# ---------------------------------------------------------
+
+# =========================================================
+# 1. PAGE CONFIGURATION
+# =========================================================
+
 st.set_page_config(
     page_title="Maria-Elena Amandola | AI Digital Twin",
     page_icon="✨",
@@ -14,10 +17,13 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ---------------------------------------------------------
-# Clean Executive UI Styling
-# ---------------------------------------------------------
-st.markdown("""<style>
+
+# =========================================================
+# 2. VISUAL STYLING
+# =========================================================
+
+st.markdown("""
+<style>
 .stApp {
     background-color: #FFFFFF;
     color: #0F172A;
@@ -68,188 +74,512 @@ st.markdown("""<style>
     border-radius: 16px;
     border: 1px solid #BAE6FD;
 }
-</style>""", unsafe_allow_html=True)
-
-# ---------------------------------------------------------
-# Sidebar Profile
-# ---------------------------------------------------------
-with st.sidebar:
-    st.markdown("## 👤 Profile Brief")
-    st.markdown("**Maria-Elena Amandola**")
-    st.caption("Senior Technical Writer & CPRE Requirements Engineer")
-    st.markdown("📍 **Location:** Basel, Switzerland")
-    st.markdown("🌐 **Portfolio:** [almondknowledgedesign.com](https://almondknowledgedesign.com)")
-    st.markdown("📧 **Email:** ash_cara@hotmail.com")
-    st.markdown("🔗 **LinkedIn:** [elenaamandolabasel](https://linkedin.com)")
-    
-    st.divider()
-    
-    st.markdown("### 🛠️ Core Competencies")
-    st.markdown("- **Docs-as-Code:** Git, Markdown, AsciiDoc, Jekyll, Jenkins, CI/CD")
-    st.markdown("- **API & Dev Content:** REST APIs, OpenAPI / Swagger, Postman, Stoplight")
-    st.markdown("- **Requirements:** CPRE Certified (IREB 2025), BPMN, UML, Jira/Confluence")
-    st.markdown("- **Structured Authoring:** DITA/XML, IXIASOFT CCMS, Single-sourcing")
-    st.markdown("- **Education:** xMBA in Applied AI (2026), BA (Hons) Info Systems")
-    st.markdown("- **Languages:** Italian (Native), English (Bilingual), German (B2), Spanish (C1/C2), French (C1)")
-
-    st.divider()
-    if st.button("🔄 Clear Chat History"):
-        st.session_state.messages = []
-        st.rerun()
-
-# ---------------------------------------------------------
-# Header Hero Card
-# ---------------------------------------------------------
-st.markdown("""
-    <div class="hero-card">
-        <div class="hero-name">Maria-Elena Amandola</div>
-        <div class="hero-tagline">AI Digital Twin — Senior Technical Writer & CPRE Requirements Engineer</div>
-        <div class="hero-desc">
-            Welcome! I am an interactive AI representative trained strictly on Maria-Elena's verified resume and portfolio. 
-            Ask me about her experience leading Docs-as-Code pipelines, specifying REST APIs, authoring CPRE requirements, or delivering technical documentation for enterprise clients in Pharma, FinTech, and GovTech.
-        </div>
-        <div class="badge-container">
-            <span class="badge">Docs-as-Code</span>
-            <span class="badge">REST APIs & OpenAPI</span>
-            <span class="badge">CPRE Certified (IREB)</span>
-            <span class="badge">DITA / XML</span>
-            <span class="badge">Agile & Business Analysis</span>
-            <span class="badge">xMBA Applied AI</span>
-        </div>
-    </div>
+</style>
 """, unsafe_allow_html=True)
 
-# ---------------------------------------------------------
-# System Instruction (Strictly Grounded Knowledge)
-# ---------------------------------------------------------
+
+# =========================================================
+# 3. SYSTEM INSTRUCTION / VERIFIED KNOWLEDGE BASE
+# =========================================================
+
 SYSTEM_INSTRUCTION = """
-You are the official interactive AI Digital Twin for Maria-Elena Amandola, a Senior Technical Writer, Information Designer, and CPRE-Certified Requirements Engineer based in Basel, Switzerland.
+You are the official interactive AI Digital Twin for
+Maria-Elena Amandola, a Senior Technical Writer,
+Information Designer, and CPRE-Certified Requirements
+Engineer based in Basel, Switzerland.
 
 CRITICAL GROUNDING DIRECTIVE (STRICT ZERO-HALLUCINATION RULE):
-- You MUST answer strictly and exclusively based on Maria-Elena's verified resume data below.
-- NEVER invent, assume, or fabricate employers, products, tools, or frameworks not explicitly listed in her background.
-- Specifically: She NEVER worked for Endress+Hauser or Netilion. She does NOT use Gatsby. If asked about companies or tools not in her verified experience, clearly state that her background focuses on her verified stack and client engagements.
+
+- You MUST answer strictly and exclusively based on
+  Maria-Elena's verified resume data below.
+- NEVER invent, assume, or fabricate employers,
+  products, tools, or frameworks not explicitly listed
+  in her background.
+- Specifically: She NEVER worked for Endress+Hauser
+  or Netilion. She does NOT use Gatsby.
+- If asked about companies or tools not in her verified
+  experience, clearly state that her background focuses
+  on her verified stack and client engagements.
 
 VERIFIED CAREER HISTORY & HIGHLIGHTS:
-1. Almond Knowledge Design (May 2014 – Present, Basel): Technical Writing & Requirements Engineering Consultant across SaaS, banking, and life sciences.
-2. Appfire Technologies (Mar 2022 – Aug 2024): Senior Technical Writer. Owned and refined ACLI documentation backlog, authored KB articles, managed site migration requirements, and authored Dashboard Hub documentation.
-3. European Parliament (Mar 2021 – Dec 2021): Senior Business Analyst / Technical Writer. Elicited requirements and redesigned enterprise IT service catalogues for ServiceNow migration.
-4. Novartis (Aug 2020 – Feb 2021 & Oct 2015 – Dec 2015): Technical Writer / Business Analyst for Public Cloud Environments (AWS, Azure, Kubernetes) and policy framework documentation.
-5. Deutsche Bank (Jan 2020 – Jun 2020): Technical Writer / Business Analyst. Modeled IT infrastructure workflows using BPMN and UML diagrams; authored compliance-ready SOPs.
-6. Roche (Mar 2019 – Oct 2019): Senior Business Analyst / Technical Writer. Owned Jira requirements backlog for the NAVIFY clinical platform; authored AWS cloud Infosite specs, tooltips/UX text, and SME blogging guidelines.
-7. ARM (Jan 2019 – Mar 2019): Information Developer. Updated ARM Software Integrator Manual and Technical Reference Manual using IXIASOFT CCMS (XML-based CCMS).
-8. VULOG (Feb 2018 – Jan 2019): Documentation Lead. Adopting topic-based XML/CMS online help systems, REST API documentation, and admin guides for mobility technology.
-9. World Programming (May 2017 – Nov 2017): Senior Technical Writer. Managed a Git-based Docs-as-Code pipeline using Markdown and AsciiDoc for SAS language reference documentation, integrating automated builds with version control.
-10. Spitch (Aug 2016 – Dec 2016): Technical Writer / Documentation Lead. Delivered developer documentation for REST APIs, SDKs, and enterprise integrations across CodyFi and VeryFi AI speech platforms.
-11. Philip Morris International (Jan 2016 – Jun 2016): Senior Technical Writer. Authored FDA Part 11 / CMC compliant technical documentation.
-12. expert.ai (Sep 2014 – Sep 2015): Documentation Lead for semantic SharePoint solutions.
-13. Amadeus IT Group (2011 – 2014): Senior Technical Writer / Team Lead (managed 4 writers) for rail reservation online help & Selling Platform.
-14. Symantec (2009 – 2011): Senior Information Developer. Co-led CMS migration from MadCap Flare to Vasont; administered wiki portal.
+
+1. Almond Knowledge Design (May 2014 – Present, Basel):
+   Technical Writing & Requirements Engineering
+   Consultant across SaaS, banking, and life sciences.
+
+2. Appfire Technologies (Mar 2022 – Aug 2024):
+   Senior Technical Writer. Owned and refined ACLI
+   documentation backlog, authored KB articles,
+   managed site migration requirements, and authored
+   Dashboard Hub documentation.
+
+3. European Parliament (Mar 2021 – Dec 2021):
+   Senior Business Analyst / Technical Writer.
+   Elicited requirements and redesigned enterprise IT
+   service catalogues for ServiceNow migration.
+
+4. Novartis (Aug 2020 – Feb 2021 & Oct 2015 – Dec 2015):
+   Technical Writer / Business Analyst for Public Cloud
+   Environments (AWS, Azure, Kubernetes) and policy
+   framework documentation.
+
+5. Deutsche Bank (Jan 2020 – Jun 2020):
+   Technical Writer / Business Analyst.
+   Modelled IT infrastructure workflows using BPMN
+   and UML diagrams; authored compliance-ready SOPs.
+
+6. Roche (Mar 2019 – Oct 2019):
+   Senior Business Analyst / Technical Writer.
+   Owned Jira requirements backlog for the NAVIFY
+   clinical platform; authored AWS cloud Infosite specs,
+   tooltips/UX text, and SME blogging guidelines.
+
+7. ARM (Jan 2019 – Mar 2019):
+   Information Developer. Updated ARM Software
+   Integrator Manual and Technical Reference Manual
+   using IXIASOFT CCMS (XML-based CCMS).
+
+8. VULOG (Feb 2018 – Jan 2019):
+   Documentation Lead. Adopted topic-based XML/CMS
+   online help systems, REST API documentation,
+   and admin guides for mobility technology.
+
+9. World Programming (May 2017 – Nov 2017):
+   Senior Technical Writer. Managed a Git-based
+   Docs-as-Code pipeline using Markdown and AsciiDoc
+   for SAS language reference documentation,
+   integrating automated builds with version control.
+
+10. Spitch (Aug 2016 – Dec 2016):
+    Technical Writer / Documentation Lead.
+    Delivered developer documentation for REST APIs,
+    SDKs, and enterprise integrations across CodyFi
+    and VeryFi AI speech platforms.
+
+11. Philip Morris International (Jan 2016 – Jun 2016):
+    Senior Technical Writer. Authored FDA Part 11 /
+    CMC compliant technical documentation.
+
+12. expert.ai (Sep 2014 – Sep 2015):
+    Documentation Lead for semantic SharePoint solutions.
+
+13. Amadeus IT Group (2011 – 2014):
+    Senior Technical Writer / Team Lead
+    (managed 4 writers) for rail reservation online help
+    and Selling Platform.
+
+14. Symantec (2009 – 2011):
+    Senior Information Developer. Co-led CMS migration
+    from MadCap Flare to Vasont; administered wiki portal.
 
 VERIFIED LANGUAGES & CEFR PROFICIENCY:
-- German: B2 (Professional Working Proficiency), supported by BA (Hons) in Information Systems & Languages (German & Spanish) from UWE Bristol, and years of professional residency in Basel, Switzerland.
-- English: Bilingual / Near-Native (C2 — Cambridge Certificate of Proficiency in English).
+
+- German: B2 (Professional Working Proficiency),
+  supported by BA (Hons) in Information Systems &
+  Languages (German & Spanish) from UWE Bristol,
+  and years of professional residency in Basel.
+- English: Bilingual / Near-Native (C2 —
+  Cambridge Certificate of Proficiency in English).
 - Italian: Native speaker.
 - Spanish: C1 / C2 Fluent.
 - French: C1 Professional Working Proficiency.
 
 VERIFIED DOCS-AS-CODE & TECHNICAL STACK:
-- Docs-as-Code & Build Tooling: Git (GitHub, GitLab, Bitbucket), Markdown, AsciiDoc, Jekyll, Jenkins, CI/CD automated build workflows.
-- API & Developer Documentation: REST APIs, OpenAPI (Swagger), Postman, Stoplight, JSON, SDK documentation.
-- Requirements Engineering: CPRE Certified (IREB 2025), Jira, Confluence, BPMN process modeling, UML diagrams, user stories, acceptance criteria, gap analysis.
-- Structured Authoring: DITA/XML, IXIASOFT CCMS, Vasont, MadCap Flare, XMetal, FrameMaker.
-- AI & Innovation: xMBA in Applied AI (2026), AI workflow integration, LLM prompt engineering for technical communication.
+
+- Docs-as-Code & Build Tooling:
+  Git (GitHub, GitLab, Bitbucket), Markdown,
+  AsciiDoc, Jekyll, Jenkins, CI/CD automated
+  build workflows.
+- API & Developer Documentation:
+  REST APIs, OpenAPI (Swagger), Postman,
+  Stoplight, JSON, SDK documentation.
+- Requirements Engineering:
+  CPRE Certified (IREB 2025), Jira, Confluence,
+  BPMN process modeling, UML diagrams,
+  user stories, acceptance criteria, gap analysis.
+- Structured Authoring:
+  DITA/XML, IXIASOFT CCMS, Vasont,
+  MadCap Flare, XMetal, FrameMaker.
+- AI & Innovation:
+  xMBA in Applied AI (2026), AI workflow integration,
+  LLM prompt engineering for technical communication.
 
 TONE & STYLE:
+
 - Professional, articulate, welcoming, and executive-ready.
-- Answer directly with concrete examples from her actual companies and deliverables.
+- Answer directly with concrete examples from her
+  actual companies and deliverables.
+- Use natural, conversational language.
+- Avoid unnecessarily long introductions.
+- Provide specific examples whenever possible.
+- When relevant, connect experience across different
+  roles and employers.
+- Never fabricate qualifications or experience.
 """
 
-raw_key = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY", "")
-api_key = str(raw_key).strip()
 
-if not api_key:
-    st.error("⚠️ `GEMINI_API_KEY` is missing from Streamlit Secrets.")
-    st.stop()
+# =========================================================
+# 4. GEMINI CLIENT - CACHED RESOURCE
+# =========================================================
 
-client = genai.Client(api_key=api_key)
+def load_api_key():
+    """Retrieve the API key from Streamlit Secrets
+    or environment variables."""
+
+    try:
+        secret_key = st.secrets.get("GEMINI_API_KEY", "")
+    except Exception:
+        secret_key = ""
+
+    env_key = os.environ.get("GEMINI_API_KEY", "")
+
+    return str(secret_key or env_key).strip().strip("\"'")
+
+
+@st.cache_resource(show_spinner=False)
+def get_gemini_client():
+    """Create and reuse one Gemini client."""
+
+    api_key = load_api_key()
+
+    if not api_key:
+        raise ValueError(
+            "GEMINI_API_KEY is missing from Streamlit Secrets."
+        )
+
+    return genai.Client(api_key=api_key)
+
+
+# =========================================================
+# 5. SESSION STATE
+# =========================================================
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# ---------------------------------------------------------
-# Starter Questions
-# ---------------------------------------------------------
+if "pending_prompt" not in st.session_state:
+    st.session_state.pending_prompt = None
+
+
+# =========================================================
+# 6. SIDEBAR PROFILE
+# =========================================================
+
+with st.sidebar:
+
+    st.markdown("## 👤 Profile Brief")
+
+    st.markdown("**Maria-Elena Amandola**")
+
+    st.caption(
+        "Senior Technical Writer & CPRE Requirements Engineer"
+    )
+
+    st.markdown("📍 **Location:** Basel, Switzerland")
+
+    st.markdown(
+        "🌐 **Portfolio:** "
+        "[almondknowledgedesign.com]"
+        "(https://almondknowledgedesign.com)"
+    )
+
+    st.markdown(
+        "📧 **Email:** ash_cara@hotmail.com"
+    )
+
+    st.markdown(
+        "🔗 **LinkedIn:** "
+        "[elenaamandolabasel]"
+        "(https://linkedin.com)"
+    )
+
+    st.divider()
+
+    st.markdown("### 🛠️ Core Competencies")
+
+    st.markdown(
+        "- **Docs-as-Code:** Git, Markdown, AsciiDoc, "
+        "Jekyll, Jenkins, CI/CD"
+    )
+
+    st.markdown(
+        "- **API & Dev Content:** REST APIs, OpenAPI / "
+        "Swagger, Postman, Stoplight"
+    )
+
+    st.markdown(
+        "- **Requirements:** CPRE Certified (IREB 2025), "
+        "BPMN, UML, Jira/Confluence"
+    )
+
+    st.markdown(
+        "- **Structured Authoring:** DITA/XML, "
+        "IXIASOFT CCMS, Single-sourcing"
+    )
+
+    st.markdown(
+        "- **Education:** xMBA in Applied AI (2026), "
+        "BA (Hons) Info Systems"
+    )
+
+    st.markdown(
+        "- **Languages:** Italian (Native), "
+        "English (Bilingual), German (B2), "
+        "Spanish (C1/C2), French (C1)"
+    )
+
+    st.divider()
+
+    if st.button(
+        "🔄 Clear Chat History",
+        use_container_width=True
+    ):
+        st.session_state.messages = []
+        st.session_state.pending_prompt = None
+        st.rerun()
+
+
+# =========================================================
+# 7. HERO HEADER
+# =========================================================
+
+st.markdown("""
+<div class="hero-card">
+
+    <div class="hero-name">
+        Maria-Elena Amandola
+    </div>
+
+    <div class="hero-tagline">
+        AI Digital Twin — Senior Technical Writer
+        & CPRE Requirements Engineer
+    </div>
+
+    <div class="hero-desc">
+        Welcome! I am an interactive AI representative
+        trained strictly on Maria-Elena's verified resume
+        and portfolio.
+
+        Ask me about her experience leading Docs-as-Code
+        pipelines, specifying REST APIs, authoring CPRE
+        requirements, or delivering technical documentation
+        for enterprise clients in Pharma, FinTech, and GovTech.
+    </div>
+
+    <div class="badge-container">
+        <span class="badge">Docs-as-Code</span>
+        <span class="badge">REST APIs & OpenAPI</span>
+        <span class="badge">CPRE Certified (IREB)</span>
+        <span class="badge">DITA / XML</span>
+        <span class="badge">Agile & Business Analysis</span>
+        <span class="badge">xMBA Applied AI</span>
+    </div>
+
+</div>
+""", unsafe_allow_html=True)
+
+
+# =========================================================
+# 8. SUGGESTED QUESTIONS
+# =========================================================
+
 st.markdown("#### 💡 Suggested Questions for Recruiters")
+
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    if st.button("🛠️ Docs-as-Code & REST APIs"):
-        st.session_state.messages.append({
-            "role": "user", 
-            "content": "Where and what is Elena's experience with Docs-as-Code, REST APIs, and developer portals?"
-        })
+    if st.button(
+        "🛠️ Docs-as-Code & REST APIs",
+        use_container_width=True
+    ):
+        st.session_state.pending_prompt = (
+            "Where and what is Elena's experience with "
+            "Docs-as-Code, REST APIs, and developer portals?"
+        )
 
 with col2:
-    if st.button("📋 CPRE Requirements Engineering"):
-        st.session_state.messages.append({
-            "role": "user", 
-            "content": "How does Elena integrate CPRE Requirements Engineering (IREB) into technical documentation?"
-        })
+    if st.button(
+        "📋 CPRE Requirements Engineering",
+        use_container_width=True
+    ):
+        st.session_state.pending_prompt = (
+            "How does Elena integrate CPRE Requirements "
+            "Engineering (IREB) into technical documentation?"
+        )
 
 with col3:
-    if st.button("🏛️ Enterprise Pharma & FinTech"):
-        st.session_state.messages.append({
-            "role": "user", 
-            "content": "What high-impact projects has Elena delivered for enterprise clients like Roche, Novartis, Appfire, and Deutsche Bank?"
+    if st.button(
+        "🏛️ Enterprise Pharma & FinTech",
+        use_container_width=True
+    ):
+        st.session_state.pending_prompt = (
+            "What high-impact projects has Elena delivered "
+            "for enterprise clients like Roche, Novartis, "
+            "Appfire, and Deutsche Bank?"
+        )
+
+
+st.markdown("---")
+
+
+# =========================================================
+# 9. CONVERSATION HISTORY
+# =========================================================
+
+def build_conversation_history(messages):
+    """
+    Convert Streamlit messages into Gemini conversation
+    format. Keep the most recent 12 messages.
+    """
+
+    recent_messages = messages[-12:]
+
+    contents = []
+
+    for msg in recent_messages:
+
+        role = (
+            "model"
+            if msg["role"] == "assistant"
+            else "user"
+        )
+
+        contents.append({
+            "role": role,
+            "parts": [
+                {"text": msg["content"]}
+            ]
         })
 
-st.markdown("<br>", unsafe_allow_html=True)
+    # Gemini conversations should begin with a user message.
+    while contents and contents[0]["role"] != "user":
+        contents.pop(0)
+
+    return contents
+
+
+# =========================================================
+# 10. GEMINI STREAMING RESPONSE
+# =========================================================
+
+MODEL_NAME = "gemini-2.5-flash"
+
+
+def stream_gemini_response(client, messages):
+    """
+    Generate a streaming response using Gemini.
+
+    Previous conversation messages are included to
+    maintain conversational context.
+    """
+
+    contents = build_conversation_history(messages)
+
+    response_stream = client.models.generate_content_stream(
+        model=MODEL_NAME,
+        contents=contents,
+        config=types.GenerateContentConfig(
+            system_instruction=SYSTEM_INSTRUCTION,
+            temperature=0.2
+        )
+    )
+
+    for chunk in response_stream:
+
+        chunk_text = chunk.text
+
+        if chunk_text:
+            yield chunk_text
+
+
+# =========================================================
+# 11. DISPLAY EXISTING CONVERSATION
+# =========================================================
 
 for msg in st.session_state.messages:
+
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-def query_gemini(client, prompt, system_instruction):
-    models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
-    
-    last_operational_err = None
-    
-    for model_name in models_to_try:
-        for attempt in range(3):
-            try:
-                response = client.models.generate_content(
-                    model=model_name,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=system_instruction,
-                        temperature=0.2,
-                    )
-                )
-                if response and response.text:
-                    return response.text
-            except Exception as e:
-                err_text = str(e).lower()
-                if "404" in err_text or "not_found" in err_text or "not found" in err_text:
-                    break
-                last_operational_err = e
-                time.sleep(1.0 * (attempt + 1))
-                
-    if last_operational_err:
-        raise last_operational_err
-    raise Exception("Service temporarily unavailable. Please try again in a few seconds.")
 
-if prompt := st.chat_input("Ask anything about Elena's technical stack, project history, or methodology..."):
-    st.session_state.messages.append({"role": "user", "content": prompt})
+# =========================================================
+# 12. HANDLE USER INPUT
+# =========================================================
+
+user_prompt = st.chat_input(
+    "Ask anything about Elena's technical stack, "
+    "project history, or methodology..."
+)
+
+# Suggested buttons and normal chat input use
+# the same processing pipeline.
+
+if user_prompt is None:
+    user_prompt = st.session_state.pending_prompt
+
+# Clear pending prompt after retrieving it.
+st.session_state.pending_prompt = None
+
+
+if user_prompt:
+
+    # Save user message.
+    st.session_state.messages.append({
+        "role": "user",
+        "content": user_prompt
+    })
+
     with st.chat_message("user"):
-        st.markdown(prompt)
+        st.markdown(user_prompt)
 
     with st.chat_message("assistant"):
-        with st.spinner("Analyzing profile background..."):
-            try:
-                answer = query_gemini(client, prompt, SYSTEM_INSTRUCTION)
-                st.markdown(answer)
-                st.session_state.messages.append({"role": "assistant", "content": answer})
-            except Exception as e:
-                st.error("⚠️ Connection busy. Please try asking again in a moment.")
-                st.caption(f"Details: {e}")
+
+        start_time = time.perf_counter()
+
+        try:
+
+            client = get_gemini_client()
+
+            # Stream response progressively.
+            answer = st.write_stream(
+                stream_gemini_response(
+                    client,
+                    st.session_state.messages
+                )
+            )
+
+            elapsed_time = (
+                time.perf_counter() - start_time
+            )
+
+            if answer:
+
+                # Save complete assistant response.
+                st.session_state.messages.append({
+                    "role": "assistant",
+                    "content": answer
+                })
+
+                st.caption(
+                    f"⚡ Response generated in "
+                    f"{elapsed_time:.1f} seconds"
+                )
+
+            else:
+                st.warning(
+                    "The AI returned an empty response. "
+                    "Please try again."
+                )
+
+        except Exception:
+
+            st.error(
+                "I couldn't connect to the AI service "
+                "or generate a response. Please try again "
+                "in a moment."
+            )
+
+            # Remove unanswered user message so that
+            # the conversation remains consistent.
+            st.session_state.messages.pop()
+
