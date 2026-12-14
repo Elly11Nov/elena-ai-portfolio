@@ -1,5 +1,6 @@
 import os
 import streamlit as st
+import streamlit.components.v1 as components
 from google import genai
 from google.genai import types
 
@@ -13,24 +14,102 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS for a crisp, modern, light-themed interface
+# Inject Animated Dotted Particle Mesh Background (Canvas)
+components.html("""
+<script>
+const doc = window.parent.document;
+if (!doc.getElementById('particle-canvas')) {
+    const canvas = doc.createElement('canvas');
+    canvas.id = 'particle-canvas';
+    canvas.style.position = 'fixed';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100vw';
+    canvas.style.height = '100vh';
+    canvas.style.zIndex = '0';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.opacity = '0.6';
+    doc.body.appendChild(canvas);
+    
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.parent.innerWidth;
+    let height = canvas.height = window.parent.innerHeight;
+    
+    window.parent.addEventListener('resize', () => {
+        width = canvas.width = window.parent.innerWidth;
+        height = canvas.height = window.parent.innerHeight;
+    });
+    
+    // Floating dotted particles array
+    const particles = Array.from({ length: 55 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7,
+        radius: Math.random() * 2.2 + 1
+    }));
+    
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+        
+        // Draw subtle connecting lines between nearby floating dots
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 130) {
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.strokeStyle = `rgba(99, 102, 241, ${0.25 * (1 - dist / 130)})`;
+                    ctx.lineWidth = 0.8;
+                    ctx.stroke();
+                }
+            }
+        }
+        
+        // Move and render dots
+        particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+            
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(79, 70, 229, 0.5)';
+            ctx.fill();
+        });
+        
+        requestAnimationFrame(animate);
+    }
+    animate();
+}
+</script>
+""", height=0)
+
+# Custom CSS for clean layout & semi-transparent cards to reveal background
 st.markdown("""
     <style>
-    /* Main Background */
+    /* Main Background semi-translucent so animated canvas shows through */
     .stApp {
-        background-color: #F8FAFC;
+        background-color: rgba(248, 250, 252, 0.88);
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     
-    /* Executive Light Header Card */
+    /* Hero Card */
     .hero-card {
-        background: #FFFFFF;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
         border: 1px solid #E2E8F0;
         border-top: 4px solid #4F46E5;
         border-radius: 16px;
         padding: 2.2rem 2.5rem;
         margin-bottom: 2rem;
         box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        position: relative;
+        z-index: 1;
     }
     .hero-name {
         font-size: 2.4rem;
@@ -67,9 +146,9 @@ st.markdown("""
         border: 1px solid #C7D2FE;
     }
 
-    /* Starter Question Card Buttons */
+    /* Starter Question Buttons */
     .stButton>button {
-        background-color: #FFFFFF;
+        background-color: rgba(255, 255, 255, 0.95);
         color: #1E293B;
         border: 1px solid #E2E8F0;
         border-radius: 12px;
@@ -80,18 +159,20 @@ st.markdown("""
         text-align: left;
         transition: all 0.2s ease-in-out;
         box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        position: relative;
+        z-index: 1;
     }
     .stButton>button:hover {
         border-color: #6366F1;
         color: #4F46E5;
         background-color: #F5F3FF;
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.12);
     }
 
     /* Sidebar Styling */
     section[data-testid="stSidebar"] {
-        background-color: #FFFFFF;
+        background-color: rgba(255, 255, 255, 0.95);
         border-right: 1px solid #E2E8F0;
     }
     </style>
@@ -116,7 +197,7 @@ with st.sidebar:
     st.markdown("- **API & Dev Content:** REST APIs, OpenAPI / Swagger, Postman, Stoplight")
     st.markdown("- **Requirements:** CPRE Certified (IREB 2025), BPMN, UML, Jira/Confluence")
     st.markdown("- **Structured Authoring:** DITA/XML, IXIASOFT CCMS, Single-sourcing")
-    st.markdown("- **Education & Credentials:** xMBA in Applied AI (2026), BA (Hons) Info Systems")
+    st.markdown("- **Education:** xMBA in Applied AI (2026), BA (Hons) Info Systems")
     st.markdown("- **Languages:** Italian (Native), English (Bilingual), Spanish (C1/C2), French (C1), German (B2)")
 
     st.divider()
@@ -147,7 +228,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ---------------------------------------------------------
-# Deeply Grounded System Instruction (Anti-Hallucination)
+# Deeply Grounded System Instruction (Strict Fact-Checking)
 # ---------------------------------------------------------
 SYSTEM_INSTRUCTION = """
 You are the official interactive AI Digital Twin for Maria-Elena Amandola, a Senior Technical Writer, Information Designer, and CPRE-Certified Requirements Engineer based in Basel, Switzerland.
@@ -252,7 +333,7 @@ if prompt := st.chat_input("Ask anything about Elena's technical stack, project 
                     contents=prompt,
                     config=types.GenerateContentConfig(
                         system_instruction=SYSTEM_INSTRUCTION,
-                        temperature=0.2,  # Low temperature for strict adherence to facts
+                        temperature=0.2,
                     )
                 )
                 response_placeholder.markdown(response.text)
