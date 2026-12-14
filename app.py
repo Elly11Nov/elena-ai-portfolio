@@ -14,22 +14,16 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------
-# Clean, Reliable CSS Background
-# Directly attached to .stApp background property — cannot overlap or hide content
+# Clean CSS: Subtle Moving Graphic Confined ONLY to Hero Card
 # ---------------------------------------------------------
 st.markdown("""<style>
+/* Clean Base Background (No full-page background graphics) */
 .stApp {
     background-color: #F8FAFC;
-    background-image: 
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='M 15,50 L 40,25 L 80,18 L 120,30 L 145,50 L 120,70 L 80,82 L 40,75 Z' stroke='rgba(56,189,248,0.6)' stroke-width='1.5' fill='none'/%3E%3Cpath d='M 40,25 L 80,50 L 120,30' stroke='rgba(56,189,248,0.4)' stroke-width='1' fill='none'/%3E%3Cpath d='M 40,75 L 80,50 L 120,70' stroke='rgba(56,189,248,0.4)' stroke-width='1' fill='none'/%3E%3Cpath d='M 15,50 L 80,50 L 145,50' stroke='rgba(56,189,248,0.4)' stroke-width='1' fill='none'/%3E%3Cpath d='M 60,20 L 75,5 L 95,15' stroke='rgba(56,189,248,0.5)' stroke-width='1.5' fill='none'/%3E%3Cpath d='M 65,72 L 75,90 L 90,80' stroke='rgba(56,189,248,0.5)' stroke-width='1.5' fill='none'/%3E%3Cpath d='M 145,50 L 180,20 L 170,50 L 185,80 Z' stroke='rgba(56,189,248,0.6)' stroke-width='1.5' fill='rgba(56,189,248,0.1)'/%3E%3Ccircle cx='180' cy='20' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='170' cy='50' r='3.5' fill='%230284C7'/%3E%3Ccircle cx='185' cy='80' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='15' cy='50' r='5' fill='%2338BDF8'/%3E%3Ccircle cx='40' cy='25' r='4' fill='%230284C7'/%3E%3Ccircle cx='80' cy='18' r='4.5' fill='%2338BDF8'/%3E%3Ccircle cx='120' cy='30' r='4' fill='%230284C7'/%3E%3Ccircle cx='145' cy='50' r='4.5' fill='%2338BDF8'/%3E%3Ccircle cx='120' cy='70' r='4' fill='%230284C7'/%3E%3Ccircle cx='80' cy='82' r='4.5' fill='%2338BDF8'/%3E%3Ccircle cx='40' cy='75' r='4' fill='%230284C7'/%3E%3Ccircle cx='45' cy='40' r='3.5' fill='%2360A5FA'/%3E%3Ccircle cx='80' cy='50' r='4.5' fill='%2338BDF8'/%3E%3Ccircle cx='75' cy='5' r='3.5' fill='%237DD3FC'/%3E%3Ccircle cx='95' cy='15' r='3' fill='%2338BDF8'/%3E%3Ccircle cx='75' cy='90' r='3.5' fill='%237DD3FC'/%3E%3Ccircle cx='90' cy='80' r='3' fill='%2338BDF8'/%3E%3C%2Fsvg%3E"),
-        radial-gradient(rgba(56, 189, 248, 0.25) 1.5px, transparent 1.5px);
-    background-repeat: no-repeat, repeat;
-    background-position: 92% 12%, 0 0;
-    background-size: 220px 110px, 35px 35px;
-    background-attachment: fixed, fixed;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Hero Executive Card with Confined Subtle Moving Feature */
 .hero-card {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
@@ -37,14 +31,86 @@ st.markdown("""<style>
     border-radius: 16px;
     padding: 2.2rem 2.5rem;
     margin-bottom: 2rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    position: relative;
+    overflow: hidden; /* Keeps all moving elements strictly inside the card */
 }
-.hero-name { font-size: 2.4rem; font-weight: 800; color: #0F172A; margin-bottom: 0.2rem; }
-.hero-tagline { font-size: 1.15rem; font-weight: 600; color: #0284C7; margin-bottom: 0.8rem; }
-.hero-desc { font-size: 0.98rem; color: #475569; line-height: 1.6; max-width: 850px; }
-.badge-container { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
-.badge { background-color: #F0F9FF; color: #0369A1; font-size: 0.82rem; font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 20px; border: 1px solid #BAE6FD; }
 
+/* Ensure all text, title, description, and badges sit above the background graphic */
+.hero-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Confined Moving Graphic Animation inside Hero Card */
+@keyframes heroCardAnimation {
+    0% {
+        background-position: -220px 50%, 0 0;
+    }
+    50% {
+        background-position: 50% 50%, 20px 20px;
+    }
+    100% {
+        background-position: calc(100% + 220px) 50%, 0 0;
+    }
+}
+
+.hero-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: 
+        /* Subtle Blue Dotted Constellation Fish SVG */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='M 15,50 L 40,25 L 80,18 L 120,30 L 145,50 L 120,70 L 80,82 L 40,75 Z' stroke='rgba(56,189,248,0.5)' stroke-width='1.2' fill='none'/%3E%3Cpath d='M 40,25 L 80,50 L 120,30' stroke='rgba(56,189,248,0.3)' stroke-width='1' fill='none'/%3E%3Cpath d='M 40,75 L 80,50 L 120,70' stroke='rgba(56,189,248,0.3)' stroke-width='1' fill='none'/%3E%3Cpath d='M 15,50 L 80,50 L 145,50' stroke='rgba(56,189,248,0.35)' stroke-width='1' fill='none'/%3E%3Cpath d='M 60,20 L 75,5 L 95,15' stroke='rgba(56,189,248,0.4)' stroke-width='1.2' fill='none'/%3E%3Cpath d='M 65,72 L 75,90 L 90,80' stroke='rgba(56,189,248,0.4)' stroke-width='1.2' fill='none'/%3E%3Cpath d='M 145,50 L 180,20 L 170,50 L 185,80 Z' stroke='rgba(56,189,248,0.5)' stroke-width='1.2' fill='rgba(56,189,248,0.08)'/%3E%3Ccircle cx='180' cy='20' r='3.5' fill='%2338BDF8'/%3E%3Ccircle cx='170' cy='50' r='3' fill='%230284C7'/%3E%3Ccircle cx='185' cy='80' r='3.5' fill='%2338BDF8'/%3E%3Ccircle cx='15' cy='50' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='40' cy='25' r='3.5' fill='%230284C7'/%3E%3Ccircle cx='80' cy='18' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='120' cy='30' r='3.5' fill='%230284C7'/%3E%3Ccircle cx='145' cy='50' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='120' cy='70' r='3.5' fill='%230284C7'/%3E%3Ccircle cx='80' cy='82' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='40' cy='75' r='3.5' fill='%230284C7'/%3E%3Ccircle cx='45' cy='40' r='3' fill='%2360A5FA'/%3E%3Ccircle cx='80' cy='50' r='4' fill='%2338BDF8'/%3E%3C/svg%3E"),
+        /* Ambient Subtle Dotted Mesh overlay inside Card */
+        radial-gradient(rgba(56, 189, 248, 0.12) 1.5px, transparent 1.5px);
+    background-repeat: no-repeat, repeat;
+    background-size: 180px 90px, 30px 30px;
+    animation: heroCardAnimation 18s ease-in-out infinite;
+    opacity: 0.65;
+}
+
+.hero-name {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.2rem;
+}
+.hero-tagline {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #0284C7;
+    margin-bottom: 0.8rem;
+}
+.hero-desc {
+    font-size: 0.98rem;
+    color: #475569;
+    line-height: 1.6;
+    max-width: 850px;
+}
+.badge-container {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+.badge {
+    background-color: #F0F9FF;
+    color: #0369A1;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    border: 1px solid #BAE6FD;
+}
+
+/* Starter Question Buttons */
 .stButton>button {
     background-color: #FFFFFF;
     color: #1E293B;
@@ -61,14 +127,20 @@ st.markdown("""<style>
     border-color: #38BDF8;
     color: #0284C7;
     background-color: #F0F9FF;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.12);
 }
 
+/* Sidebar Styling */
 section[data-testid="stSidebar"] {
     background-color: #FFFFFF;
     border-right: 1px solid #E2E8F0;
 }
 </style>""", unsafe_allow_html=True)
 
+# ---------------------------------------------------------
+# Sidebar Profile & Contact
+# ---------------------------------------------------------
 with st.sidebar:
     st.markdown("## 👤 Profile Brief")
     st.markdown("**Maria-Elena Amandola**")
@@ -93,6 +165,9 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
+# ---------------------------------------------------------
+# Header Hero Card (Containing Confined Moving Graphic)
+# ---------------------------------------------------------
 st.markdown("""
     <div class="hero-card">
         <div class="hero-name">Maria-Elena Amandola</div>
@@ -112,6 +187,9 @@ st.markdown("""
     </div>
 """, unsafe_allow_html=True)
 
+# ---------------------------------------------------------
+# Deeply Grounded System Instruction (Strict Fact-Checking)
+# ---------------------------------------------------------
 SYSTEM_INSTRUCTION = """
 You are the official interactive AI Digital Twin for Maria-Elena Amandola, a Senior Technical Writer, Information Designer, and CPRE-Certified Requirements Engineer based in Basel, Switzerland.
 
@@ -160,6 +238,7 @@ client = genai.Client(api_key=api_key)
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
+# Starter Questions
 st.markdown("#### 💡 Suggested Questions for Recruiters")
 col1, col2, col3 = st.columns(3)
 
@@ -186,10 +265,12 @@ with col3:
 
 st.markdown("<br>", unsafe_allow_html=True)
 
+# Render Chat
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
+# Chat Input
 if prompt := st.chat_input("Ask anything about Elena's technical stack, project history, or methodology..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
