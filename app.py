@@ -165,9 +165,8 @@ TONE & STYLE:
 - Answer directly with concrete examples from her actual companies and deliverables.
 """
 
-# Retrieve & sanitize API key
 raw_key = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY", "")
-api_key = str(raw_key).strip('"\' \n\t')
+api_key = str(raw_key).strip()
 
 if not api_key:
     st.error("⚠️ `GEMINI_API_KEY` is missing from Streamlit Secrets.")
@@ -212,32 +211,33 @@ for msg in st.session_state.messages:
         st.markdown(msg["content"])
 
 def query_gemini(client, prompt, system_instruction):
-    # Active Gemini models in the google-genai SDK
-    models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash-latest"]
+    models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
     
-    last_err = None
+    last_operational_err = None
+    
     for model_name in models_to_try:
-        try:
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=system_instruction,
-                    temperature=0.2,
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_instruction,
+                        temperature=0.2,
+                    )
                 )
-            )
-            if response and response.text:
-                return response.text
-        except Exception as e:
-            last_err = e
-            err_text = str(e).lower()
-            # Skip 404 deprecated endpoints and move directly to next valid model
-            if "404" in err_text or "not_found" in err_text or "not found" in err_text:
-                continue
-            time.sleep(0.5)
-            continue
-            
-    raise last_err or Exception("All model endpoints returned errors.")
+                if response and response.text:
+                    return response.text
+            except Exception as e:
+                err_text = str(e).lower()
+                if "404" in err_text or "not_found" in err_text or "not found" in err_text:
+                    break
+                last_operational_err = e
+                time.sleep(1.0 * (attempt + 1))
+                
+    if last_operational_err:
+        raise last_operational_err
+    raise Exception("Service temporarily unavailable. Please try again in a few seconds.")
 
 if prompt := st.chat_input("Ask anything about Elena's technical stack, project history, or methodology..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
@@ -252,4 +252,4 @@ if prompt := st.chat_input("Ask anything about Elena's technical stack, project 
                 st.session_state.messages.append({"role": "assistant", "content": answer})
             except Exception as e:
                 st.error("⚠️ Connection busy. Please try asking again in a moment.")
-                st.caption(f"Error details: {e}")
+                st.caption(f"Details: {e}")
