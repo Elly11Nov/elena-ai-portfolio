@@ -343,42 +343,46 @@ with st.sidebar:
 # 7. HERO HEADER
 # =========================================================
 # =========================================================
-# 7. HERO HEADER
+
+# =========================================================
+# 7. HERO HEADER - NATIVE STREAMLIT
 # =========================================================
 
-st.markdown("""
-<div class="hero-card">
-    <div class="hero-name">
-        Maria-Elena Amandola
-    </div>
+with st.container(border=True):
 
-    <div class="hero-tagline">
-        AI Digital Twin — Senior Technical Writer
-        &amp; CPRE Requirements Engineer
-    </div>
+    st.markdown(
+        "<h1 style='color:#0F172A; font-size:2.2rem;'>"
+        "Maria-Elena Amandola</h1>",
+        unsafe_allow_html=True
+    )
 
-    <div class="hero-desc">
-        Welcome! I am an interactive AI representative
-        trained strictly on Maria-Elena's verified resume
-        and portfolio.
+    st.markdown(
+        "**:blue[AI Digital Twin — Senior Technical Writer "
+        "& CPRE Requirements Engineer]**"
+    )
 
-        Ask me about her experience leading Docs-as-Code
-        pipelines, specifying REST APIs, authoring CPRE
-        requirements, or delivering technical documentation
-        for enterprise clients in Pharma, FinTech, and GovTech.
-    </div>
+    st.markdown(
+        "Welcome! I am an interactive AI representative "
+        "trained strictly on Maria-Elena's verified resume "
+        "and portfolio."
+    )
 
-    <div class="badge-container">
-        <span class="badge">Docs-as-Code</span>
-        <span class="badge">REST APIs &amp; OpenAPI</span>
-        <span class="badge">CPRE Certified (IREB)</span>
-        <span class="badge">DITA / XML</span>
-        <span class="badge">Agile &amp; Business Analysis</span>
-        <span class="badge">xMBA Applied AI</span>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+    st.markdown(
+        "Ask me about her experience leading Docs-as-Code "
+        "pipelines, specifying REST APIs, authoring CPRE "
+        "requirements, or delivering technical documentation "
+        "for enterprise clients in Pharma, FinTech, and GovTech."
+    )
 
+    st.markdown("")
+
+    st.markdown(
+        """
+        `Docs-as-Code`  `REST APIs & OpenAPI`  `CPRE Certified (IREB)`
+
+        `DITA / XML`  `Agile & Business Analysis`  `xMBA Applied AI`
+        """
+    )
 
 
 # =========================================================
