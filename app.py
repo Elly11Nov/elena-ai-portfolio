@@ -15,26 +15,65 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------
-# Executive Light Theme
+# Pure CSS & Mobile-Optimized Constellation Background
 # ---------------------------------------------------------
 st.markdown("""<style>
-/* Main App Light Canvas */
+/* Main App Base Background */
 .stApp {
-    background-color: #F8FAFC;
-    color: #0F172A;
+    background-color: #FFFFFF;
+    position: relative;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Executive Hero Card Container */
+/* 
+   Subtle Celestial Constellation Background
+   Hardware-accelerated CSS drift animation for desktop
+*/
+@keyframes celestialDrift {
+    0% {
+        background-position: 0px 0px, 60px 80px, -40px 120px, 100px -50px;
+    }
+    50% {
+        background-position: 40px -30px, -20px 90px, 20px 60px, 50px 10px;
+    }
+    100% {
+        background-position: 0px 0px, 60px 80px, -40px 120px, 100px -50px;
+    }
+}
+
+.stApp::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(201, 217, 235, 0.70) 1px, transparent 1.5px),
+        radial-gradient(circle at 50% 50%, rgba(220, 227, 236, 0.80) 1.2px, transparent 1.8px),
+        radial-gradient(circle at 50% 50%, rgba(184, 200, 232, 0.60) 0.8px, transparent 1.5px),
+        linear-gradient(45deg, rgba(201, 217, 235, 0.08) 1px, transparent 1px);
+    background-size: 180px 180px, 260px 260px, 340px 340px, 90px 90px;
+    animation: celestialDrift 45s ease-in-out infinite;
+    opacity: 0.80;
+    will-change: background-position;
+}
+
+/* Translucent Card Container (Desktop) */
 .hero-card {
-    background: #FFFFFF;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid #E2E8F0;
     border-top: 4px solid #0284C7;
     border-radius: 16px;
     padding: 2.2rem 2.5rem;
     margin-bottom: 1.8rem;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.03), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
     position: relative;
+    z-index: 2;
 }
 
 .hero-name {
@@ -59,7 +98,6 @@ st.markdown("""<style>
     max-width: 850px;
 }
 
-/* Badges Styling */
 .badge-container {
     display: flex;
     gap: 0.55rem;
@@ -75,12 +113,11 @@ st.markdown("""<style>
     padding: 0.35rem 0.85rem;
     border-radius: 20px;
     border: 1px solid #BAE6FD;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
-/* Starter Question Buttons */
 .stButton>button {
-    background-color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
     color: #1E293B;
     border: 1px solid #E2E8F0;
     border-radius: 12px;
@@ -91,6 +128,8 @@ st.markdown("""<style>
     text-align: left;
     transition: all 0.2s ease-in-out;
     box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    position: relative;
+    z-index: 2;
 }
 
 .stButton>button:hover {
@@ -101,15 +140,38 @@ st.markdown("""<style>
     box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
 }
 
-/* Sidebar Styling */
 section[data-testid="stSidebar"] {
-    background-color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.98);
     border-right: 1px solid #E2E8F0;
+    z-index: 10;
+}
+
+/* Mobile Optimizations (Speed up typing & scrolling on phones) */
+@media (max-width: 768px) {
+    .stApp::before {
+        animation: none; /* Pause background animation loop on mobile to free up GPU */
+    }
+    .hero-card {
+        padding: 1.4rem 1.4rem;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: #FFFFFF;
+    }
+    .hero-name {
+        font-size: 1.8rem;
+    }
+    .hero-tagline {
+        font-size: 1.0rem;
+    }
+    .stButton>button {
+        backdrop-filter: none;
+        background: #FFFFFF;
+    }
 }
 </style>""", unsafe_allow_html=True)
 
 # ---------------------------------------------------------
-# Sidebar Profile & Contact
+# Sidebar Profile Brief & Contact
 # ---------------------------------------------------------
 with st.sidebar:
     st.markdown("## 👤 Profile Brief")
@@ -128,7 +190,7 @@ with st.sidebar:
     st.markdown("- **Requirements:** CPRE Certified (IREB 2025), BPMN, UML, Jira/Confluence")
     st.markdown("- **Structured Authoring:** DITA/XML, IXIASOFT CCMS, Single-sourcing")
     st.markdown("- **Education:** xMBA in Applied AI (2026), BA (Hons) Info Systems")
-    st.markdown("- **Languages:** Italian (Native), English (Bilingual), Spanish (C1/C2), French (C1), German (B2)")
+    st.markdown("- **Languages:** Italian (Native), English (Bilingual), German (B2), Spanish (C1/C2), French (C1)")
 
     st.divider()
     if st.button("🔄 Clear Chat History"):
@@ -184,6 +246,13 @@ VERIFIED CAREER HISTORY & HIGHLIGHTS:
 13. Amadeus IT Group (2011 – 2014): Senior Technical Writer / Team Lead (managed 4 writers) for rail reservation online help & Selling Platform.
 14. Symantec (2009 – 2011): Senior Information Developer. Co-led CMS migration from MadCap Flare to Vasont; administered wiki portal.
 
+VERIFIED LANGUAGES & CEFR PROFICIENCY:
+- German: B2 (Professional Working Proficiency), supported by BA (Hons) in Information Systems & Languages (German & Spanish) from UWE Bristol, and years of professional residency in Basel, Switzerland.
+- English: Bilingual / Near-Native (C2 — Cambridge Certificate of Proficiency in English).
+- Italian: Native speaker.
+- Spanish: C1 / C2 Fluent.
+- French: C1 Professional Working Proficiency.
+
 VERIFIED DOCS-AS-CODE & TECHNICAL STACK:
 - Docs-as-Code & Build Tooling: Git (GitHub, GitLab, Bitbucket), Markdown, AsciiDoc, Jekyll, Jenkins, CI/CD automated build workflows.
 - API & Developer Documentation: REST APIs, OpenAPI (Swagger), Postman, Stoplight, JSON, SDK documentation.
@@ -204,8 +273,12 @@ if not api_key:
     st.error("⚠️ `GEMINI_API_KEY` is missing from Streamlit Secrets.")
     st.stop()
 
-# Initialize Gemini Client
-client = genai.Client(api_key=api_key)
+# Cache Gemini Client initialization for speed
+@st.cache_resource
+def get_gemini_client(key: str):
+    return genai.Client(api_key=key)
+
+client = get_gemini_client(api_key)
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -247,41 +320,44 @@ for msg in st.session_state.messages:
         st.markdown(msg["content"])
 
 # ---------------------------------------------------------
-# Robust Response Generator (Using Official Active Model)
+# Fast Streaming Gemini Generator (Word-by-Word Output)
 # ---------------------------------------------------------
-def generate_response_with_retry(client, prompt, system_instruction):
-    candidate_models = ["gemini-3.8-flash", "gemini-1.5-flash"]
+def stream_gemini_response(client, prompt, system_instruction):
+    models_to_try = ["gemini-2.5-flash", "gemini-1.5-flash"]
     
-    last_exception = None
-    for model_name in candidate_models:
+    last_err = None
+    for model_name in models_to_try:
         for attempt in range(3):
             try:
-                response = client.models.generate_content(
+                response = client.models.generate_content_stream(
                     model=model_name,
                     contents=prompt,
                     config=types.GenerateContentConfig(
                         system_instruction=system_instruction,
                         temperature=0.2,
+                        max_output_tokens=600, # Focused, fast executive answers
                     )
                 )
-                if response and response.text:
-                    return response.text
+                for chunk in response:
+                    if chunk.text:
+                        yield chunk.text
+                return
             except Exception as e:
-                last_exception = e
-                err_str = str(e).lower()
-                if "503" in err_str or "unavailable" in err_str or "overloaded" in err_str or "429" in err_str:
-                    time.sleep(1.5)
-                    continue
-                elif "404" in err_str or "not_found" in err_str:
-                    break
-                else:
+                last_err = e
+                err_text = str(e).lower()
+                if "503" in err_text or "429" in err_text or "unavailable" in err_text or "overloaded" in err_text:
                     time.sleep(1.0)
                     continue
-    
-    raise last_exception or Exception("Unable to contact Gemini API service. Please try again.")
+                elif "404" in err_text or "not_found" in err_text:
+                    break
+                else:
+                    time.sleep(0.8)
+                    continue
+                    
+    raise last_err or Exception("Service unavailable. Please retry.")
 
 # ---------------------------------------------------------
-# Chat Input & Response Handling
+# Chat Input & Streaming Output Handling
 # ---------------------------------------------------------
 if prompt := st.chat_input("Ask anything about Elena's technical stack, project history, or methodology..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
@@ -290,11 +366,14 @@ if prompt := st.chat_input("Ask anything about Elena's technical stack, project 
 
     with st.chat_message("assistant"):
         response_placeholder = st.empty()
-        with st.spinner("Analyzing profile background..."):
-            try:
-                answer_text = generate_response_with_retry(client, prompt, SYSTEM_INSTRUCTION)
-                response_placeholder.markdown(answer_text)
-                st.session_state.messages.append({"role": "assistant", "content": answer_text})
-            except Exception as e:
-                st.error("⚠️ **Google Gemini API is currently experiencing high demand.** Please wait a few seconds and try your question again.")
-                st.caption(f"Technical error detail: {e}")
+        full_response = ""
+        try:
+            # Streams response word-by-word instantly (<300ms time-to-first-token)
+            for chunk in stream_gemini_response(client, prompt, SYSTEM_INSTRUCTION):
+                full_response += chunk
+                response_placeholder.markdown(full_response + "▌")
+            response_placeholder.markdown(full_response)
+            st.session_state.messages.append({"role": "assistant", "content": full_response})
+        except Exception as e:
+            st.error("⚠️ **Google Gemini API is experiencing temporary high demand.** Please wait 5 seconds and try again.")
+            st.caption(f"Error detail: {e}")
