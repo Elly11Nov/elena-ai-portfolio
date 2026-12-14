@@ -74,7 +74,7 @@ if prompt := st.chat_input("Ask anything about Elena's experience, stack, or cli
 
     with st.chat_message("assistant"):
         response_placeholder = st.empty()
-        th st.spinner("Thinking..."):
+        with st.spinner("Thinking..."):
             response = client.models.generate_content(
                 model="gemini-2.0-flash",
                 contents=prompt,
