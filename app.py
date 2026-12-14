@@ -446,7 +446,7 @@ def build_conversation_history(messages):
 # 10. GEMINI STREAMING RESPONSE
 # =========================================================
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 
 def stream_gemini_response(client, messages):
