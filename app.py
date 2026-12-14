@@ -5,7 +5,7 @@ from google import genai
 from google.genai import types
 
 # ---------------------------------------------------------
-# Page Configuration & Executive Light UI Styling
+# Page Configuration - Clean Native Streamlit Layout
 # ---------------------------------------------------------
 st.set_page_config(
     page_title="Maria-Elena Amandola | AI Digital Twin",
@@ -15,163 +15,63 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------
-# Pure CSS & Mobile-Optimized Constellation Background
+# Clean Executive UI Styling (No Heavy Background Animations)
 # ---------------------------------------------------------
 st.markdown("""<style>
-/* Main App Base Background */
 .stApp {
     background-color: #FFFFFF;
-    position: relative;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #0F172A;
 }
 
-/* 
-   Subtle Celestial Constellation Background
-   Hardware-accelerated CSS drift animation for desktop
-*/
-@keyframes celestialDrift {
-    0% {
-        background-position: 0px 0px, 60px 80px, -40px 120px, 100px -50px;
-    }
-    50% {
-        background-position: 40px -30px, -20px 90px, 20px 60px, 50px 10px;
-    }
-    100% {
-        background-position: 0px 0px, 60px 80px, -40px 120px, 100px -50px;
-    }
-}
-
-.stApp::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 0;
-    pointer-events: none;
-    background-image: 
-        radial-gradient(circle at 50% 50%, rgba(201, 217, 235, 0.70) 1px, transparent 1.5px),
-        radial-gradient(circle at 50% 50%, rgba(220, 227, 236, 0.80) 1.2px, transparent 1.8px),
-        radial-gradient(circle at 50% 50%, rgba(184, 200, 232, 0.60) 0.8px, transparent 1.5px),
-        linear-gradient(45deg, rgba(201, 217, 235, 0.08) 1px, transparent 1px);
-    background-size: 180px 180px, 260px 260px, 340px 340px, 90px 90px;
-    animation: celestialDrift 45s ease-in-out infinite;
-    opacity: 0.80;
-    will-change: background-position;
-}
-
-/* Translucent Card Container (Desktop) */
 .hero-card {
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: #F8FAFC;
     border: 1px solid #E2E8F0;
-    border-top: 4px solid #0284C7;
-    border-radius: 16px;
-    padding: 2.2rem 2.5rem;
-    margin-bottom: 1.8rem;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.03), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
-    position: relative;
-    z-index: 2;
+    border-left: 5px solid #0284C7;
+    border-radius: 12px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.5rem;
 }
 
 .hero-name {
-    font-size: 2.4rem;
+    font-size: 2.2rem;
     font-weight: 800;
     color: #0F172A;
-    letter-spacing: -0.02em;
     margin-bottom: 0.2rem;
 }
 
 .hero-tagline {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 600;
     color: #0284C7;
     margin-bottom: 0.8rem;
 }
 
 .hero-desc {
-    font-size: 0.98rem;
+    font-size: 0.95rem;
     color: #475569;
-    line-height: 1.6;
-    max-width: 850px;
+    line-height: 1.5;
 }
 
 .badge-container {
     display: flex;
-    gap: 0.55rem;
+    gap: 0.5rem;
     flex-wrap: wrap;
-    margin-top: 1.2rem;
+    margin-top: 1rem;
 }
 
 .badge {
     background: #F0F9FF;
     color: #0369A1;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    padding: 0.35rem 0.85rem;
-    border-radius: 20px;
+    padding: 0.3rem 0.75rem;
+    border-radius: 16px;
     border: 1px solid #BAE6FD;
-}
-
-.stButton>button {
-    background-color: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
-    color: #1E293B;
-    border: 1px solid #E2E8F0;
-    border-radius: 12px;
-    font-weight: 500;
-    font-size: 0.92rem;
-    padding: 0.8rem 1rem;
-    width: 100%;
-    text-align: left;
-    transition: all 0.2s ease-in-out;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-    position: relative;
-    z-index: 2;
-}
-
-.stButton>button:hover {
-    border-color: #38BDF8;
-    color: #0284C7;
-    background-color: #F0F9FF;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
-}
-
-section[data-testid="stSidebar"] {
-    background-color: rgba(255, 255, 255, 0.98);
-    border-right: 1px solid #E2E8F0;
-    z-index: 10;
-}
-
-/* Mobile Optimizations (Speed up typing & scrolling on phones) */
-@media (max-width: 768px) {
-    .stApp::before {
-        animation: none; /* Pause background animation loop on mobile to free up GPU */
-    }
-    .hero-card {
-        padding: 1.4rem 1.4rem;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: #FFFFFF;
-    }
-    .hero-name {
-        font-size: 1.8rem;
-    }
-    .hero-tagline {
-        font-size: 1.0rem;
-    }
-    .stButton>button {
-        backdrop-filter: none;
-        background: #FFFFFF;
-    }
 }
 </style>""", unsafe_allow_html=True)
 
 # ---------------------------------------------------------
-# Sidebar Profile Brief & Contact
+# Sidebar Profile
 # ---------------------------------------------------------
 with st.sidebar:
     st.markdown("## 👤 Profile Brief")
@@ -220,7 +120,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ---------------------------------------------------------
-# Deeply Grounded System Instruction (Strict Fact-Checking)
+# System Instruction
 # ---------------------------------------------------------
 SYSTEM_INSTRUCTION = """
 You are the official interactive AI Digital Twin for Maria-Elena Amandola, a Senior Technical Writer, Information Designer, and CPRE-Certified Requirements Engineer based in Basel, Switzerland.
@@ -273,18 +173,13 @@ if not api_key:
     st.error("⚠️ `GEMINI_API_KEY` is missing from Streamlit Secrets.")
     st.stop()
 
-# Cache Gemini Client initialization for speed
-@st.cache_resource
-def get_gemini_client(key: str):
-    return genai.Client(api_key=key)
-
-client = get_gemini_client(api_key)
+client = genai.Client(api_key=api_key)
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
 # ---------------------------------------------------------
-# Recruiter Starter Questions
+# Starter Questions
 # ---------------------------------------------------------
 st.markdown("#### 💡 Suggested Questions for Recruiters")
 col1, col2, col3 = st.columns(3)
@@ -312,68 +207,42 @@ with col3:
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# ---------------------------------------------------------
-# Render Chat Dialogue
-# ---------------------------------------------------------
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-# ---------------------------------------------------------
-# Fast Streaming Gemini Generator (Word-by-Word Output)
-# ---------------------------------------------------------
-def stream_gemini_response(client, prompt, system_instruction):
+def query_gemini(client, prompt, system_instruction):
     models_to_try = ["gemini-2.5-flash", "gemini-1.5-flash"]
-    
     last_err = None
     for model_name in models_to_try:
-        for attempt in range(3):
-            try:
-                response = client.models.generate_content_stream(
-                    model=model_name,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=system_instruction,
-                        temperature=0.2,
-                        max_output_tokens=600, # Focused, fast executive answers
-                    )
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_instruction,
+                    temperature=0.2,
                 )
-                for chunk in response:
-                    if chunk.text:
-                        yield chunk.text
-                return
-            except Exception as e:
-                last_err = e
-                err_text = str(e).lower()
-                if "503" in err_text or "429" in err_text or "unavailable" in err_text or "overloaded" in err_text:
-                    time.sleep(1.0)
-                    continue
-                elif "404" in err_text or "not_found" in err_text:
-                    break
-                else:
-                    time.sleep(0.8)
-                    continue
-                    
-    raise last_err or Exception("Service unavailable. Please retry.")
+            )
+            if response and response.text:
+                return response.text
+        except Exception as e:
+            last_err = e
+            time.sleep(0.5)
+            continue
+    raise last_err or Exception("Service unavailable.")
 
-# ---------------------------------------------------------
-# Chat Input & Streaming Output Handling
-# ---------------------------------------------------------
 if prompt := st.chat_input("Ask anything about Elena's technical stack, project history, or methodology..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
-        response_placeholder = st.empty()
-        full_response = ""
-        try:
-            # Streams response word-by-word instantly (<300ms time-to-first-token)
-            for chunk in stream_gemini_response(client, prompt, SYSTEM_INSTRUCTION):
-                full_response += chunk
-                response_placeholder.markdown(full_response + "▌")
-            response_placeholder.markdown(full_response)
-            st.session_state.messages.append({"role": "assistant", "content": full_response})
-        except Exception as e:
-            st.error("⚠️ **Google Gemini API is experiencing temporary high demand.** Please wait 5 seconds and try again.")
-            st.caption(f"Error detail: {e}")
+        with st.spinner("Thinking..."):
+            try:
+                answer = query_gemini(client, prompt, SYSTEM_INSTRUCTION)
+                st.markdown(answer)
+                st.session_state.messages.append({"role": "assistant", "content": answer})
+            except Exception as e:
+                st.error("⚠️ Connection busy. Please try asking again in a moment.")
+                st.caption(f"Detail: {e}")
