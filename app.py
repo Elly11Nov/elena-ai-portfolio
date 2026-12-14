@@ -14,65 +14,46 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------
-# Clean CSS: Subtle Moving Graphic Confined ONLY to Hero Card
+# Sleek Executive Light Theme with Architectural Vector Graphic
 # ---------------------------------------------------------
 st.markdown("""<style>
-/* Clean Base Background (No full-page background graphics) */
+/* Main App Light Canvas */
 .stApp {
     background-color: #F8FAFC;
+    color: #0F172A;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Hero Executive Card with Confined Subtle Moving Feature */
+/* Executive Hero Card Container */
 .hero-card {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-top: 4px solid #0284C7;
     border-radius: 16px;
     padding: 2.2rem 2.5rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.8rem;
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
     position: relative;
-    overflow: hidden; /* Keeps all moving elements strictly inside the card */
+    overflow: hidden;
 }
 
-/* Ensure all text, title, description, and badges sit above the background graphic */
-.hero-card > * {
+/* Content relative positioning over background graphics */
+.hero-card-content {
     position: relative;
     z-index: 2;
+    max-width: 820px;
 }
 
-/* Confined Moving Graphic Animation inside Hero Card */
-@keyframes heroCardAnimation {
-    0% {
-        background-position: -220px 50%, 0 0;
-    }
-    50% {
-        background-position: 50% 50%, 20px 20px;
-    }
-    100% {
-        background-position: calc(100% + 220px) 50%, 0 0;
-    }
-}
-
-.hero-card::before {
-    content: "";
+/* Sleek Geometric Tech Vector Graphics Overlay inside Hero Card */
+.hero-graphic-accent {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    top: -20px;
+    right: -30px;
+    width: 380px;
+    height: 100%;
     z-index: 1;
     pointer-events: none;
-    background-image: 
-        /* Subtle Blue Dotted Constellation Fish SVG */
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='M 15,50 L 40,25 L 80,18 L 120,30 L 145,50 L 120,70 L 80,82 L 40,75 Z' stroke='rgba(56,189,248,0.5)' stroke-width='1.2' fill='none'/%3E%3Cpath d='M 40,25 L 80,50 L 120,30' stroke='rgba(56,189,248,0.3)' stroke-width='1' fill='none'/%3E%3Cpath d='M 40,75 L 80,50 L 120,70' stroke='rgba(56,189,248,0.3)' stroke-width='1' fill='none'/%3E%3Cpath d='M 15,50 L 80,50 L 145,50' stroke='rgba(56,189,248,0.35)' stroke-width='1' fill='none'/%3E%3Cpath d='M 60,20 L 75,5 L 95,15' stroke='rgba(56,189,248,0.4)' stroke-width='1.2' fill='none'/%3E%3Cpath d='M 65,72 L 75,90 L 90,80' stroke='rgba(56,189,248,0.4)' stroke-width='1.2' fill='none'/%3E%3Cpath d='M 145,50 L 180,20 L 170,50 L 185,80 Z' stroke='rgba(56,189,248,0.5)' stroke-width='1.2' fill='rgba(56,189,248,0.08)'/%3E%3Ccircle cx='180' cy='20' r='3.5' fill='%2338BDF8'/%3E%3Ccircle cx='170' cy='50' r='3' fill='%230284C7'/%3E%3Ccircle cx='185' cy='80' r='3.5' fill='%2338BDF8'/%3E%3Ccircle cx='15' cy='50' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='40' cy='25' r='3.5' fill='%230284C7'/%3E%3Ccircle cx='80' cy='18' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='120' cy='30' r='3.5' fill='%230284C7'/%3E%3Ccircle cx='145' cy='50' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='120' cy='70' r='3.5' fill='%230284C7'/%3E%3Ccircle cx='80' cy='82' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='40' cy='75' r='3.5' fill='%230284C7'/%3E%3Ccircle cx='45' cy='40' r='3' fill='%2360A5FA'/%3E%3Ccircle cx='80' cy='50' r='4' fill='%2338BDF8'/%3E%3C/svg%3E"),
-        /* Ambient Subtle Dotted Mesh overlay inside Card */
-        radial-gradient(rgba(56, 189, 248, 0.12) 1.5px, transparent 1.5px);
-    background-repeat: no-repeat, repeat;
-    background-size: 180px 90px, 30px 30px;
-    animation: heroCardAnimation 18s ease-in-out infinite;
-    opacity: 0.65;
+    opacity: 0.85;
 }
 
 .hero-name {
@@ -82,32 +63,37 @@ st.markdown("""<style>
     letter-spacing: -0.02em;
     margin-bottom: 0.2rem;
 }
+
 .hero-tagline {
     font-size: 1.15rem;
     font-weight: 600;
     color: #0284C7;
     margin-bottom: 0.8rem;
 }
+
 .hero-desc {
     font-size: 0.98rem;
     color: #475569;
     line-height: 1.6;
-    max-width: 850px;
 }
+
+/* Badges Styling */
 .badge-container {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.55rem;
     flex-wrap: wrap;
-    margin-top: 1rem;
+    margin-top: 1.2rem;
 }
+
 .badge {
-    background-color: #F0F9FF;
+    background: #F0F9FF;
     color: #0369A1;
     font-size: 0.82rem;
     font-weight: 600;
-    padding: 0.3rem 0.8rem;
+    padding: 0.35rem 0.85rem;
     border-radius: 20px;
     border: 1px solid #BAE6FD;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 /* Starter Question Buttons */
@@ -121,14 +107,16 @@ st.markdown("""<style>
     padding: 0.8rem 1rem;
     width: 100%;
     text-align: left;
-    transition: all 0.2s ease;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
 }
+
 .stButton>button:hover {
     border-color: #38BDF8;
     color: #0284C7;
     background-color: #F0F9FF;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.12);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
 }
 
 /* Sidebar Styling */
@@ -166,23 +154,54 @@ with st.sidebar:
         st.rerun()
 
 # ---------------------------------------------------------
-# Header Hero Card (Containing Confined Moving Graphic)
+# Header Hero Card with Sleek Vector Network Graphic
 # ---------------------------------------------------------
 st.markdown("""
     <div class="hero-card">
-        <div class="hero-name">Maria-Elena Amandola</div>
-        <div class="hero-tagline">AI Digital Twin — Senior Technical Writer & CPRE Requirements Engineer</div>
-        <div class="hero-desc">
-            Welcome! I am an interactive AI representative trained strictly on Maria-Elena's verified resume and portfolio. 
-            Ask me about her experience leading Docs-as-Code pipelines, specifying REST APIs, authoring CPRE requirements, or delivering technical documentation for enterprise clients in Pharma, FinTech, and GovTech.
+        <div class="hero-graphic-accent">
+            <svg viewBox="0 0 350 250" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0284C7" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.05"/>
+                    </linearGradient>
+                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#0284C7" stop-opacity="0.4"/>
+                        <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.1"/>
+                    </linearGradient>
+                </defs>
+                <!-- Geometric Network Lines -->
+                <polygon points="120,20 280,40 320,160 180,210 80,130" fill="url(#grad1)" stroke="url(#grad2)" stroke-width="1.5"/>
+                <line x1="120" y1="20" x2="320" y2="160" stroke="#0284C7" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+                <line x1="280" y1="40" x2="180" y2="210" stroke="#38BDF8" stroke-width="1" opacity="0.4"/>
+                <line x1="80" y1="130" x2="280" y2="40" stroke="#0284C7" stroke-width="1" opacity="0.4"/>
+                <!-- SleekGlowing Nodes -->
+                <circle cx="120" cy="20" r="4" fill="#0284C7"/>
+                <circle cx="280" cy="40" r="5" fill="#38BDF8"/>
+                <circle cx="320" cy="160" r="4" fill="#06B6D4"/>
+                <circle cx="180" cy="210" r="4.5" fill="#0284C7"/>
+                <circle cx="80" cy="130" r="5" fill="#38BDF8"/>
+                <circle cx="200" cy="95" r="3" fill="#60A5FA"/>
+                <!-- Architectural Accent Rings -->
+                <circle cx="280" cy="40" r="12" stroke="#38BDF8" stroke-width="1" fill="none" opacity="0.3"/>
+                <circle cx="80" cy="130" r="14" stroke="#0284C7" stroke-width="1" fill="none" opacity="0.25"/>
+            </svg>
         </div>
-        <div class="badge-container">
-            <span class="badge">Docs-as-Code</span>
-            <span class="badge">REST APIs & OpenAPI</span>
-            <span class="badge">CPRE Certified (IREB)</span>
-            <span class="badge">DITA / XML</span>
-            <span class="badge">Agile & Business Analysis</span>
-            <span class="badge">xMBA Applied AI</span>
+        <div class="hero-card-content">
+            <div class="hero-name">Maria-Elena Amandola</div>
+            <div class="hero-tagline">AI Digital Twin — Senior Technical Writer & CPRE Requirements Engineer</div>
+            <div class="hero-desc">
+                Welcome! I am an interactive AI representative trained strictly on Maria-Elena's verified resume and portfolio. 
+                Ask me about her experience leading Docs-as-Code pipelines, specifying REST APIs, authoring CPRE requirements, or delivering technical documentation for enterprise clients in Pharma, FinTech, and GovTech.
+            </div>
+            <div class="badge-container">
+                <span class="badge">Docs-as-Code</span>
+                <span class="badge">REST APIs & OpenAPI</span>
+                <span class="badge">CPRE Certified (IREB)</span>
+                <span class="badge">DITA / XML</span>
+                <span class="badge">Agile & Business Analysis</span>
+                <span class="badge">xMBA Applied AI</span>
+            </div>
         </div>
     </div>
 """, unsafe_allow_html=True)
@@ -226,6 +245,7 @@ TONE & STYLE:
 - Answer directly with concrete examples from her actual companies and deliverables.
 """
 
+# Retrieve & sanitize API key
 raw_key = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY", "")
 api_key = str(raw_key).strip('"\' \n\t')
 
@@ -233,12 +253,15 @@ if not api_key:
     st.error("⚠️ `GEMINI_API_KEY` is missing from Streamlit Secrets.")
     st.stop()
 
+# Initialize Gemini Client
 client = genai.Client(api_key=api_key)
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# Starter Questions
+# ---------------------------------------------------------
+# Recruiter Starter Questions
+# ---------------------------------------------------------
 st.markdown("#### 💡 Suggested Questions for Recruiters")
 col1, col2, col3 = st.columns(3)
 
@@ -265,12 +288,16 @@ with col3:
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# Render Chat
+# ---------------------------------------------------------
+# Render Chat Dialogue
+# ---------------------------------------------------------
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-# Chat Input
+# ---------------------------------------------------------
+# Chat Input & Response Handling
+# ---------------------------------------------------------
 if prompt := st.chat_input("Ask anything about Elena's technical stack, project history, or methodology..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
