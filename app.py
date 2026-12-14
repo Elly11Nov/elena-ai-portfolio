@@ -5,7 +5,7 @@ from google import genai
 from google.genai import types
 
 # ---------------------------------------------------------
-# Page Configuration & Clean Executive Light UI Styling
+# Page Configuration & Executive Light UI Styling
 # ---------------------------------------------------------
 st.set_page_config(
     page_title="Maria-Elena Amandola | AI Digital Twin",
@@ -15,40 +15,26 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------
-# Micro-Particle Mesh Constellation Canvas + Glassmorphism UI
+# Executive Light Theme
 # ---------------------------------------------------------
 st.markdown("""<style>
-/* Main App Pure White Background */
+/* Main App Light Canvas */
 .stApp {
-    background-color: #FFFFFF;
-    position: relative;
+    background-color: #F8FAFC;
+    color: #0F172A;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Fixed Canvas Container behind all Streamlit elements */
-#constellation-canvas-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 0;
-    pointer-events: none;
-}
-
-/* Translucent Frosted Glass Card Container */
+/* Executive Hero Card Container */
 .hero-card {
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-top: 4px solid #0284C7;
     border-radius: 16px;
     padding: 2.2rem 2.5rem;
     margin-bottom: 1.8rem;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.03), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
     position: relative;
-    z-index: 2;
 }
 
 .hero-name {
@@ -73,6 +59,7 @@ st.markdown("""<style>
     max-width: 850px;
 }
 
+/* Badges Styling */
 .badge-container {
     display: flex;
     gap: 0.55rem;
@@ -88,11 +75,12 @@ st.markdown("""<style>
     padding: 0.35rem 0.85rem;
     border-radius: 20px;
     border: 1px solid #BAE6FD;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
+/* Starter Question Buttons */
 .stButton>button {
-    background-color: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(12px);
+    background-color: #FFFFFF;
     color: #1E293B;
     border: 1px solid #E2E8F0;
     border-radius: 12px;
@@ -103,8 +91,6 @@ st.markdown("""<style>
     text-align: left;
     transition: all 0.2s ease-in-out;
     box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-    position: relative;
-    z-index: 2;
 }
 
 .stButton>button:hover {
@@ -115,132 +101,15 @@ st.markdown("""<style>
     box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
 }
 
+/* Sidebar Styling */
 section[data-testid="stSidebar"] {
-    background-color: rgba(255, 255, 255, 0.96);
+    background-color: #FFFFFF;
     border-right: 1px solid #E2E8F0;
-    z-index: 10;
 }
 </style>""", unsafe_allow_html=True)
 
 # ---------------------------------------------------------
-# Dynamic Micro-Particle Constellation Network JS Engine
-# ---------------------------------------------------------
-st.components.v1.html("""
-<div id="constellation-canvas-container">
-    <canvas id="constellationCanvas"></canvas>
-</div>
-<script>
-(function() {
-    const canvas = document.getElementById('constellationCanvas');
-    const ctx = canvas.getContext('2d');
-    
-    // Configurable Parameters
-    const CONFIG = {
-        PARTICLE_COUNT: 32,                 // Sparse & airy density
-        MAX_CONNECTION_DIST: 140,           // Distance threshold
-        MAX_CONNECTIONS_PER_NODE: 2,        // Delicate links
-        SPEED_FACTOR: 0.18,                 // Slow weightless float
-        LINE_OPACITY_MAX: 0.20,             // Ultra-subtle lines
-        LINE_WIDTH: 0.40,                   // Fine line stroke
-        PALETTE: [
-            { r: 201, g: 217, b: 235, a: 0.50 }, // Primary: Pale Blue (#C9D9EB)
-            { r: 220, g: 227, b: 236, a: 0.40 }, // Secondary: Soft Silver (#DCE3EC)
-            { r: 184, g: 200, b: 232, a: 0.45 }  // Accent: Muted Periwinkle (#B8C8E8)
-        ]
-    };
-    
-    let width, height;
-    let particles = [];
-    
-    function resize() {
-        width = window.innerWidth || document.documentElement.clientWidth || 1200;
-        height = window.innerHeight || document.documentElement.clientHeight || 800;
-        canvas.width = width;
-        canvas.height = height;
-    }
-    
-    function createParticle() {
-        const color = CONFIG.PALETTE[Math.floor(Math.random() * CONFIG.PALETTE.length)];
-        return {
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * CONFIG.SPEED_FACTOR,
-            vy: (Math.random() - 0.5) * CONFIG.SPEED_FACTOR,
-            radius: 0.3 + Math.random() * 0.5, // Microscopic specks (0.3px - 0.8px)
-            color: color,
-            alpha: color.a * (0.6 + Math.random() * 0.4),
-            phase: Math.random() * Math.PI * 2
-        };
-    }
-    
-    function init() {
-        resize();
-        particles = [];
-        for (let i = 0; i < CONFIG.PARTICLE_COUNT; i++) {
-            particles.push(createParticle());
-        }
-    }
-    
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-        
-        // Update positions & draw particles
-        for (let i = 0; i < particles.length; i++) {
-            let p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            p.phase += 0.01;
-            
-            // Screen bounce
-            if (p.x < 0 || p.x > width) p.vx *= -1;
-            if (p.y < 0 || p.y > height) p.vy *= -1;
-            
-            let currentAlpha = p.alpha * (0.85 + 0.15 * Math.sin(p.phase));
-            
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${currentAlpha})`;
-            ctx.fill();
-        }
-        
-        // Draw delicate network connections
-        for (let i = 0; i < particles.length; i++) {
-            let p1 = particles[i];
-            let connections = 0;
-            
-            for (let j = i + 1; j < particles.length; j++) {
-                if (connections >= CONFIG.MAX_CONNECTIONS_PER_NODE) break;
-                
-                let p2 = particles[j];
-                let dx = p1.x - p2.x;
-                let dy = p1.y - p2.y;
-                let dist = Math.sqrt(dx * dx + dy * dy);
-                
-                if (dist < CONFIG.MAX_CONNECTION_DIST) {
-                    let lineAlpha = (1 - dist / CONFIG.MAX_CONNECTION_DIST) * CONFIG.LINE_OPACITY_MAX;
-                    ctx.beginPath();
-                    ctx.moveTo(p1.x, p1.y);
-                    ctx.lineTo(p2.x, p2.y);
-                    ctx.strokeStyle = `rgba(186, 205, 230, ${lineAlpha})`;
-                    ctx.lineWidth = CONFIG.LINE_WIDTH;
-                    ctx.stroke();
-                    connections++;
-                }
-            }
-        }
-        
-        requestAnimationFrame(animate);
-    }
-    
-    window.addEventListener('resize', resize);
-    init();
-    animate();
-})();
-</script>
-""", height=0)
-
-# ---------------------------------------------------------
-# Sidebar Profile Brief & Contact
+# Sidebar Profile & Contact
 # ---------------------------------------------------------
 with st.sidebar:
     st.markdown("## 👤 Profile Brief")
@@ -259,7 +128,7 @@ with st.sidebar:
     st.markdown("- **Requirements:** CPRE Certified (IREB 2025), BPMN, UML, Jira/Confluence")
     st.markdown("- **Structured Authoring:** DITA/XML, IXIASOFT CCMS, Single-sourcing")
     st.markdown("- **Education:** xMBA in Applied AI (2026), BA (Hons) Info Systems")
-    st.markdown("- **Languages:** Italian (Native), English (Bilingual), German (B2), Spanish (C1/C2), French (C1)")
+    st.markdown("- **Languages:** Italian (Native), English (Bilingual), Spanish (C1/C2), French (C1), German (B2)")
 
     st.divider()
     if st.button("🔄 Clear Chat History"):
@@ -314,13 +183,6 @@ VERIFIED CAREER HISTORY & HIGHLIGHTS:
 12. expert.ai (Sep 2014 – Sep 2015): Documentation Lead for semantic SharePoint solutions.
 13. Amadeus IT Group (2011 – 2014): Senior Technical Writer / Team Lead (managed 4 writers) for rail reservation online help & Selling Platform.
 14. Symantec (2009 – 2011): Senior Information Developer. Co-led CMS migration from MadCap Flare to Vasont; administered wiki portal.
-
-VERIFIED LANGUAGES & CEFR PROFICIENCY:
-- German: B2 (Professional Working Proficiency), supported by BA (Hons) in Information Systems & Languages (German & Spanish) from UWE Bristol, and years of professional residency in Basel, Switzerland.
-- English: Bilingual / Near-Native (C2 — Cambridge Certificate of Proficiency in English).
-- Italian: Native speaker.
-- Spanish: C1 / C2 Fluent.
-- French: C1 Professional Working Proficiency.
 
 VERIFIED DOCS-AS-CODE & TECHNICAL STACK:
 - Docs-as-Code & Build Tooling: Git (GitHub, GitLab, Bitbucket), Markdown, AsciiDoc, Jekyll, Jenkins, CI/CD automated build workflows.
@@ -385,13 +247,13 @@ for msg in st.session_state.messages:
         st.markdown(msg["content"])
 
 # ---------------------------------------------------------
-# Robust Gemini API Calling (With Backoff & Model Retry)
+# Robust Response Generator (Using Official Active Model)
 # ---------------------------------------------------------
-def query_gemini(client, prompt, system_instruction):
-    models_to_try = ["gemini-2.5-flash", "gemini-1.5-flash"]
+def generate_response_with_retry(client, prompt, system_instruction):
+    candidate_models = ["gemini-3.8-flash", "gemini-1.5-flash"]
     
-    last_err = None
-    for model_name in models_to_try:
+    last_exception = None
+    for model_name in candidate_models:
         for attempt in range(3):
             try:
                 response = client.models.generate_content(
@@ -405,19 +267,22 @@ def query_gemini(client, prompt, system_instruction):
                 if response and response.text:
                     return response.text
             except Exception as e:
-                last_err = e
-                err_text = str(e).lower()
-                if "503" in err_text or "429" in err_text or "unavailable" in err_text or "overloaded" in err_text:
+                last_exception = e
+                err_str = str(e).lower()
+                if "503" in err_str or "unavailable" in err_str or "overloaded" in err_str or "429" in err_str:
                     time.sleep(1.5)
                     continue
-                elif "404" in err_text or "not_found" in err_text:
+                elif "404" in err_str or "not_found" in err_str:
                     break
                 else:
                     time.sleep(1.0)
                     continue
-                    
-    raise last_err or Exception("Service unavailable. Please retry.")
+    
+    raise last_exception or Exception("Unable to contact Gemini API service. Please try again.")
 
+# ---------------------------------------------------------
+# Chat Input & Response Handling
+# ---------------------------------------------------------
 if prompt := st.chat_input("Ask anything about Elena's technical stack, project history, or methodology..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
@@ -427,9 +292,9 @@ if prompt := st.chat_input("Ask anything about Elena's technical stack, project 
         response_placeholder = st.empty()
         with st.spinner("Analyzing profile background..."):
             try:
-                answer = query_gemini(client, prompt, SYSTEM_INSTRUCTION)
-                response_placeholder.markdown(answer)
-                st.session_state.messages.append({"role": "assistant", "content": answer})
+                answer_text = generate_response_with_retry(client, prompt, SYSTEM_INSTRUCTION)
+                response_placeholder.markdown(answer_text)
+                st.session_state.messages.append({"role": "assistant", "content": answer_text})
             except Exception as e:
-                st.error("⚠️ **Google Gemini API is experiencing temporary high demand.** Please wait 5 seconds and try again.")
-                st.caption(f"Error detail: {e}")
+                st.error("⚠️ **Google Gemini API is currently experiencing high demand.** Please wait a few seconds and try your question again.")
+                st.caption(f"Technical error detail: {e}")
