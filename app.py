@@ -1,6 +1,5 @@
 import os
 import streamlit as st
-import streamlit.components.v1 as components
 from google import genai
 from google.genai import types
 
@@ -14,102 +13,45 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Inject Animated Dotted Particle Mesh Background (Canvas)
-components.html("""
-<script>
-const doc = window.parent.document;
-if (!doc.getElementById('particle-canvas')) {
-    const canvas = doc.createElement('canvas');
-    canvas.id = 'particle-canvas';
-    canvas.style.position = 'fixed';
-    canvas.style.top = '0';
-    canvas.style.left = '0';
-    canvas.style.width = '100vw';
-    canvas.style.height = '100vh';
-    canvas.style.zIndex = '0';
-    canvas.style.pointerEvents = 'none';
-    canvas.style.opacity = '0.6';
-    doc.body.appendChild(canvas);
-    
-    const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.parent.innerWidth;
-    let height = canvas.height = window.parent.innerHeight;
-    
-    window.parent.addEventListener('resize', () => {
-        width = canvas.width = window.parent.innerWidth;
-        height = canvas.height = window.parent.innerHeight;
-    });
-    
-    // Floating dotted particles array
-    const particles = Array.from({ length: 55 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.7,
-        vy: (Math.random() - 0.5) * 0.7,
-        radius: Math.random() * 2.2 + 1
-    }));
-    
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-        
-        // Draw subtle connecting lines between nearby floating dots
-        for (let i = 0; i < particles.length; i++) {
-            for (let j = i + 1; j < particles.length; j++) {
-                const dx = particles[i].x - particles[j].x;
-                const dy = particles[i].y - particles[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 130) {
-                    ctx.beginPath();
-                    ctx.moveTo(particles[i].x, particles[i].y);
-                    ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.strokeStyle = `rgba(99, 102, 241, ${0.25 * (1 - dist / 130)})`;
-                    ctx.lineWidth = 0.8;
-                    ctx.stroke();
-                }
-            }
-        }
-        
-        // Move and render dots
-        particles.forEach(p => {
-            p.x += p.vx;
-            p.y += p.vy;
-            if (p.x < 0 || p.x > width) p.vx *= -1;
-            if (p.y < 0 || p.y > height) p.vy *= -1;
-            
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(79, 70, 229, 0.5)';
-            ctx.fill();
-        });
-        
-        requestAnimationFrame(animate);
-    }
-    animate();
-}
-</script>
-""", height=0)
-
-# Custom CSS for clean layout & semi-transparent cards to reveal background
+# Custom CSS for Pure CSS Animated Dotted Background & Card Styling
 st.markdown("""
     <style>
-    /* Main Background semi-translucent so animated canvas shows through */
+    /* Animated Dotted Mesh Background (Pure CSS - No iframe security blocks) */
+    @keyframes floatDots {
+        0% {
+            background-position: 0 0, 25px 25px, -15px 15px;
+        }
+        50% {
+            background-position: 30px 40px, -10px 50px, 15px -25px;
+        }
+        100% {
+            background-position: 0 0, 25px 25px, -15px 15px;
+        }
+    }
+
     .stApp {
-        background-color: rgba(248, 250, 252, 0.88);
+        background-color: #F8FAFC;
+        background-image: 
+            radial-gradient(rgba(79, 70, 229, 0.22) 1.8px, transparent 1.8px),
+            radial-gradient(rgba(99, 102, 241, 0.16) 2px, transparent 2px),
+            radial-gradient(rgba(147, 51, 234, 0.12) 2.2px, transparent 2.2px);
+        background-size: 45px 45px, 75px 75px, 105px 105px;
+        background-position: 0 0, 25px 25px, -15px 15px;
+        animation: floatDots 20s ease-in-out infinite;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     
     /* Hero Card */
     .hero-card {
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border: 1px solid #E2E8F0;
         border-top: 4px solid #4F46E5;
         border-radius: 16px;
         padding: 2.2rem 2.5rem;
         margin-bottom: 2rem;
         box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
-        position: relative;
-        z-index: 1;
     }
     .hero-name {
         font-size: 2.4rem;
@@ -148,7 +90,8 @@ st.markdown("""
 
     /* Starter Question Buttons */
     .stButton>button {
-        background-color: rgba(255, 255, 255, 0.95);
+        background-color: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
         color: #1E293B;
         border: 1px solid #E2E8F0;
         border-radius: 12px;
@@ -159,8 +102,6 @@ st.markdown("""
         text-align: left;
         transition: all 0.2s ease-in-out;
         box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-        position: relative;
-        z-index: 1;
     }
     .stButton>button:hover {
         border-color: #6366F1;
