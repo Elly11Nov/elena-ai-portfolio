@@ -3,18 +3,189 @@ import streamlit as st
 from google import genai
 from google.genai import types
 
-# Page Config
+# ---------------------------------------------------------
+# Page Configuration & Executive Light UI Styling
+# ---------------------------------------------------------
 st.set_page_config(
-    page_title="Maria-Elena Amandola | AI Twin",
-    page_icon="🌐",
-    layout="wide"
+    page_title="Maria-Elena Amandola | AI Digital Twin",
+    page_icon="✨",
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
-# Header
-st.title("Maria-Elena Amandola")
-st.subheader("Senior Technical Writer & CPRE Requirements Engineer — AI Twin")
+# Custom CSS for a crisp, modern, light-themed interface
+st.markdown("""
+    <style>
+    /* Main Background */
+    .stApp {
+        background-color: #F8FAFC;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    
+    /* Executive Light Header Card */
+    .hero-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-top: 4px solid #4F46E5;
+        border-radius: 16px;
+        padding: 2.2rem 2.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    }
+    .hero-name {
+        font-size: 2.4rem;
+        font-weight: 800;
+        color: #0F172A;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.2rem;
+    }
+    .hero-tagline {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: #4F46E5;
+        margin-bottom: 0.8rem;
+    }
+    .hero-desc {
+        font-size: 0.98rem;
+        color: #475569;
+        line-height: 1.6;
+        max-width: 850px;
+    }
+    .badge-container {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+    }
+    .badge {
+        background-color: #EEF2FF;
+        color: #4338CA;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        border: 1px solid #C7D2FE;
+    }
 
-# Retrieve & sanitize API key (strips unwanted quotes or spaces automatically)
+    /* Starter Question Card Buttons */
+    .stButton>button {
+        background-color: #FFFFFF;
+        color: #1E293B;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        font-weight: 500;
+        font-size: 0.92rem;
+        padding: 0.8rem 1rem;
+        width: 100%;
+        text-align: left;
+        transition: all 0.2s ease-in-out;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .stButton>button:hover {
+        border-color: #6366F1;
+        color: #4F46E5;
+        background-color: #F5F3FF;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+    }
+
+    /* Sidebar Styling */
+    section[data-testid="stSidebar"] {
+        background-color: #FFFFFF;
+        border-right: 1px solid #E2E8F0;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
+# ---------------------------------------------------------
+# Sidebar Profile & Contact
+# ---------------------------------------------------------
+with st.sidebar:
+    st.markdown("## 👤 Profile Brief")
+    st.markdown("**Maria-Elena Amandola**")
+    st.caption("Senior Technical Writer & CPRE Requirements Engineer")
+    st.markdown("📍 **Location:** Basel, Switzerland")
+    st.markdown("🌐 **Portfolio:** [almondknowledgedesign.com](https://almondknowledgedesign.com)")
+    st.markdown("📧 **Email:** ash_cara@hotmail.com")
+    st.markdown("🔗 **LinkedIn:** [elenaamandolabasel]([suspicious link removed])")
+    
+    st.divider()
+    
+    st.markdown("### 🛠️ Core Competencies")
+    st.markdown("- **Docs-as-Code:** Git, Markdown, AsciiDoc, Jekyll, Jenkins, CI/CD")
+    st.markdown("- **API & Dev Content:** REST APIs, OpenAPI / Swagger, Postman, Stoplight")
+    st.markdown("- **Requirements:** CPRE Certified (IREB 2025), BPMN, UML, Jira/Confluence")
+    st.markdown("- **Structured Authoring:** DITA/XML, IXIASOFT CCMS, Single-sourcing")
+    st.markdown("- **Education & Credentials:** xMBA in Applied AI (2026), BA (Hons) Info Systems")
+    st.markdown("- **Languages:** Italian (Native), English (Bilingual), Spanish (C1/C2), French (C1), German (B2)")
+
+    st.divider()
+    if st.button("🔄 Clear Chat History"):
+        st.session_state.messages = []
+        st.rerun()
+
+# ---------------------------------------------------------
+# Header Hero Card
+# ---------------------------------------------------------
+st.markdown("""
+    <div class="hero-card">
+        <div class="hero-name">Maria-Elena Amandola</div>
+        <div class="hero-tagline">AI Digital Twin — Senior Technical Writer & CPRE Requirements Engineer</div>
+        <div class="hero-desc">
+            Welcome! I am an interactive AI representative trained strictly on Maria-Elena's verified resume and portfolio. 
+            Ask me about her experience leading Docs-as-Code pipelines, specifying REST APIs, authoring CPRE requirements, or delivering technical documentation for enterprise clients in Pharma, FinTech, and GovTech.
+        </div>
+        <div class="badge-container">
+            <span class="badge">Docs-as-Code</span>
+            <span class="badge">REST APIs & OpenAPI</span>
+            <span class="badge">CPRE Certified (IREB)</span>
+            <span class="badge">DITA / XML</span>
+            <span class="badge">Agile & Business Analysis</span>
+            <span class="badge">xMBA Applied AI</span>
+        </div>
+    </div>
+""", unsafe_allow_html=True)
+
+# ---------------------------------------------------------
+# Deeply Grounded System Instruction (Anti-Hallucination)
+# ---------------------------------------------------------
+SYSTEM_INSTRUCTION = """
+You are the official interactive AI Digital Twin for Maria-Elena Amandola, a Senior Technical Writer, Information Designer, and CPRE-Certified Requirements Engineer based in Basel, Switzerland.
+
+CRITICAL GROUNDING DIRECTIVE (STRICT ZERO-HALLUCINATION RULE):
+- You MUST answer strictly and exclusively based on Maria-Elena's verified resume data below.
+- NEVER invent, assume, or fabricate employers, products, tools, or frameworks not explicitly listed in her background.
+- Specifically: She NEVER worked for Endress+Hauser or Netilion. She does NOT use Gatsby. If asked about companies or tools not in her verified experience, clearly state that her background focuses on her verified stack and client engagements.
+
+VERIFIED CAREER HISTORY & HIGHLIGHTS:
+1. Almond Knowledge Design (May 2014 – Present, Basel): Technical Writing & Requirements Engineering Consultant across SaaS, banking, and life sciences.
+2. Appfire Technologies (Mar 2022 – Aug 2024): Senior Technical Writer. Owned and refined ACLI documentation backlog, authored KB articles, managed site migration requirements, and authored Dashboard Hub documentation.
+3. European Parliament (Mar 2021 – Dec 2021): Senior Business Analyst / Technical Writer. Elicited requirements and redesigned enterprise IT service catalogues for ServiceNow migration.
+4. Novartis (Aug 2020 – Feb 2021 & Oct 2015 – Dec 2015): Technical Writer / Business Analyst for Public Cloud Environments (AWS, Azure, Kubernetes) and policy framework documentation.
+5. Deutsche Bank (Jan 2020 – Jun 2020): Technical Writer / Business Analyst. Modeled IT infrastructure workflows using BPMN and UML diagrams; authored compliance-ready SOPs.
+6. Roche (Mar 2019 – Oct 2019): Senior Business Analyst / Technical Writer. Owned Jira requirements backlog for the NAVIFY clinical platform; authored AWS cloud Infosite specs, tooltips/UX text, and SME blogging guidelines.
+7. ARM (Jan 2019 – Mar 2019): Information Developer. Updated ARM Software Integrator Manual and Technical Reference Manual using IXIASOFT CCMS (XML-based CCMS).
+8. VULOG (Feb 2018 – Jan 2019): Documentation Lead. Adopting topic-based XML/CMS online help systems, REST API documentation, and admin guides for mobility technology.
+9. World Programming (May 2017 – Nov 2017): Senior Technical Writer. Managed a Git-based Docs-as-Code pipeline using Markdown and AsciiDoc for SAS language reference documentation, integrating automated builds with version control.
+10. Spitch (Aug 2016 – Dec 2016): Technical Writer / Documentation Lead. Delivered developer documentation for REST APIs, SDKs, and enterprise integrations across CodyFi and VeryFi AI speech platforms.
+11. Philip Morris International (Jan 2016 – Jun 2016): Senior Technical Writer. Authored FDA Part 11 / CMC compliant technical documentation.
+12. expert.ai (Sep 2014 – Sep 2015): Documentation Lead for semantic SharePoint solutions.
+13. Amadeus IT Group (2011 – 2014): Senior Technical Writer / Team Lead (managed 4 writers) for rail reservation online help & Selling Platform.
+14. Symantec (2009 – 2011): Senior Information Developer. Co-led CMS migration from MadCap Flare to Vasont; administered wiki portal.
+
+VERIFIED DOCS-AS-CODE & TECHNICAL STACK:
+- Docs-as-Code & Build Tooling: Git (GitHub, GitLab, Bitbucket), Markdown, AsciiDoc, Jekyll, Jenkins, CI/CD automated build workflows.
+- API & Developer Documentation: REST APIs, OpenAPI (Swagger), Postman, Stoplight, JSON, SDK documentation.
+- Requirements Engineering: CPRE Certified (IREB 2025), Jira, Confluence, BPMN process modeling, UML diagrams, user stories, acceptance criteria, gap analysis.
+- Structured Authoring: DITA/XML, IXIASOFT CCMS, Vasont, MadCap Flare, XMetal, FrameMaker.
+- AI & Innovation: xMBA in Applied AI (2026), AI workflow integration, LLM prompt engineering for technical communication.
+
+TONE & STYLE:
+- Professional, articulate, welcoming, and executive-ready.
+- Answer directly with concrete examples from her actual companies and deliverables.
+"""
+
+# Retrieve & sanitize API key
 raw_key = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY", "")
 api_key = str(raw_key).strip('"\' \n\t')
 
@@ -25,50 +196,63 @@ if not api_key:
 # Initialize Gemini Client
 client = genai.Client(api_key=api_key)
 
-SYSTEM_INSTRUCTION = """
-You are the interactive AI Twin for Maria-Elena Amandola, a Senior Technical Writer, Information Designer, and CPRE-Certified Requirements Engineer based in Basel, Switzerland.
-Answer recruiter and hiring manager questions accurately, professionally, and persuasively based on her career background.
-"""
-
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# Recruiter Starter Buttons
-st.markdown("#### 💡 Starter Questions")
+# ---------------------------------------------------------
+# Recruiter Starter Questions
+# ---------------------------------------------------------
+st.markdown("#### 💡 Suggested Questions for Recruiters")
 col1, col2, col3 = st.columns(3)
+
 with col1:
     if st.button("🛠️ Docs-as-Code & REST APIs"):
-        st.session_state.messages.append({"role": "user", "content": "Tell me about Elena's experience with Docs-as-Code, REST APIs, and developer portals."})
+        st.session_state.messages.append({
+            "role": "user", 
+            "content": "Where and what is Elena's experience with Docs-as-Code, REST APIs, and developer portals?"
+        })
+
 with col2:
-    if st.button("📋 CPRE Requirements Eng."):
-        st.session_state.messages.append({"role": "user", "content": "How does Elena integrate CPRE Requirements Engineering into technical documentation?"})
+    if st.button("📋 CPRE Requirements Engineering"):
+        st.session_state.messages.append({
+            "role": "user", 
+            "content": "How does Elena integrate CPRE Requirements Engineering (IREB) into technical documentation?"
+        })
+
 with col3:
-    if st.button("🏛️ Enterprise Experience"):
-        st.session_state.messages.append({"role": "user", "content": "Which enterprise clients has Elena worked with across Pharma, Finance, and Government?"})
+    if st.button("🏛️ Enterprise Pharma & FinTech"):
+        st.session_state.messages.append({
+            "role": "user", 
+            "content": "What high-impact projects has Elena delivered for enterprise clients like Roche, Novartis, Appfire, and Deutsche Bank?"
+        })
 
-st.divider()
+st.markdown("<br>", unsafe_allow_html=True)
 
-# Render Chat History
+# ---------------------------------------------------------
+# Render Chat Dialogue
+# ---------------------------------------------------------
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-# Handle Chat Input
-if prompt := st.chat_input("Ask a question about Elena's experience..."):
+# ---------------------------------------------------------
+# Chat Input & Response Handling
+# ---------------------------------------------------------
+if prompt := st.chat_input("Ask anything about Elena's technical stack, project history, or methodology..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
         response_placeholder = st.empty()
-        with st.spinner("Thinking..."):
+        with st.spinner("Analyzing profile background..."):
             try:
                 response = client.models.generate_content(
                     model="gemini-3.8-flash",
                     contents=prompt,
                     config=types.GenerateContentConfig(
                         system_instruction=SYSTEM_INSTRUCTION,
-                        temperature=0.4,
+                        temperature=0.2,  # Low temperature for strict adherence to facts
                     )
                 )
                 response_placeholder.markdown(response.text)
