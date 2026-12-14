@@ -5,7 +5,7 @@ from google import genai
 from google.genai import types
 
 # ---------------------------------------------------------
-# Page Configuration & Executive Light UI Styling
+# Page Configuration & Clean Executive Light Styling
 # ---------------------------------------------------------
 st.set_page_config(
     page_title="Maria-Elena Amandola | AI Digital Twin",
@@ -15,30 +15,46 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------
-# Executive Light Theme
+# CSS: Clean Light Professional Executive UI
 # ---------------------------------------------------------
 st.markdown("""<style>
-/* Main App Light Canvas */
 .stApp {
     background-color: #F8FAFC;
     color: #0F172A;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Executive Hero Card Container */
 .hero-card {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-top: 4px solid #0284C7;
-    border-radius: 16px;
+    border-radius: 14px;
     padding: 2.2rem 2.5rem;
-    margin-bottom: 1.8rem;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
     position: relative;
+    overflow: hidden; /* Strictly confines vector graphics inside card */
+}
+
+.hero-card-content {
+    position: relative;
+    z-index: 2; /* Ensures text stays 100% readable on top */
+    max-width: 820px;
+}
+
+.hero-vector-bg {
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 450px;
+    height: 140%;
+    z-index: 1;
+    pointer-events: none; /* Prevents interaction issues */
+    opacity: 0.12; /* Ultra subtle, clean executive opacity */
 }
 
 .hero-name {
-    font-size: 2.4rem;
+    font-size: 2.3rem;
     font-weight: 800;
     color: #0F172A;
     letter-spacing: -0.02em;
@@ -46,7 +62,7 @@ st.markdown("""<style>
 }
 
 .hero-tagline {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 600;
     color: #0284C7;
     margin-bottom: 0.8rem;
@@ -56,15 +72,13 @@ st.markdown("""<style>
     font-size: 0.98rem;
     color: #475569;
     line-height: 1.6;
-    max-width: 850px;
 }
 
-/* Badges Styling */
 .badge-container {
     display: flex;
-    gap: 0.55rem;
+    gap: 0.5rem;
     flex-wrap: wrap;
-    margin-top: 1.2rem;
+    margin-top: 1.1rem;
 }
 
 .badge {
@@ -72,36 +86,31 @@ st.markdown("""<style>
     color: #0369A1;
     font-size: 0.82rem;
     font-weight: 600;
-    padding: 0.35rem 0.85rem;
+    padding: 0.3rem 0.8rem;
     border-radius: 20px;
     border: 1px solid #BAE6FD;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
-/* Starter Question Buttons */
 .stButton>button {
     background-color: #FFFFFF;
     color: #1E293B;
     border: 1px solid #E2E8F0;
-    border-radius: 12px;
+    border-radius: 10px;
     font-weight: 500;
     font-size: 0.92rem;
-    padding: 0.8rem 1rem;
+    padding: 0.75rem 1rem;
     width: 100%;
     text-align: left;
     transition: all 0.2s ease-in-out;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
 }
 
 .stButton>button:hover {
     border-color: #38BDF8;
     color: #0284C7;
     background-color: #F0F9FF;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
+    transform: translateY(-1px);
 }
 
-/* Sidebar Styling */
 section[data-testid="stSidebar"] {
     background-color: #FFFFFF;
     border-right: 1px solid #E2E8F0;
@@ -109,7 +118,7 @@ section[data-testid="stSidebar"] {
 </style>""", unsafe_allow_html=True)
 
 # ---------------------------------------------------------
-# Sidebar Profile & Contact
+# Sidebar Profile
 # ---------------------------------------------------------
 with st.sidebar:
     st.markdown("## 👤 Profile Brief")
@@ -136,29 +145,51 @@ with st.sidebar:
         st.rerun()
 
 # ---------------------------------------------------------
-# Header Hero Card
+# Header Hero Card with Embedded Subtle Inline Vector Graphic
 # ---------------------------------------------------------
 st.markdown("""
     <div class="hero-card">
-        <div class="hero-name">Maria-Elena Amandola</div>
-        <div class="hero-tagline">AI Digital Twin — Senior Technical Writer & CPRE Requirements Engineer</div>
-        <div class="hero-desc">
-            Welcome! I am an interactive AI representative trained strictly on Maria-Elena's verified resume and portfolio. 
-            Ask me about her experience leading Docs-as-Code pipelines, specifying REST APIs, authoring CPRE requirements, or delivering technical documentation for enterprise clients in Pharma, FinTech, and GovTech.
+        <!-- Subtle Inline Tech Mesh & Node Vector Watermark -->
+        <div class="hero-vector-bg">
+            <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
+                <path d="M50 40 L180 80 L300 30 L380 120 L280 220 L150 180 L50 250 Z" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <path d="M180 80 L280 220" stroke="#0284C7" stroke-width="1"/>
+                <path d="M300 30 L150 180" stroke="#0284C7" stroke-width="1"/>
+                <path d="M50 40 L280 220" stroke="#38BDF8" stroke-width="1"/>
+                <circle cx="50" cy="40" r="5" fill="#0284C7"/>
+                <circle cx="180" cy="80" r="6" fill="#0284C7"/>
+                <circle cx="300" cy="30" r="5" fill="#38BDF8"/>
+                <circle cx="380" cy="120" r="7" fill="#0284C7"/>
+                <circle cx="280" cy="220" r="6" fill="#38BDF8"/>
+                <circle cx="150" cy="180" r="5" fill="#0284C7"/>
+                <circle cx="50" cy="250" r="6" fill="#38BDF8"/>
+                <circle cx="215" cy="130" r="4" fill="#0284C7"/>
+                <!-- Architectural Accent Circles -->
+                <circle cx="380" cy="120" r="22" stroke="#0284C7" stroke-width="1" stroke-dasharray="2 4"/>
+                <circle cx="180" cy="80" r="16" stroke="#38BDF8" stroke-width="1"/>
+            </svg>
         </div>
-        <div class="badge-container">
-            <span class="badge">Docs-as-Code</span>
-            <span class="badge">REST APIs & OpenAPI</span>
-            <span class="badge">CPRE Certified (IREB)</span>
-            <span class="badge">DITA / XML</span>
-            <span class="badge">Agile & Business Analysis</span>
-            <span class="badge">xMBA Applied AI</span>
+        <div class="hero-card-content">
+            <div class="hero-name">Maria-Elena Amandola</div>
+            <div class="hero-tagline">AI Digital Twin — Senior Technical Writer & CPRE Requirements Engineer</div>
+            <div class="hero-desc">
+                Welcome! I am an interactive AI representative trained strictly on Maria-Elena's verified resume and portfolio. 
+                Ask me about her experience leading Docs-as-Code pipelines, specifying REST APIs, authoring CPRE requirements, or delivering technical documentation for enterprise clients in Pharma, FinTech, and GovTech.
+            </div>
+            <div class="badge-container">
+                <span class="badge">Docs-as-Code</span>
+                <span class="badge">REST APIs & OpenAPI</span>
+                <span class="badge">CPRE Certified (IREB)</span>
+                <span class="badge">DITA / XML</span>
+                <span class="badge">Agile & Business Analysis</span>
+                <span class="badge">xMBA Applied AI</span>
+            </div>
         </div>
     </div>
 """, unsafe_allow_html=True)
 
 # ---------------------------------------------------------
-# Deeply Grounded System Instruction (Strict Fact-Checking)
+# Deeply Grounded System Instruction
 # ---------------------------------------------------------
 SYSTEM_INSTRUCTION = """
 You are the official interactive AI Digital Twin for Maria-Elena Amandola, a Senior Technical Writer, Information Designer, and CPRE-Certified Requirements Engineer based in Basel, Switzerland.
@@ -196,7 +227,6 @@ TONE & STYLE:
 - Answer directly with concrete examples from her actual companies and deliverables.
 """
 
-# Retrieve & sanitize API key
 raw_key = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY", "")
 api_key = str(raw_key).strip('"\' \n\t')
 
@@ -204,15 +234,11 @@ if not api_key:
     st.error("⚠️ `GEMINI_API_KEY` is missing from Streamlit Secrets.")
     st.stop()
 
-# Initialize Gemini Client
 client = genai.Client(api_key=api_key)
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# ---------------------------------------------------------
-# Recruiter Starter Questions
-# ---------------------------------------------------------
 st.markdown("#### 💡 Suggested Questions for Recruiters")
 col1, col2, col3 = st.columns(3)
 
@@ -239,21 +265,15 @@ with col3:
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# ---------------------------------------------------------
-# Render Chat Dialogue
-# ---------------------------------------------------------
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-# ---------------------------------------------------------
-# Robust Response Generator (Using Official Active Model)
-# ---------------------------------------------------------
-def generate_response_with_retry(client, prompt, system_instruction):
-    candidate_models = ["gemini-3.8-flash", "gemini-1.5-flash"]
+def query_gemini(client, prompt, system_instruction):
+    models_to_try = ["gemini-2.5-flash", "gemini-1.5-flash"]
     
-    last_exception = None
-    for model_name in candidate_models:
+    last_err = None
+    for model_name in models_to_try:
         for attempt in range(3):
             try:
                 response = client.models.generate_content(
@@ -267,22 +287,19 @@ def generate_response_with_retry(client, prompt, system_instruction):
                 if response and response.text:
                     return response.text
             except Exception as e:
-                last_exception = e
-                err_str = str(e).lower()
-                if "503" in err_str or "unavailable" in err_str or "overloaded" in err_str or "429" in err_str:
+                last_err = e
+                err_text = str(e).lower()
+                if "503" in err_text or "429" in err_text or "unavailable" in err_text or "overloaded" in err_text:
                     time.sleep(1.5)
                     continue
-                elif "404" in err_str or "not_found" in err_str:
+                elif "404" in err_text or "not_found" in err_text:
                     break
                 else:
                     time.sleep(1.0)
                     continue
-    
-    raise last_exception or Exception("Unable to contact Gemini API service. Please try again.")
+                    
+    raise last_err or Exception("Service unavailable. Please retry.")
 
-# ---------------------------------------------------------
-# Chat Input & Response Handling
-# ---------------------------------------------------------
 if prompt := st.chat_input("Ask anything about Elena's technical stack, project history, or methodology..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
@@ -292,9 +309,9 @@ if prompt := st.chat_input("Ask anything about Elena's technical stack, project 
         response_placeholder = st.empty()
         with st.spinner("Analyzing profile background..."):
             try:
-                answer_text = generate_response_with_retry(client, prompt, SYSTEM_INSTRUCTION)
-                response_placeholder.markdown(answer_text)
-                st.session_state.messages.append({"role": "assistant", "content": answer_text})
+                answer = query_gemini(client, prompt, SYSTEM_INSTRUCTION)
+                response_placeholder.markdown(answer)
+                st.session_state.messages.append({"role": "assistant", "content": answer})
             except Exception as e:
-                st.error("⚠️ **Google Gemini API is currently experiencing high demand.** Please wait a few seconds and try your question again.")
-                st.caption(f"Technical error detail: {e}")
+                st.error("⚠️ **Google Gemini API is experiencing temporary high demand.** Please wait 5 seconds and try again.")
+                st.caption(f"Error detail: {e}")
