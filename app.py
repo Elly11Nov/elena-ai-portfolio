@@ -338,19 +338,16 @@ with st.sidebar:
         st.rerun()
 
 # =========================================================
-# 7. HERO HEADER - ORIGINAL DESIGN
+# 7. HERO HEADER
 # =========================================================
 
-st.markdown("""
+hero_html = textwrap.dedent("""
 <div class="hero-card">
-
-    <div class="hero-name">
-        Maria-Elena Amandola
-    </div>
+    <div class="hero-name">Maria-Elena Amandola</div>
 
     <div class="hero-tagline">
         AI Digital Twin — Senior Technical Writer
-        & CPRE Requirements Engineer
+        &amp; CPRE Requirements Engineer
     </div>
 
     <div class="hero-desc">
@@ -366,15 +363,17 @@ st.markdown("""
 
     <div class="badge-container">
         <span class="badge">Docs-as-Code</span>
-        <span class="badge">REST APIs & OpenAPI</span>
+        <span class="badge">REST APIs &amp; OpenAPI</span>
         <span class="badge">CPRE Certified (IREB)</span>
         <span class="badge">DITA / XML</span>
-        <span class="badge">Agile & Business Analysis</span>
+        <span class="badge">Agile &amp; Business Analysis</span>
         <span class="badge">xMBA Applied AI</span>
     </div>
-
 </div>
-""", unsafe_allow_html=True)
+""")
+
+st.markdown(hero_html, unsafe_allow_html=True)
+
 
 
 
