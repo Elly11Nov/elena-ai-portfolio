@@ -555,14 +555,14 @@ if user_prompt:
                     "Please try again."
                 )
 
-        except Exception:
+        except Exception as e:
 
-            st.error(
-                "I couldn't connect to the AI service "
-                "or generate a response. Please try again "
-                "in a moment."
-            )
+            # Show the actual exception temporarily so the API issue
+            # can be diagnosed. Do not display environment variables or secrets.
+            st.error("Gemini API error:")
+            st.write(f"Error type: {type(e).__name__}")
+            st.code(str(e), language="text")
 
-            # Remove unanswered user message so that
-            # the conversation remains consistent.
-            st.session_state.messages.pop()
+            # Keep the conversation history consistent after a failed request.
+            if st.session_state.messages and st.session_state.messages[-1].get("role") == "user":
+                st.session_state.messages.pop()
