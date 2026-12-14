@@ -247,15 +247,13 @@ for msg in st.session_state.messages:
         st.markdown(msg["content"])
 
 # ---------------------------------------------------------
-# Resilient Generation Function (Retry on 503 + Valid Fallbacks)
+# Robust Response Generator (Using Official Active Model)
 # ---------------------------------------------------------
 def generate_response_with_retry(client, prompt, system_instruction):
-    # Standard active supported Gemini models in Google GenAI SDK
-    candidate_models = ["gemini-2.5-flash", "gemini-1.5-flash", "gemini-2.5-pro"]
+    candidate_models = ["gemini-3.8-flash", "gemini-1.5-flash"]
     
     last_exception = None
     for model_name in candidate_models:
-        # Up to 3 retries per model with backoff if experiencing 503/429 high demand
         for attempt in range(3):
             try:
                 response = client.models.generate_content(
@@ -271,18 +269,15 @@ def generate_response_with_retry(client, prompt, system_instruction):
             except Exception as e:
                 last_exception = e
                 err_str = str(e).lower()
-                # If 503 (Unavailable / Overloaded) or 429 (Rate limit), wait 1 sec and retry
                 if "503" in err_str or "unavailable" in err_str or "overloaded" in err_str or "429" in err_str:
-                    time.sleep(1.2)
+                    time.sleep(1.5)
                     continue
-                # If 404 (Not Found / Model deprecated), break inner loop immediately to try next candidate model
                 elif "404" in err_str or "not_found" in err_str:
                     break
                 else:
                     time.sleep(1.0)
                     continue
     
-    # If all candidate models and retries failed, raise the last exception
     raise last_exception or Exception("Unable to contact Gemini API service. Please try again.")
 
 # ---------------------------------------------------------
@@ -301,5 +296,5 @@ if prompt := st.chat_input("Ask anything about Elena's technical stack, project 
                 response_placeholder.markdown(answer_text)
                 st.session_state.messages.append({"role": "assistant", "content": answer_text})
             except Exception as e:
-                st.error("⚠️ **Google Gemini API is currently experiencing peak server demand.** Please wait 5 seconds and press Enter to retry your question.")
+                st.error("⚠️ **Google Gemini API is currently experiencing high demand.** Please wait a few seconds and try your question again.")
                 st.caption(f"Technical error detail: {e}")
