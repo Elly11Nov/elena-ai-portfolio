@@ -63,26 +63,14 @@ if prompt := st.chat_input("Ask a question about Elena's experience..."):
         response_placeholder = st.empty()
         with st.spinner("Thinking..."):
             try:
-                # Try gemini-2.0-flash first; fall back to gemini-1.5-flash if unavailable
-                try:
-                    response = client.models.generate_content(
-                        model="gemini-2.0-flash",
-                        contents=prompt,
-                        config=types.GenerateContentConfig(
-                            system_instruction=SYSTEM_INSTRUCTION,
-                            temperature=0.4,
-                        )
+                response = client.models.generate_content(
+                    model="gemini-2.0-flash",
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_INSTRUCTION,
+                        temperature=0.4,
                     )
-                except Exception:
-                    response = client.models.generate_content(
-                        model="gemini-1.5-flash",
-                        contents=prompt,
-                        config=types.GenerateContentConfig(
-                            system_instruction=SYSTEM_INSTRUCTION,
-                            temperature=0.4,
-                        )
-                    )
-                
+                )
                 response_placeholder.markdown(response.text)
                 st.session_state.messages.append({"role": "assistant", "content": response.text})
             except Exception as e:
