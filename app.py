@@ -14,7 +14,7 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------
-# CSS & Animated Dotted Blue Fish HTML (Unindented to prevent Code Block interpretation)
+# CSS & Animated Dotted Blue Fish HTML (Subtle Background Layer)
 # ---------------------------------------------------------
 st.markdown("""<style>
 /* Main App Container */
@@ -25,7 +25,13 @@ st.markdown("""<style>
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Fixed Background Layer for Swimming Dotted Fish */
+/* Ensure Streamlit Content Containers sit above the background (z-index: 1) */
+[data-testid="stMainBlockContainer"], .main, .block-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Fixed Background Layer for Swimming Dotted Fish (z-index: 0, low opacity) */
 .fish-bg-container {
     position: fixed;
     top: 0;
@@ -34,6 +40,7 @@ st.markdown("""<style>
     height: 100vh;
     pointer-events: none;
     z-index: 0;
+    opacity: 0.35; /* Subtle background graphic */
     overflow: hidden;
 }
 
@@ -42,12 +49,12 @@ st.markdown("""<style>
         transform: translate(-250px, 15vh) scale(0.9) rotate(2deg);
         opacity: 0;
     }
-    10% { opacity: 0.85; }
+    10% { opacity: 0.7; }
     50% {
         transform: translate(45vw, 25vh) scale(1.05) rotate(-3deg);
-        opacity: 0.95;
+        opacity: 0.85;
     }
-    90% { opacity: 0.85; }
+    90% { opacity: 0.7; }
     100% {
         transform: translate(105vw, 12vh) scale(0.9) rotate(2deg);
         opacity: 0;
@@ -59,12 +66,12 @@ st.markdown("""<style>
         transform: translate(105vw, 65vh) scale(-0.7, 0.7) rotate(-2deg);
         opacity: 0;
     }
-    15% { opacity: 0.6; }
+    15% { opacity: 0.5; }
     50% {
         transform: translate(50vw, 55vh) scale(-0.8, 0.8) rotate(3deg);
-        opacity: 0.75;
+        opacity: 0.65;
     }
-    85% { opacity: 0.6; }
+    85% { opacity: 0.5; }
     100% {
         transform: translate(-250px, 70vh) scale(-0.7, 0.7) rotate(-2deg);
         opacity: 0;
@@ -80,17 +87,17 @@ st.markdown("""<style>
     position: absolute;
     width: 240px;
     height: 140px;
-    animation: swimFish1 22s linear infinite;
-    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.65));
+    animation: swimFish1 24s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.5));
 }
 
 .fish-svg-2 {
     position: absolute;
     width: 180px;
     height: 110px;
-    animation: swimFish2 32s linear infinite;
-    animation-delay: 5s;
-    filter: drop-shadow(0 0 6px rgba(14, 165, 233, 0.5));
+    animation: swimFish2 34s linear infinite;
+    animation-delay: 6s;
+    filter: drop-shadow(0 0 4px rgba(14, 165, 233, 0.4));
 }
 
 .fish-tail {
@@ -105,15 +112,15 @@ st.markdown("""<style>
 
 .stApp {
     background-image: 
-        radial-gradient(rgba(56, 189, 248, 0.25) 1.8px, transparent 1.8px),
-        radial-gradient(rgba(14, 165, 233, 0.18) 2px, transparent 2px);
+        radial-gradient(rgba(56, 189, 248, 0.18) 1.8px, transparent 1.8px),
+        radial-gradient(rgba(14, 165, 233, 0.12) 2px, transparent 2px);
     background-size: 50px 50px, 90px 90px;
     animation: ambientFloat 25s ease-in-out infinite;
 }
 
 /* Hero Card Styling */
 .hero-card {
-    background: rgba(255, 255, 255, 0.93);
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid #E2E8F0;
@@ -123,7 +130,7 @@ st.markdown("""<style>
     margin-bottom: 2rem;
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 .hero-name {
     font-size: 2.4rem;
@@ -162,7 +169,7 @@ st.markdown("""<style>
 
 /* Starter Question Buttons */
 .stButton>button {
-    background-color: rgba(255, 255, 255, 0.93);
+    background-color: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(8px);
     color: #1E293B;
     border: 1px solid #E2E8F0;
@@ -175,7 +182,7 @@ st.markdown("""<style>
     transition: all 0.2s ease-in-out;
     box-shadow: 0 2px 4px rgba(0,0,0,0.02);
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 .stButton>button:hover {
     border-color: #38BDF8;
@@ -187,22 +194,22 @@ st.markdown("""<style>
 
 /* Sidebar Styling */
 section[data-testid="stSidebar"] {
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: rgba(255, 255, 255, 0.96);
     border-right: 1px solid #E2E8F0;
-    z-index: 2;
+    z-index: 10;
 }
 </style>
 
 <div class="fish-bg-container">
     <svg class="fish-svg-1" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 15,50 L 40,25 L 80,18 L 120,30 L 145,50 L 120,70 L 80,82 L 40,75 Z" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.2" fill="none"/>
-        <path d="M 40,25 L 80,50 L 120,30" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1" fill="none"/>
-        <path d="M 40,75 L 80,50 L 120,70" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1" fill="none"/>
-        <path d="M 15,50 L 80,50 L 145,50" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1" fill="none"/>
-        <path d="M 60,20 L 75,5 L 95,15" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.2" fill="none"/>
-        <path d="M 65,72 L 75,90 L 90,80" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1.2" fill="none"/>
+        <path d="M 15,50 L 40,25 L 80,18 L 120,30 L 145,50 L 120,70 L 80,82 L 40,75 Z" stroke="rgba(56, 189, 248, 0.5)" stroke-width="1.2" fill="none"/>
+        <path d="M 40,25 L 80,50 L 120,30" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1" fill="none"/>
+        <path d="M 40,75 L 80,50 L 120,70" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1" fill="none"/>
+        <path d="M 15,50 L 80,50 L 145,50" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1" fill="none"/>
+        <path d="M 60,20 L 75,5 L 95,15" stroke="rgba(56, 189, 248, 0.5)" stroke-width="1.2" fill="none"/>
+        <path d="M 65,72 L 75,90 L 90,80" stroke="rgba(56, 189, 248, 0.5)" stroke-width="1.2" fill="none"/>
         <g class="fish-tail">
-            <path d="M 145,50 L 180,20 L 170,50 L 185,80 Z" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1.2" fill="rgba(56, 189, 248, 0.1)"/>
+            <path d="M 145,50 L 180,20 L 170,50 L 185,80 Z" stroke="rgba(56, 189, 248, 0.6)" stroke-width="1.2" fill="rgba(56, 189, 248, 0.1)"/>
             <circle cx="180" cy="20" r="3.5" fill="#38BDF8"/>
             <circle cx="170" cy="50" r="3" fill="#0284C7"/>
             <circle cx="185" cy="80" r="3.5" fill="#38BDF8"/>
