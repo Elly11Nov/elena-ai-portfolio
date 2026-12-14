@@ -3,9 +3,6 @@ import streamlit as st
 from google import genai
 from google.genai import types
 
-# ---------------------------------------------------------
-# Page Configuration & Executive Light UI Styling
-# ---------------------------------------------------------
 st.set_page_config(
     page_title="Maria-Elena Amandola | AI Digital Twin",
     page_icon="✨",
@@ -13,112 +10,54 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ---------------------------------------------------------
-# CSS & Animated Dotted Blue Fish HTML (Subtle Background Layer)
-# ---------------------------------------------------------
 st.markdown("""<style>
-/* Main App Container */
 .stApp {
     background-color: #F8FAFC;
     position: relative;
-    overflow-x: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Ensure Streamlit Content Containers sit above the background (z-index: 1) */
-[data-testid="stMainBlockContainer"], .main, .block-container {
-    position: relative;
-    z-index: 1;
+@keyframes swimFish {
+    0% { background-position: -260px 22vh, calc(100vw + 200px) 68vh; opacity: 0; }
+    12% { opacity: 0.45; }
+    50% { background-position: 45vw 32vh, 48vw 58vh; opacity: 0.55; }
+    88% { opacity: 0.45; }
+    100% { background-position: calc(100vw + 260px) 18vh, -260px 72vh; opacity: 0; }
 }
 
-/* Fixed Background Layer for Swimming Dotted Fish (z-index: 0, low opacity) */
-.fish-bg-container {
+.stApp::before {
+    content: "";
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    pointer-events: none;
     z-index: 0;
-    opacity: 0.35; /* Subtle background graphic */
-    overflow: hidden;
-}
-
-@keyframes swimFish1 {
-    0% {
-        transform: translate(-250px, 15vh) scale(0.9) rotate(2deg);
-        opacity: 0;
-    }
-    10% { opacity: 0.7; }
-    50% {
-        transform: translate(45vw, 25vh) scale(1.05) rotate(-3deg);
-        opacity: 0.85;
-    }
-    90% { opacity: 0.7; }
-    100% {
-        transform: translate(105vw, 12vh) scale(0.9) rotate(2deg);
-        opacity: 0;
-    }
-}
-
-@keyframes swimFish2 {
-    0% {
-        transform: translate(105vw, 65vh) scale(-0.7, 0.7) rotate(-2deg);
-        opacity: 0;
-    }
-    15% { opacity: 0.5; }
-    50% {
-        transform: translate(50vw, 55vh) scale(-0.8, 0.8) rotate(3deg);
-        opacity: 0.65;
-    }
-    85% { opacity: 0.5; }
-    100% {
-        transform: translate(-250px, 70vh) scale(-0.7, 0.7) rotate(-2deg);
-        opacity: 0;
-    }
-}
-
-@keyframes tailWiggle {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(10deg); }
-}
-
-.fish-svg-1 {
-    position: absolute;
-    width: 240px;
-    height: 140px;
-    animation: swimFish1 24s linear infinite;
-    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.5));
-}
-
-.fish-svg-2 {
-    position: absolute;
-    width: 180px;
-    height: 110px;
-    animation: swimFish2 34s linear infinite;
-    animation-delay: 6s;
-    filter: drop-shadow(0 0 4px rgba(14, 165, 233, 0.4));
-}
-
-.fish-tail {
-    transform-origin: 145px 50px;
-    animation: tailWiggle 1.6s ease-in-out infinite;
-}
-
-@keyframes ambientFloat {
-    0%, 100% { background-position: 0 0, 30px 30px; }
-    50% { background-position: 20px 40px, -10px 10px; }
-}
-
-.stApp {
+    pointer-events: none;
     background-image: 
-        radial-gradient(rgba(56, 189, 248, 0.18) 1.8px, transparent 1.8px),
-        radial-gradient(rgba(14, 165, 233, 0.12) 2px, transparent 2px);
-    background-size: 50px 50px, 90px 90px;
-    animation: ambientFloat 25s ease-in-out infinite;
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='M 15,50 L 40,25 L 80,18 L 120,30 L 145,50 L 120,70 L 80,82 L 40,75 Z' stroke='rgba(56,189,248,0.7)' stroke-width='1.5' fill='none'/%3E%3Cpath d='M 40,25 L 80,50 L 120,30' stroke='rgba(56,189,248,0.45)' stroke-width='1' fill='none'/%3E%3Cpath d='M 40,75 L 80,50 L 120,70' stroke='rgba(56,189,248,0.45)' stroke-width='1' fill='none'/%3E%3Cpath d='M 15,50 L 80,50 L 145,50' stroke='rgba(56,189,248,0.55)' stroke-width='1' fill='none'/%3E%3Cpath d='M 60,20 L 75,5 L 95,15' stroke='rgba(56,189,248,0.65)' stroke-width='1.5' fill='none'/%3E%3Cpath d='M 65,72 L 75,90 L 90,80' stroke='rgba(56,189,248,0.65)' stroke-width='1.5' fill='none'/%3E%3Cpath d='M 145,50 L 180,20 L 170,50 L 185,80 Z' stroke='rgba(56,189,248,0.75)' stroke-width='1.5' fill='rgba(56,189,248,0.15)'/%3E%3Ccircle cx='180' cy='20' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='170' cy='50' r='3.5' fill='%230284C7'/%3E%3Ccircle cx='185' cy='80' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='15' cy='50' r='5' fill='%2338BDF8'/%3E%3Ccircle cx='40' cy='25' r='4' fill='%230284C7'/%3E%3Ccircle cx='80' cy='18' r='4.5' fill='%2338BDF8'/%3E%3Ccircle cx='120' cy='30' r='4' fill='%230284C7'/%3E%3Ccircle cx='145' cy='50' r='4.5' fill='%2338BDF8'/%3E%3Ccircle cx='120' cy='70' r='4' fill='%230284C7'/%3E%3Ccircle cx='80' cy='82' r='4.5' fill='%2338BDF8'/%3E%3Ccircle cx='40' cy='75' r='4' fill='%230284C7'/%3E%3Ccircle cx='45' cy='40' r='3.5' fill='%2360A5FA'/%3E%3Ccircle cx='80' cy='50' r='4.5' fill='%2338BDF8'/%3E%3Ccircle cx='75' cy='5' r='3.5' fill='%237DD3FC'/%3E%3Ccircle cx='95' cy='15' r='3' fill='%2338BDF8'/%3E%3Ccircle cx='75' cy='90' r='3.5' fill='%237DD3FC'/%3E%3Ccircle cx='90' cy='80' r='3' fill='%2338BDF8'/%3E%3C%2Fsvg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='M 15,50 L 40,25 L 80,18 L 120,30 L 145,50 L 120,70 L 80,82 L 40,75 Z' stroke='rgba(56,189,248,0.7)' stroke-width='1.5' fill='none'/%3E%3Cpath d='M 40,25 L 80,50 L 120,30' stroke='rgba(56,189,248,0.45)' stroke-width='1' fill='none'/%3E%3Cpath d='M 40,75 L 80,50 L 120,70' stroke='rgba(56,189,248,0.45)' stroke-width='1' fill='none'/%3E%3Cpath d='M 15,50 L 80,50 L 145,50' stroke='rgba(56,189,248,0.55)' stroke-width='1' fill='none'/%3E%3Cpath d='M 60,20 L 75,5 L 95,15' stroke='rgba(56,189,248,0.65)' stroke-width='1.5' fill='none'/%3E%3Cpath d='M 65,72 L 75,90 L 90,80' stroke='rgba(56,189,248,0.65)' stroke-width='1.5' fill='none'/%3E%3Cpath d='M 145,50 L 180,20 L 170,50 L 185,80 Z' stroke='rgba(56,189,248,0.75)' stroke-width='1.5' fill='rgba(56,189,248,0.15)'/%3E%3Ccircle cx='180' cy='20' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='170' cy='50' r='3.5' fill='%230284C7'/%3E%3Ccircle cx='185' cy='80' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='15' cy='50' r='5' fill='%2338BDF8'/%3E%3Ccircle cx='40' cy='25' r='4' fill='%230284C7'/%3E%3Ccircle cx='80' cy='18' r='4.5' fill='%2338BDF8'/%3E%3Ccircle cx='120' cy='30' r='4' fill='%230284C7'/%3E%3Ccircle cx='145' cy='50' r='4.5' fill='%2338BDF8'/%3E%3Ccircle cx='120' cy='70' r='4' fill='%230284C7'/%3E%3Ccircle cx='80' cy='82' r='4.5' fill='%2338BDF8'/%3E%3Ccircle cx='40' cy='75' r='4' fill='%230284C7'/%3E%3Ccircle cx='45' cy='40' r='3.5' fill='%2360A5FA'/%3E%3Ccircle cx='80' cy='50' r='4.5' fill='%2338BDF8'/%3E%3Ccircle cx='75' cy='5' r='3.5' fill='%237DD3FC'/%3E%3Ccircle cx='95' cy='15' r='3' fill='%2338BDF8'/%3E%3Ccircle cx='75' cy='90' r='3.5' fill='%237DD3FC'/%3E%3Ccircle cx='90' cy='80' r='3' fill='%2338BDF8'/%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat, no-repeat;
+    background-size: 240px 120px, 170px 85px;
+    animation: swimFish 26s linear infinite;
 }
 
-/* Hero Card Styling */
+.stApp::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    background-image: 
+        radial-gradient(rgba(56, 189, 248, 0.20) 1.8px, transparent 1.8px),
+        radial-gradient(rgba(14, 165, 233, 0.14) 2px, transparent 2px);
+    background-size: 45px 45px, 85px 85px;
+    opacity: 0.8;
+}
+
 .hero-card {
     background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(12px);
@@ -132,42 +71,12 @@ st.markdown("""<style>
     position: relative;
     z-index: 2;
 }
-.hero-name {
-    font-size: 2.4rem;
-    font-weight: 800;
-    color: #0F172A;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.2rem;
-}
-.hero-tagline {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: #0284C7;
-    margin-bottom: 0.8rem;
-}
-.hero-desc {
-    font-size: 0.98rem;
-    color: #475569;
-    line-height: 1.6;
-    max-width: 850px;
-}
-.badge-container {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    margin-top: 1rem;
-}
-.badge {
-    background-color: #F0F9FF;
-    color: #0369A1;
-    font-size: 0.82rem;
-    font-weight: 600;
-    padding: 0.3rem 0.8rem;
-    border-radius: 20px;
-    border: 1px solid #BAE6FD;
-}
+.hero-name { font-size: 2.4rem; font-weight: 800; color: #0F172A; letter-spacing: -0.02em; margin-bottom: 0.2rem; }
+.hero-tagline { font-size: 1.15rem; font-weight: 600; color: #0284C7; margin-bottom: 0.8rem; }
+.hero-desc { font-size: 0.98rem; color: #475569; line-height: 1.6; max-width: 850px; }
+.badge-container { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+.badge { background-color: #F0F9FF; color: #0369A1; font-size: 0.82rem; font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 20px; border: 1px solid #BAE6FD; }
 
-/* Starter Question Buttons */
 .stButton>button {
     background-color: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(8px);
@@ -192,65 +101,13 @@ st.markdown("""<style>
     box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
 }
 
-/* Sidebar Styling */
 section[data-testid="stSidebar"] {
     background-color: rgba(255, 255, 255, 0.96);
     border-right: 1px solid #E2E8F0;
     z-index: 10;
 }
-</style>
+</style>""", unsafe_allow_html=True)
 
-<div class="fish-bg-container">
-    <svg class="fish-svg-1" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 15,50 L 40,25 L 80,18 L 120,30 L 145,50 L 120,70 L 80,82 L 40,75 Z" stroke="rgba(56, 189, 248, 0.5)" stroke-width="1.2" fill="none"/>
-        <path d="M 40,25 L 80,50 L 120,30" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1" fill="none"/>
-        <path d="M 40,75 L 80,50 L 120,70" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1" fill="none"/>
-        <path d="M 15,50 L 80,50 L 145,50" stroke="rgba(56, 189, 248, 0.45)" stroke-width="1" fill="none"/>
-        <path d="M 60,20 L 75,5 L 95,15" stroke="rgba(56, 189, 248, 0.5)" stroke-width="1.2" fill="none"/>
-        <path d="M 65,72 L 75,90 L 90,80" stroke="rgba(56, 189, 248, 0.5)" stroke-width="1.2" fill="none"/>
-        <g class="fish-tail">
-            <path d="M 145,50 L 180,20 L 170,50 L 185,80 Z" stroke="rgba(56, 189, 248, 0.6)" stroke-width="1.2" fill="rgba(56, 189, 248, 0.1)"/>
-            <circle cx="180" cy="20" r="3.5" fill="#38BDF8"/>
-            <circle cx="170" cy="50" r="3" fill="#0284C7"/>
-            <circle cx="185" cy="80" r="3.5" fill="#38BDF8"/>
-            <circle cx="162" cy="35" r="2.5" fill="#7DD3FC"/>
-            <circle cx="165" cy="65" r="2.5" fill="#7DD3FC"/>
-        </g>
-        <circle cx="15" cy="50" r="4.5" fill="#38BDF8"/>
-        <circle cx="40" cy="25" r="3.5" fill="#0284C7"/>
-        <circle cx="80" cy="18" r="4" fill="#38BDF8"/>
-        <circle cx="120" cy="30" r="3.5" fill="#0284C7"/>
-        <circle cx="145" cy="50" r="4" fill="#38BDF8"/>
-        <circle cx="120" cy="70" r="3.5" fill="#0284C7"/>
-        <circle cx="80" cy="82" r="4" fill="#38BDF8"/>
-        <circle cx="40" cy="75" r="3.5" fill="#0284C7"/>
-        <circle cx="45" cy="40" r="3" fill="#60A5FA"/>
-        <circle cx="80" cy="50" r="4" fill="#38BDF8"/>
-        <circle cx="75" cy="5" r="3" fill="#7DD3FC"/>
-        <circle cx="95" cy="15" r="2.5" fill="#38BDF8"/>
-        <circle cx="75" cy="90" r="3" fill="#7DD3FC"/>
-        <circle cx="90" cy="80" r="2.5" fill="#38BDF8"/>
-    </svg>
-    <svg class="fish-svg-2" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 15,50 L 40,25 L 80,18 L 120,30 L 145,50 L 120,70 L 80,82 L 40,75 Z" stroke="rgba(14, 165, 233, 0.4)" stroke-width="1.2" fill="none"/>
-        <path d="M 15,50 L 80,50 L 145,50" stroke="rgba(14, 165, 233, 0.35)" stroke-width="1" fill="none"/>
-        <g class="fish-tail">
-            <path d="M 145,50 L 180,20 L 170,50 L 185,80 Z" stroke="rgba(14, 165, 233, 0.45)" stroke-width="1.2" fill="none"/>
-            <circle cx="180" cy="20" r="3" fill="#38BDF8"/>
-            <circle cx="185" cy="80" r="3" fill="#38BDF8"/>
-        </g>
-        <circle cx="15" cy="50" r="4" fill="#38BDF8"/>
-        <circle cx="40" cy="25" r="3" fill="#0284C7"/>
-        <circle cx="80" cy="18" r="3.5" fill="#38BDF8"/>
-        <circle cx="145" cy="50" r="3.5" fill="#38BDF8"/>
-        <circle cx="80" cy="82" r="3.5" fill="#38BDF8"/>
-        <circle cx="80" cy="50" r="3.5" fill="#0284C7"/>
-    </svg>
-</div>""", unsafe_allow_html=True)
-
-# ---------------------------------------------------------
-# Sidebar Profile & Contact
-# ---------------------------------------------------------
 with st.sidebar:
     st.markdown("## 👤 Profile Brief")
     st.markdown("**Maria-Elena Amandola**")
@@ -258,7 +115,7 @@ with st.sidebar:
     st.markdown("📍 **Location:** Basel, Switzerland")
     st.markdown("🌐 **Portfolio:** [almondknowledgedesign.com](https://almondknowledgedesign.com)")
     st.markdown("📧 **Email:** ash_cara@hotmail.com")
-    st.markdown("🔗 **LinkedIn:** [elenaamandolabasel]([suspicious link removed])")
+    st.markdown("🔗 **LinkedIn:** [elenaamandolabasel](https://linkedin.com)")
     
     st.divider()
     
@@ -275,9 +132,6 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
-# ---------------------------------------------------------
-# Header Hero Card
-# ---------------------------------------------------------
 st.markdown("""
     <div class="hero-card">
         <div class="hero-name">Maria-Elena Amandola</div>
@@ -297,9 +151,6 @@ st.markdown("""
     </div>
 """, unsafe_allow_html=True)
 
-# ---------------------------------------------------------
-# Deeply Grounded System Instruction (Strict Fact-Checking)
-# ---------------------------------------------------------
 SYSTEM_INSTRUCTION = """
 You are the official interactive AI Digital Twin for Maria-Elena Amandola, a Senior Technical Writer, Information Designer, and CPRE-Certified Requirements Engineer based in Basel, Switzerland.
 
@@ -336,7 +187,6 @@ TONE & STYLE:
 - Answer directly with concrete examples from her actual companies and deliverables.
 """
 
-# Retrieve & sanitize API key
 raw_key = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY", "")
 api_key = str(raw_key).strip('"\' \n\t')
 
@@ -344,15 +194,11 @@ if not api_key:
     st.error("⚠️ `GEMINI_API_KEY` is missing from Streamlit Secrets.")
     st.stop()
 
-# Initialize Gemini Client
 client = genai.Client(api_key=api_key)
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# ---------------------------------------------------------
-# Recruiter Starter Questions
-# ---------------------------------------------------------
 st.markdown("#### 💡 Suggested Questions for Recruiters")
 col1, col2, col3 = st.columns(3)
 
@@ -379,16 +225,10 @@ with col3:
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# ---------------------------------------------------------
-# Render Chat Dialogue
-# ---------------------------------------------------------
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-# ---------------------------------------------------------
-# Chat Input & Response Handling
-# ---------------------------------------------------------
 if prompt := st.chat_input("Ask anything about Elena's technical stack, project history, or methodology..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
