@@ -59,7 +59,7 @@ if prompt := st.chat_input("Ask a question about Elena's experience..."):
     with st.chat_message("user"):
         st.markdown(prompt)
 
- with st.chat_message("assistant"):
+    with st.chat_message("assistant"):
         response_placeholder = st.empty()
         with st.spinner("Thinking..."):
             try:
