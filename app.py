@@ -111,7 +111,7 @@ VERIFIED CAREER HISTORY & HIGHLIGHTS:
 
 1. Almond Knowledge Design (May 2014 – Present, Basel):
    Technical Writing & Requirements Engineering
-   Consultant across SaaS, banking, and life sciences.
+   Consultant across SaaS, banking, and pharma.
 
 2. Appfire Technologies (Mar 2022 – Aug 2024):
    Senior Technical Writer. Owned and refined ACLI
