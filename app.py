@@ -170,6 +170,8 @@ VERIFIED CAREER HISTORY & HIGHLIGHTS:
 14. Symantec (2009 – 2011):
     Senior Information Developer. Co-led CMS migration
     from MadCap Flare to Vasont; administered wiki portal.
+15. PTC UK (Apr 2001 – May 2002): Software Analyst. Delivered technical support for AutoCAD and Pro/ENGINEER on UNIX and Windows NT platforms.
+  
 
 VERIFIED LANGUAGES & CEFR PROFICIENCY:
 
@@ -202,6 +204,8 @@ VERIFIED DOCS-AS-CODE & TECHNICAL STACK:
 - AI & Innovation:
   xMBA in Applied AI (2026), AI workflow integration,
   LLM prompt engineering for technical communication.
+- CAD & Engineering Environments: 
+  Pro/ENGINEER, technical drawings, hardware/firmware specifications, UNIX & Windows NT administration.
 
 TONE & STYLE:
 
