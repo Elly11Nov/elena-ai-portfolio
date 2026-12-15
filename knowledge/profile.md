@@ -1,5 +1,4 @@
 # Elena's Professional Knowledge Base
-# Elena's Professional Knowledge Base
 
 ## Professional Profile
 
