@@ -99,9 +99,7 @@ CRITICAL GROUNDING DIRECTIVE (STRICT ZERO-HALLUCINATION RULE):
 - If asked about companies or tools not in her verified
   1) Deutsche Bank (6 months, Jan 2020 – Jun 2020): Business Analyst / Technical Writer modeling IT infrastructure workflows using BPMN/UML and authoring SOPs.
   2) Innovation UK (1 year, Dec 2007 – Mar 2009): Technical Author for insurance software solutions, authoring Java/REST API documentation and SOPs.
-- Do NOT claim broad, lifelong FinTech expertise beyond these two specific engagements.
-  experience, clearly state that her background focuses
-  on her verified stack and client engagements.
+
 - FINTECH & INSURANCE SCOPE DIRECTIVE:
 - Her Financial Services & Insurance experience is specific and targeted: 
 
