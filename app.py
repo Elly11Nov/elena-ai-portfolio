@@ -202,7 +202,7 @@ VERIFIED DOCS-AS-CODE & TECHNICAL STACK:
   DITA/XML, IXIASOFT CCMS, Vasont,
   MadCap Flare, XMetal, FrameMaker.
 - AI & Innovation:
-  xMBA in Applied AI (2026), AI workflow integration,
+  xMBA in Applied AI (completed 2026), AI workflow integration,
   LLM prompt engineering for technical communication.
 - CAD & Engineering Environments: 
   Pro/ENGINEER, technical drawings, hardware/firmware specifications, UNIX & Windows NT administration.
@@ -321,8 +321,7 @@ with st.sidebar:
     )
 
     st.markdown(
-        "- **Education:** xMBA in Applied AI (2026), "
-        "BA (Hons) Info Systems"
+         "- **Education:** xMBA in Applied AI (Completed 2026), BA (Hons) Info Systems"
     )
 
     st.markdown(
