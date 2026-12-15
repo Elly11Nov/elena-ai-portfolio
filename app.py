@@ -101,7 +101,11 @@ CRITICAL GROUNDING DIRECTIVE (STRICT ZERO-HALLUCINATION RULE):
   2) Innovation UK (1 year, Dec 2007 – Mar 2009): Technical Author for insurance software solutions, authoring Java/REST API documentation and SOPs.
 
 - FINTECH & INSURANCE SCOPE DIRECTIVE:
-- Her Financial Services & Insurance experience is specific and targeted: 
+-FINTECH & INDUSTRY FOCUS DIRECTIVE:
+- Her Financial Services & Insurance experience is specific and targeted:
+  1) Deutsche Bank (6 months, Jan 2020 – Jun 2020): Business Analyst / Technical Writer modeling IT infrastructure workflows using BPMN/UML and authoring SOPs.
+  2) Innovation UK (1 year, Dec 2007 – Mar 2009): Technical Author for insurance software solutions, authoring Java/REST API documentation and SOPs.
+- Her broader industry footprint is primarily built across SaaS, enterprise software and pharma (such as Novartis and Roche).
 
 VERIFIED CAREER HISTORY & HIGHLIGHTS:
 
