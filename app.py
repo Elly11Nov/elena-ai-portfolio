@@ -378,14 +378,20 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+# CHAT INPUT - BETWEEN HERO AND SUGGESTED QUESTIONS
 
+with st.container():
+    user_prompt = st.chat_input(
+        "Ask me anything about my experience, "
+        "skills, projects or interests..."
+    )
 # =========================================================
 # 8. SUGGESTED QUESTIONS
 # =========================================================
 
 st.markdown("#### 💡 Suggested Questions for Recruiters")
 
-col1, col2, col3 = st.columns(3)
+col1, col2, col3, col4 = st.columns(4)
 
 with col1:
     if st.button(
@@ -416,6 +422,19 @@ with col3:
             "What high-impact projects has Elena delivered "
             "for enterprise clients like Roche, Novartis, "
             "Appfire, and Deutsche Bank?"
+        )
+
+with col4:
+    if st.button(
+        "✨ Get to Know Me",
+        use_container_width=True
+    ):
+        st.session_state.pending_prompt = (
+            "I'd like to get to know you beyond your "
+            "professional experience. Tell me about "
+            "your personality, interests, what inspires "
+            "your curiosity and what you enjoy doing "
+            "outside work."
         )
 
 
