@@ -381,13 +381,10 @@ st.markdown("""
   <div class="hero-name">Maria-Elena Amandola</div>
   <div class="hero-tagline">AI Digital Twin | Senior Technical Writer · CPRE Requirements Engineer · Applied AI</div>
   <div class="hero-desc">
-    Hello, and welcome!
-
-    I'm Maria-Elena Amandola - or Elena. This is my AI Digital Twin, I created it to give you an opportunity to get to know me.
-
-    You can ask me anything about my professional experience, skills and projects, or explore the person behind the CV.
-
-    <strong>Where would you like to start?</strong>
+    <p>Hello, and welcome!</p>
+    <p>I'm Maria-Elena Amandola - or Elena. This is my AI Digital Twin, created to give you an opportunity to get to know me.</p>
+    <p>You can ask me anything about my professional experience, skills and projects, or explore the person behind the CV.</p>
+    <p><strong>Where would you like to start?</strong></p>
   </div>
   <div class="badge-container">
     <span class="badge">Docs-as-Code</span>
