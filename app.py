@@ -4,7 +4,11 @@ from pathlib import Path
 import streamlit as st
 from google import genai
 from google.genai import types
+# Load Elena's personal profile
+PROFILE_PATH = Path(__file__).parent / "personality_profile.md"
 
+with open(PROFILE_PATH, "r", encoding="utf-8") as f:
+    PERSONALITY_PROFILE = f.read()
 
 
 # =========================================================
