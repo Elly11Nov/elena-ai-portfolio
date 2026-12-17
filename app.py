@@ -384,7 +384,8 @@ st.markdown("""
     <p>Hello, and welcome!</p>
     <p>I'm Maria-Elena Amandola - or Elena. This is my AI Digital Twin, created to give you an opportunity to get to know me.</p>
     <p>You can ask me anything about my professional experience, skills and projects, or explore the person behind the CV.</p>
-    <p><strong>Where would you like to start?</strong></p>
+   <p> <p>Feel free to ask as many questions as you like — the more you ask, the more you can discover. If you'd like to start a fresh conversation at any point, simply click <strong>Clear Chat History</strong> in the sidebar.</p><p><strong>Where would you like to start?
+    </strong></p>
   </div>
   <div class="badge-container">
     <span class="badge">Docs-as-Code</span>
