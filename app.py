@@ -527,10 +527,6 @@ for msg in st.session_state.messages:
 # 12. HANDLE USER INPUT
 # =========================================================
 
-user_prompt = st.chat_input(
-    "Ask anything about Elena's technical stack, "
-    "project history, or methodology..."
-)
 
 # Suggested buttons and normal chat input use
 # the same processing pipeline.
