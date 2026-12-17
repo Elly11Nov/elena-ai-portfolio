@@ -62,10 +62,7 @@ st.markdown("""
     font-size: 0.95rem;
     color: #475569;
     line-height: 1.5;
-    letter-spacing: normal;
-    word-spacing: normal;
 }
-
 
 .badge-container {
     display: flex;
