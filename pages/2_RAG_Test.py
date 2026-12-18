@@ -22,7 +22,7 @@ st.write(
 
 @st.cache_resource
 def initialise_rag():
-    chunks = load_knowledge("knowledge/profile.md")
+    chunks = load_knowledge("kb")
 
     model = SentenceTransformer(
         "sentence-transformers/all-MiniLM-L6-v2"
