@@ -485,27 +485,56 @@ with st.sidebar:
 # 7. HERO HEADER - UPDATED DESIGN
 # =========================================================
 
+
 st.markdown("""
-<div class="hero-card">
-  <div class="hero-name">Maria-Elena Amandola</div>
-  <div class="hero-tagline">AI Digital Twin | Senior Technical Writer · CPRE Requirements Engineer · Applied AI</div>
-  <div class="hero-desc">
-    <p>Hello, and welcome!</p>
-    <p>I'm Maria-Elena Amandola - or Elena. This is my AI Digital Twin, created to give you an opportunity to get to know me.</p>
-    <p>You can ask me anything about my professional experience, skills and projects, or explore the person behind the CV.</p>
-    <p>Feel free to ask as many questions as you like — the more you ask, the more you can discover. If you'd like to start a fresh conversation at any point, simply click <strong>Clear Chat History</strong> in the sidebar.</p><p><strong>Where would you like to start?
-    </strong></p>
-  </div>
-  <div class="badge-container">
+<div class="hero-banner">
+    <div class="hero-content">
+        <div class="hero-identity">
+            <div class="hero-monogram">EA</div>
+            <div>
+                <div class="hero-name">
+                    Maria-Elena Amandola
+                </div>
+                <div class="hero-tagline">
+                    AI Digital Twin | Senior Technical Writer
+                    · CPRE Requirements Engineer · Applied AI
+                </div>
+                <div class="hero-availability">
+                    ● Available for opportunities
+                </div>
+                <div class="hero-subtitle">
+                    Interactive AI representative based on my
+                    verified professional experience
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="hero-desc">
+    <h3>Hello, and welcome!</h3>
+    <p>I'm Maria-Elena Amandola - or Elena. This is my
+    AI Digital Twin, created to give you an opportunity
+    to get to know me.</p>
+    <p>You can ask me anything about my professional
+    experience, skills and projects, or explore the
+    person behind the CV.</p>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="badge-container">
     <span class="badge">Docs-as-Code</span>
     <span class="badge">REST APIs &amp; OpenAPI</span>
     <span class="badge">CPRE Certified (IREB)</span>
     <span class="badge">DITA / XML</span>
     <span class="badge">Agile &amp; Business Analysis</span>
     <span class="badge">xMBA Applied AI</span>
-  </div>
 </div>
 """, unsafe_allow_html=True)
+
 
 
 # =========================================================
