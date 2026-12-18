@@ -6,9 +6,10 @@
 **University of the West of England (UWE), Bristol, United Kingdom**  
 1998
 
-Relevant academic studies:
+**Three years of intensive academic study** covering:
 - Information systems analysis and design.
-- Relational database design, programming and object-oriented analysis.
+- Relational database design and programming.
+- Object-oriented analysis.
 - Human-Computer Interaction (HCI).
 - Structured and unstructured software development methodologies.
 - SSADM (Structured Systems Analysis and Design Method).
