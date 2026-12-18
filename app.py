@@ -521,8 +521,12 @@ st.markdown("""
     <p>You can ask me anything about my professional
     experience, skills and projects, or explore the
     person behind the CV.</p>
+    <p>Feel free to ask as many questions as you like!
+    Click <strong>Clear chat history</strong> in the left sidebar
+    to start afresh.</p>
 </div>
 """, unsafe_allow_html=True)
+
 
 st.markdown("""
 <div class="badge-container">
@@ -559,10 +563,6 @@ with st.container():
 # 8. SUGGESTED QUESTIONS
 # =========================================================
 
-
-# =========================================================
-# 8. SUGGESTED QUESTIONS FOR RECRUITERS
-# =========================================================
 
 st.markdown("#### 💡 Suggested Questions for Recruiters")
 
