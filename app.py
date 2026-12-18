@@ -559,7 +559,7 @@ with st.container():
 # 8. SUGGESTED QUESTIONS
 # =========================================================
 
-st.markdown("#### 💡 Suggested Questions for Recruiters")
+st.markdown("#### 💡 Suggested Questions")
 
 col1, col2, col3, col4 = st.columns(4)
 
