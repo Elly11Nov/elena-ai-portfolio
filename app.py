@@ -559,46 +559,56 @@ with st.container():
 # 8. SUGGESTED QUESTIONS
 # =========================================================
 
-st.markdown("#### 💡 Suggested Questions")
 
-col1, col2, col3, col4 = st.columns(4)
+# =========================================================
+# 8. SUGGESTED QUESTIONS FOR RECRUITERS
+# =========================================================
+
+st.markdown("#### 💡 Suggested Questions for Recruiters")
+
+col1, col2, col3, col4, col5 = st.columns(5)
 
 with col1:
-    if st.button(
-        "🛠️ Docs-as-Code & REST APIs",
-        use_container_width=True
-    ):
+    if st.button("👤 Professional Background",
+                 use_container_width=True):
         st.session_state.pending_prompt = (
-            "Where and what is Elena's experience with "
-            "Docs-as-Code, REST APIs, and developer portals?"
+            "Can you summarise Elena's professional "
+            "background, career progression and main "
+            "areas of expertise?"
         )
 
 with col2:
-    if st.button(
-        "📋 CPRE Requirements Engineering",
-        use_container_width=True
-    ):
+    if st.button("⚙️ Key Skills",
+                 use_container_width=True):
         st.session_state.pending_prompt = (
-            "How does Elena integrate CPRE Requirements "
-            "Engineering (IREB) into technical documentation?"
+            "What are Elena's key technical writing, "
+            "API documentation, requirements engineering "
+            "and applied AI skills? Give examples from "
+            "her verified experience."
         )
 
 with col3:
-    if st.button(
-        "🏛️ Enterprise Pharma & FinTech",
-        use_container_width=True
-    ):
+    if st.button("📂 Projects & Achievements",
+                 use_container_width=True):
         st.session_state.pending_prompt = (
-            "What high-impact projects has Elena delivered "
-            "for enterprise clients like Roche, Novartis, "
-            "Appfire, and Deutsche Bank?"
+            "Tell me about Elena's most relevant projects "
+            "and achievements, including her role and "
+            "contributions. Use only verified information."
         )
 
 with col4:
-    if st.button(
-        "✨ Get to Know Me",
-        use_container_width=True
-    ):
+    if st.button("🤝 Working & Collaboration",
+                 use_container_width=True):
+        st.session_state.pending_prompt = (
+            "How does Elena approach working with teams, "
+            "stakeholders, subject matter experts and "
+            "cross-functional collaborators? Give examples "
+            "where available."
+        )
+
+with col5:
+    if st.button("✨ Get to Know Me",
+                 use_container_width=True):
         st.session_state.pending_prompt = (
             "I'd like to get to know you beyond your "
             "professional experience. Tell me about "
@@ -606,7 +616,6 @@ with col4:
             "your curiosity and what you enjoy doing "
             "outside work."
         )
-
 
 st.markdown("---")
 
