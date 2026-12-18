@@ -666,29 +666,74 @@ MODEL_NAME = "gemini-3.5-flash-lite"
 def stream_gemini_response(client, messages):
     """
     Generate a streaming response using Gemini.
-
-    Previous conversation messages are included to
-    maintain conversational context.
+    Retry temporary API errors before any text is returned.
     """
 
     contents = build_conversation_history(messages)
 
-    response_stream = client.models.generate_content_stream(
-        model=MODEL_NAME,
-        contents=contents,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_INSTRUCTION,
-            temperature=0.2
-        )
-    )
+    max_attempts = 3
 
-    for chunk in response_stream:
+    for attempt in range(max_attempts):
+        response_started = False
 
-        chunk_text = chunk.text
+        try:
+            response_stream = client.models.generate_content_stream(
+                model=MODEL_NAME,
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_INSTRUCTION,
+                    temperature=0.2
+                )
+            )
 
-        if chunk_text:
-            yield chunk_text
+            for chunk in response_stream:
+                chunk_text = chunk.text
 
+                if chunk_text:
+                    response_started = True
+                    yield chunk_text
+
+            return
+
+        except Exception as exc:
+
+            error_code = (
+                getattr(exc, "code", None)
+                or getattr(exc, "status_code", None)
+            )
+
+            try:
+                error_code = int(error_code)
+            except (TypeError, ValueError):
+                error_code = None
+
+            error_text = str(exc).upper()
+
+            retryable = (
+                error_code in (429, 500, 502, 503, 504)
+                or any(code in error_text for code in (
+                    "429",
+                    "500",
+                    "502",
+                    "503",
+                    "504",
+                    "UNAVAILABLE",
+                    "RESOURCE_EXHAUSTED",
+                    "INTERNAL",
+                    "DEADLINE_EXCEEDED"
+                ))
+            )
+
+            # Never restart a response after text was displayed.
+            if (
+                not retryable
+                or response_started
+                or attempt == max_attempts - 1
+            ):
+                raise
+
+            delay = 2 ** (attempt + 1)
+            time.sleep(delay)
 
 # =========================================================
 # 11. DISPLAY EXISTING CONVERSATION
