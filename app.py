@@ -84,7 +84,7 @@ st.markdown("""
 /* NEW HERO DESIGN */
 .hero-banner {
     position: relative;
-    min-height: 230px;
+    min-height: 190px;
     padding: 30px 35px;
     border-radius: 18px;
     overflow: hidden;
