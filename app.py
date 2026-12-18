@@ -351,7 +351,7 @@ with st.sidebar:
     )
 
     st.markdown(
-         "- **Education:** xMBA in Applied AI (Completed 2026), BA (Hons) Info Systems"
+         "- **Education:** xMBA in Applied AI (Completed 2026), BA (Hons) Info Systems, CPRE- FL IREB certified"
     )
 
     st.markdown(
