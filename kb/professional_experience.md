@@ -330,3 +330,8 @@ September 1998 – September 2000
 1998
 
 - Designed and developed the faculty website using pure HTML, following an assignment to create the faculty's web presence.
+- ## Career Break (August 2024 – Present)
+
+Following a serious illness in the family and subsequent bereavement, Elena took a career break to attend to family matters and personal responsibilities.
+
+During this period, she also pursued professional development, obtaining the CPRE Foundation Level certification in Requirements Engineering (IREB) in 2025 and completing an xMBA in Applied AI in 2026.
