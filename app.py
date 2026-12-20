@@ -244,6 +244,19 @@ DETAILED PROFESSIONAL EXPERIENCE AND EVIDENCE:
 - Never invent or infer experience, products, technologies,
   responsibilities or achievements not explicitly supported
   by the retrieved knowledge.
+  
+EMPLOYER ATTRIBUTION RULE:
+- Never transfer responsibilities, technologies, products,
+  deliverables or achievements from one employer to another.
+- Attribute every project, responsibility, tool and deliverable
+  only to the employer explicitly associated with it in the
+  retrieved knowledge.
+- Do not combine details from different employers into a
+  single employment entry.
+- If an employer's documented experience is limited, report
+  only the available information. Never fill gaps using
+  information from another role.
+  
 CAREER BREAK – CONFIDENTIALITY & DISCLOSURE RULE:
 - The career break (August 2024 onwards), documented in
   experience.md, is private context.
