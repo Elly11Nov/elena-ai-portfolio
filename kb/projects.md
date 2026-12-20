@@ -631,3 +631,34 @@ These activities represent independent learning and hands-on experimentation, ra
 
 - Designed and delivered language courses in Italian and Spanish.
 - Developed digital educational materials to support course delivery and student learning.
+- ## AI-Assisted Development — Lovable Applications and Digital Products
+
+Used Lovable, an AI-powered application development platform, to design, build and publish a range of websites, digital products and application prototypes.
+
+The work involved translating product ideas and requirements into functional applications, refining generated implementations, configuring integrations and iterating on the user experience.
+
+Projects include:
+
+- **Almond Knowledge Design** — professional website and digital portfolio.
+- **LinkedIn Insights** — a web application for working with LinkedIn-related insights.
+- **Contract Career Compass** — a digital application supporting contract career exploration.
+- **Sky High Models** — a published website for a specialist model business.
+- **Deal Compass** — a digital application for deal-related workflows.
+- **Insight Layout Maker** — an application developed within the Almond Knowledge Design project.
+- **Term Sheet Negotiator** — a prototype for analysing seed investment terms and calculating post-money valuation, investor equity and founder ownership.
+
+### AI-Supported Development Workflows and Documentation
+
+Used AI tools to support application development, problem-solving, implementation and technical documentation.
+
+Documented development processes, application workflows, implementation decisions, integrations and troubleshooting activities in GitHub.
+
+This work involved:
+- Translating ideas and requirements into application specifications and implementation instructions.
+- Using AI-assisted development to generate and refine application components.
+- Connecting services and configuring application integrations.
+- Reviewing and troubleshooting generated implementations.
+- Maintaining development documentation and workflow records in GitHub.
+- Iteratively refining applications through testing and feedback.
+
+This represents practical experience in AI-assisted software development, rapid prototyping, product implementation and the application of LLM-based tools to knowledge-intensive development workflows.
