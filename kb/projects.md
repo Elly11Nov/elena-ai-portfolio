@@ -580,85 +580,175 @@ As part of three weeks of intensive CAD training, designed and modelled a tracto
 
 ### Italian and Spanish Language Courses
 **Organisations:** Bristol University / Bath University, United Kingdom  
+**Period:** January 2004 – May 2005
+
+### Italian and Spanish Language Courses
+**Organisations:** Bristol University / Bath University, United Kingdom  
 **Period:** January 2004 – May 2005  
-
-# Artificial Intelligence, LLMs and Applied AI Projects
-
-## Professional Experience with AI-Powered Platforms — Spitch
-
-As Technical Writer and Documentation Lead at Spitch, I worked on developer documentation for CodyFi and VeryFi, AI-powered speech platforms. My responsibilities included REST API documentation, SDK documentation and documentation for enterprise integrations.
-
-This experience gave me professional exposure to the documentation requirements of AI-powered products and the needs of developers integrating these platforms into enterprise environments. My contribution was in technical communication and developer enablement, rather than AI model development.
-
-## Applied AI — xMBA
-
-Completed an xMBA in Applied AI in 2026, with a practical focus on the application of artificial intelligence in business and technology environments.
-
-The programme developed my understanding of AI-enabled workflows, large language models and the opportunities for applying AI to business processes and knowledge-intensive work.
-
-## Personal AI Project — Digital Twin
-
-Designed and developed an AI-powered Digital Twin: an interactive conversational representation of my professional experience, skills and background.
-
-The application uses Streamlit and Google's Gemini API, with professional information and a carefully designed system instruction to guide the AI's responses. Google NotebookLM was also part of the development and knowledge-preparation workflow.
-
-The objective was to create an interactive portfolio that allows recruiters to ask questions and explore professional experience through a conversational interface, rather than simply reading a conventional CV.
-
-## Personal AI Project — Elena AI Portfolio
-
-Developed a second, separate AI portfolio application using Python, Streamlit and the Google Gemini API.
-
-This project extends the original Digital Twin by introducing a Retrieval-Augmented Generation (RAG) architecture. Instead of relying exclusively on information embedded in the application instructions, the system retrieves relevant information from a structured Markdown knowledge base in response to each question.
-
-The implementation includes:
-- A structured knowledge base containing professional experience, projects, skills, methodologies and education.
-- Text chunking and semantic embeddings using Sentence Transformers (`all-MiniLM-L6-v2`).
-- Similarity-based retrieval using NumPy.
-- Retrieval of relevant passages to provide contextual information to Gemini.
-- Prompt engineering and system instructions to support accurate, evidence-based responses.
-- A conversational Streamlit interface with streaming responses.
-
-The project explores how LLMs, retrieval techniques and structured knowledge can be combined to create a more reliable, context-aware AI assistant.
-
-## AI Workflow Exploration and Prompt Engineering
-
-Exploring practical applications of LLMs and AI-assisted workflows, particularly in technical communication, information structuring and knowledge management.
-
-This includes experimenting with prompt design, contextual instructions, structured source material and ways of improving the accuracy and usefulness of AI-generated responses.
-
-These activities represent independent learning and hands-on experimentation, rather than claims of deploying AI solutions for clients.
 **Role:** Lecturer, part-time
 
 - Designed and delivered language courses in Italian and Spanish.
 - Developed digital educational materials to support course delivery and student learning.
-- ## AI-Assisted Development — Lovable Applications and Digital Products
 
-Used Lovable, an AI-powered application development platform, to design, build and publish a range of websites, digital products and application prototypes.
+---
 
-The work involved translating product ideas and requirements into functional applications, refining generated implementations, configuring integrations and iterating on the user experience.
+# 7. Artificial Intelligence, LLMs and Applied AI Projects
 
-Projects include:
+This section describes my professional exposure to AI-powered products, formal Applied AI education and independent, hands-on projects involving large language models, conversational applications, retrieval-augmented generation and AI-assisted application development.
 
+These activities should be distinguished from AI model research or model training: my practical work has focused on integrating existing AI services and models into applications, designing prompts and instructions, preparing knowledge sources, and building and refining user-facing solutions.
+
+## Professional Experience with AI-Powered Platforms — Spitch
+
+**Organisation:** Spitch, Zurich, Switzerland  
+**Period:** August 2016 – December 2016  
+**Role:** Senior Technical Writer / Documentation Lead  
+**Domain:** Speech recognition and speaker verification software
+
+Worked on the documentation suite for Spitch CodyFi and Spitch VeryFi, AI-powered products for speech recognition and speaker verification.
+
+**My contribution**
+- Designed and created the technical documentation suite for the products.
+- Established the documentation structure and applied a topic-based approach to organising technical content.
+- Produced deployment guides, toolkit guides, SDK documentation and configuration documentation.
+- Documented internal and external REST APIs to support product understanding and developer integration.
+- Created technical tables, diagrams and workflows to explain product functionality, processes and technical concepts.
+- Worked with subject-matter experts to understand the products and translate technical information into clear, structured documentation.
+- Integrated documentation into the engineering workflow using a Docs-as-Code approach.
+- Collaborated with engineering stakeholders in an Agile environment.
+
+**AI-related experience**
+
+This work provided professional exposure to the documentation and developer-enablement requirements of AI-powered speech technologies. My role was focused on technical communication, product documentation and integration guidance, rather than developing speech-recognition or speaker-verification models.
+
+**Key deliverables:** Product documentation suite, deployment guide, toolkit guide, SDK documentation, configuration documentation, internal and external REST API documentation.
+
+**Technologies and methods:** REST APIs, SDKs, JSON, GitHub, topic-based authoring, Docs-as-Code, Agile.
+
+## Professional Experience with Semantic Software — Expert System
+
+**Organisation:** Expert System (now expert.ai), Modena, Italy  
+**Period:** August 2014 – September 2015  
+**Role:** Technical Writer / Documentation Manager  
+**Domain:** Semantic software and enterprise technology
+
+Worked on documentation for Cogito Connected for SharePoint, a semantic solution for SharePoint, and the Sensigrafo, Test Bench and Dbgrafo semantic tools.
+
+**My contribution**
+- Designed and created documentation suites for the products.
+- Worked closely with engineers to establish documentation requirements and coordinate publication.
+- Managed multiple documentation projects and coordinated technical content development and publication.
+- Created and maintained the Global Needs Analysis (GNA) to establish documentation requirements.
+- Established the documentation repository and designed the documentation workflow.
+- Wrote and edited content for the company website.
+- Created training materials.
+
+**AI-related experience**
+
+This role provided professional exposure to semantic software and technologies associated with knowledge representation and natural language processing. My contribution was documentation development and management; I did not develop the underlying semantic technology.
+
+**Key deliverables:** Product documentation suites, Global Needs Analysis, documentation repository and workflow, website content and training materials.
+
+**Technologies and tools:** FrameMaker, XML, DITA.
+
+## Applied AI Education — xMBA in Applied AI
+
+**Qualification:** xMBA in Applied AI  
+**Completed:** 2026
+
+Completed an xMBA in Applied AI with a practical focus on understanding and applying artificial intelligence in business and technology environments.
+
+The programme developed my understanding of:
+- Large language models and their practical applications.
+- AI-enabled workflows and opportunities for integrating AI into business processes.
+- Prompt design and the use of contextual instructions to guide AI outputs.
+- Practical applications of AI in knowledge-intensive work and organisational settings.
+
+I have applied and extended this learning through independent projects, including the development of conversational AI applications and a RAG-based portfolio.
+
+## Personal AI Project — Digital Twin
+
+Designed and developed an interactive AI-powered Digital Twin: a conversational representation of my professional experience, skills, projects and background.
+
+The application uses Python, Streamlit and Google's Gemini API. Google NotebookLM was also used as part of the development and knowledge-preparation workflow.
+
+**My contribution and implementation**
+- Defined the application concept and designed its purpose as an interactive professional portfolio for recruiters.
+- Developed the Streamlit application and its conversational user interface.
+- Integrated Google's Gemini API to provide LLM-powered responses.
+- Prepared and structured professional information to provide the assistant with source material about my experience, skills and projects.
+- Designed system instructions to define the assistant's role, response behaviour and information boundaries.
+- Established factual-grounding rules requiring answers to remain within verified professional information and preventing invented employers, qualifications, projects, tools or skills.
+- Used Google NotebookLM to support knowledge preparation and the organisation of source information.
+- Tested and refined prompts and application behaviour to improve relevance, consistency and accuracy.
+
+**Purpose and outcome**
+
+Created an interactive portfolio that allows recruiters to explore my professional background through natural-language questions rather than relying exclusively on a conventional CV.
+
+The project provided practical experience in LLM integration, prompt engineering, conversational interface design, knowledge preparation and the development of an AI-powered application.
+
+**Technologies and tools:** Python, Streamlit, Google Gemini API, Google NotebookLM, prompt engineering.
+
+## Personal AI Project — Elena AI Portfolio (RAG Application)
+
+Designed and developed a second, separate AI portfolio application, extending the original Digital Twin through the introduction of a Retrieval-Augmented Generation (RAG) architecture.
+
+The application combines a structured Markdown knowledge base, semantic retrieval and Google's Gemini API to provide contextual answers grounded in relevant source information.
+
+**Architecture and implementation**
+
+- **Application development:** Built the application using Python and Streamlit, integrating the Google Gemini API for conversational responses.
+- **Knowledge engineering:** Designed a modular Markdown knowledge base covering professional experience, projects, education, skills, methodologies and personal information.
+- **Text processing:** Implemented text chunking to divide source documents into smaller passages suitable for semantic retrieval.
+- **Semantic embeddings:** Integrated Sentence Transformers using the `all-MiniLM-L6-v2` model to convert knowledge passages into numerical vector representations.
+- **Similarity-based retrieval:** Used NumPy to calculate similarity between a question embedding and the knowledge-base embeddings, identifying the most relevant passages.
+- **Contextual generation:** Passed retrieved passages to Gemini as contextual information to support answers grounded in the knowledge base.
+- **Prompt engineering:** Developed system instructions governing the assistant's identity, response style, factual accuracy and use of authorised information.
+- **Conversational interface:** Implemented a recruiter-facing chat experience with streaming responses.
+- **Testing and refinement:** Investigated retrieval quality, knowledge organisation, prompt behaviour and response accuracy.
+
+**Purpose and outcome**
+
+Developed a practical RAG implementation to explore how structured knowledge, semantic search and LLMs can work together to create a more context-aware conversational assistant.
+
+The project demonstrates hands-on experience integrating LLM APIs, implementing a semantic retrieval pipeline, organising knowledge for AI applications and refining the interaction between retrieved information and generated responses.
+
+**Technologies and tools:** Python, Streamlit, Google Gemini API, Sentence Transformers, `all-MiniLM-L6-v2`, NumPy, Markdown, RAG, embeddings, prompt engineering, GitHub.
+
+## AI-Assisted Application Development — Lovable
+
+Used Lovable, an AI-powered application development platform, to design, build and publish websites, digital products and application prototypes through prompt-driven development.
+
+My work involved translating ideas into requirements, writing prompts to generate application components and interfaces, evaluating the generated results, and iteratively refining the applications through further prompts.
+
+**Projects include**
 - **Almond Knowledge Design** — professional website and digital portfolio.
-- **LinkedIn Insights** — a web application for working with LinkedIn-related insights.
-- **Contract Career Compass** — a digital application supporting contract career exploration.
-- **Sky High Models** — a published website for a specialist model business.
-- **Deal Compass** — a digital application for deal-related workflows.
-- **Insight Layout Maker** — an application developed within the Almond Knowledge Design project.
-- **Term Sheet Negotiator** — a prototype for analysing seed investment terms and calculating post-money valuation, investor equity and founder ownership.
+- **LinkedIn Insights** — web application for working with LinkedIn-related insights.
+- **Contract Career Compass** — digital application supporting contract career exploration.
+- **Sky High Models** — website for a specialist model business.
+- **Deal Compass** — digital application for deal-related workflows.
+- **Insight Layout Maker** — application developed within the Almond Knowledge Design project.
+- **Term Sheet Negotiator** — prototype for analysing seed investment terms and calculating post-money valuation, investor equity and founder ownership.
 
-### AI-Supported Development Workflows and Documentation
+**Skills and experience developed**
+- Prompt engineering and iterative prompt refinement.
+- Translating concepts and requirements into application specifications.
+- AI-assisted generation and refinement of application interfaces and functionality.
+- Evaluating generated outputs and improving results through iterative feedback.
+- Rapid prototyping and product development using AI-assisted tools.
 
-Used AI tools to support application development, problem-solving, implementation and technical documentation.
+This represents practical experience using generative AI as a development partner. The applications were developed through prompt-driven interaction with Lovable, rather than by manually programming their components.
 
-Documented development processes, application workflows, implementation decisions, integrations and troubleshooting activities in GitHub.
+## AI Workflow Exploration and Prompt Engineering
 
-This work involved:
-- Translating ideas and requirements into application specifications and implementation instructions.
-- Using AI-assisted development to generate and refine application components.
-- Connecting services and configuring application integrations.
-- Reviewing and troubleshooting generated implementations.
-- Maintaining development documentation and workflow records in GitHub.
-- Iteratively refining applications through testing and feedback.
+Explore practical applications of LLMs and AI-assisted workflows, particularly in technical communication, information structuring, knowledge management and application development.
 
-This represents practical experience in AI-assisted software development, rapid prototyping, product implementation and the application of LLM-based tools to knowledge-intensive development workflows.
+Activities include:
+- Designing and refining prompts to guide AI-generated outputs.
+- Preparing structured source material and contextual instructions.
+- Evaluating the accuracy, relevance and usefulness of generated responses.
+- Experimenting with ways to improve AI-assisted knowledge retrieval and information organisation.
+- Applying AI tools to support independent application development and problem-solving.
+
+These activities represent independent learning and hands-on experimentation, rather than claims of deploying AI solutions for clients.
