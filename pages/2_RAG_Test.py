@@ -22,12 +22,14 @@ st.write(
 
 @st.cache_resource
 def initialise_rag():
-    chunks = load_knowledge("kb")
+    from pathlib import Path
+
+    KB_PATH = Path(__file__).resolve().parent.parent / "kb"
+    chunks = load_knowledge(KB_PATH)
 
     model = SentenceTransformer(
         "sentence-transformers/all-MiniLM-L6-v2"
     )
-
     embeddings = build_knowledge_index(chunks, model)
 
     return chunks, model, embeddings
