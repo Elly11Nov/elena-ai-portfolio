@@ -759,31 +759,30 @@ if user_prompt:
 
         start_time = time.perf_counter()
 
-        try:
+                try:
 
+            client = get_gemini_client()
 
-        client = get_gemini_client()
+            # Retrieve relevant evidence from the knowledge base.
+            with st.spinner("Searching Elena's knowledge base..."):
+                retrieved_context = retrieve_context(user_prompt)
 
-        # Retrieve relevant evidence from the six Markdown files.
-        with st.spinner("Searching Elena's knowledge base..."):
-            retrieved_context = retrieve_context(user_prompt)
+            # TEMPORARY DIAGNOSTIC — inspect retrieved passages.
+            with st.expander("RAG diagnostic — retrieved passages"):
+                st.text(retrieved_context)
 
-        # TEMPORARY DIAGNOSTIC — inspect retrieved passages.
-        with st.expander("RAG diagnostic — retrieved passages"):
-            st.text(retrieved_context)
-
-        # Stream response progressively.
-       if answer = st.write_stream(
-            stream_gemini_response(
-                client,
-                st.session_state.messages,
-                retrieved_context
+            # Stream response progressively.
+            answer = st.write_stream(
+                stream_gemini_response(
+                    client,
+                    st.session_state.messages,
+                    retrieved_context
+                )
             )
-        )
 
-        elapsed_time = (
-            time.perf_counter() - start_time
-        )
+            elapsed_time = (
+                time.perf_counter() - start_time
+            )
 
             if answer:
 
@@ -806,12 +805,11 @@ if user_prompt:
 
         except Exception as e:
 
-            # Show the actual exception temporarily so the API issue
-            # can be diagnosed. Do not display environment variables or secrets.
+            # Show the actual exception temporarily.
             st.error("Gemini API error:")
             st.write(f"Error type: {type(e).__name__}")
             st.code(str(e), language="text")
 
-            # Keep the conversation history consistent after a failed request.
+            # Keep conversation history consistent after failure.
             if st.session_state.messages and st.session_state.messages[-1].get("role") == "user":
                 st.session_state.messages.pop()
