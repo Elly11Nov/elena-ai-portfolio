@@ -760,25 +760,30 @@ if user_prompt:
         start_time = time.perf_counter()
 
         try:
+    try:
 
-            client = get_gemini_client()
+        client = get_gemini_client()
 
-            # Retrieve relevant evidence from the six Markdown files.
-            with st.spinner("Searching Elena's knowledge base..."):
-                retrieved_context = retrieve_context(user_prompt)
+        # Retrieve relevant evidence from the six Markdown files.
+        with st.spinner("Searching Elena's knowledge base..."):
+            retrieved_context = retrieve_context(user_prompt)
 
-            # Stream response progressively.
-            answer = st.write_stream(
-                stream_gemini_response(
-                    client,
-                    st.session_state.messages,
-                    retrieved_context
-                )
+        # TEMPORARY DIAGNOSTIC — inspect retrieved passages.
+        with st.expander("RAG diagnostic — retrieved passages"):
+            st.text(retrieved_context)
+
+        # Stream response progressively.
+        answer = st.write_stream(
+            stream_gemini_response(
+                client,
+                st.session_state.messages,
+                retrieved_context
             )
+        )
 
-            elapsed_time = (
-                time.perf_counter() - start_time
-            )
+        elapsed_time = (
+            time.perf_counter() - start_time
+        )
 
             if answer:
 
