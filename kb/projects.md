@@ -581,6 +581,52 @@ As part of three weeks of intensive CAD training, designed and modelled a tracto
 ### Italian and Spanish Language Courses
 **Organisations:** Bristol University / Bath University, United Kingdom  
 **Period:** January 2004 – May 2005  
+
+# Artificial Intelligence, LLMs and Applied AI Projects
+
+## Professional Experience with AI-Powered Platforms — Spitch
+
+As Technical Writer and Documentation Lead at Spitch, I worked on developer documentation for CodyFi and VeryFi, AI-powered speech platforms. My responsibilities included REST API documentation, SDK documentation and documentation for enterprise integrations.
+
+This experience gave me professional exposure to the documentation requirements of AI-powered products and the needs of developers integrating these platforms into enterprise environments. My contribution was in technical communication and developer enablement, rather than AI model development.
+
+## Applied AI — xMBA
+
+Completed an xMBA in Applied AI in 2026, with a practical focus on the application of artificial intelligence in business and technology environments.
+
+The programme developed my understanding of AI-enabled workflows, large language models and the opportunities for applying AI to business processes and knowledge-intensive work.
+
+## Personal AI Project — Digital Twin
+
+Designed and developed an AI-powered Digital Twin: an interactive conversational representation of my professional experience, skills and background.
+
+The application uses Streamlit and Google's Gemini API, with professional information and a carefully designed system instruction to guide the AI's responses. Google NotebookLM was also part of the development and knowledge-preparation workflow.
+
+The objective was to create an interactive portfolio that allows recruiters to ask questions and explore professional experience through a conversational interface, rather than simply reading a conventional CV.
+
+## Personal AI Project — Elena AI Portfolio
+
+Developed a second, separate AI portfolio application using Python, Streamlit and the Google Gemini API.
+
+This project extends the original Digital Twin by introducing a Retrieval-Augmented Generation (RAG) architecture. Instead of relying exclusively on information embedded in the application instructions, the system retrieves relevant information from a structured Markdown knowledge base in response to each question.
+
+The implementation includes:
+- A structured knowledge base containing professional experience, projects, skills, methodologies and education.
+- Text chunking and semantic embeddings using Sentence Transformers (`all-MiniLM-L6-v2`).
+- Similarity-based retrieval using NumPy.
+- Retrieval of relevant passages to provide contextual information to Gemini.
+- Prompt engineering and system instructions to support accurate, evidence-based responses.
+- A conversational Streamlit interface with streaming responses.
+
+The project explores how LLMs, retrieval techniques and structured knowledge can be combined to create a more reliable, context-aware AI assistant.
+
+## AI Workflow Exploration and Prompt Engineering
+
+Exploring practical applications of LLMs and AI-assisted workflows, particularly in technical communication, information structuring and knowledge management.
+
+This includes experimenting with prompt design, contextual instructions, structured source material and ways of improving the accuracy and usefulness of AI-generated responses.
+
+These activities represent independent learning and hands-on experimentation, rather than claims of deploying AI solutions for clients.
 **Role:** Lecturer, part-time
 
 - Designed and delivered language courses in Italian and Spanish.
