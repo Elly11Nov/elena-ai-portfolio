@@ -14,11 +14,8 @@ CHUNK_SIZE = 1000
 
 def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
     """
-    Load Markdown knowledge files and divide their content into chunks.
-
-    source_path can be either:
-    - A directory containing Markdown files.
-    - A single Markdown file.
+    Load Markdown files and create chunks that retain their
+    heading context, including employer and project headings.
     """
 
     path = Path(source_path)
@@ -28,7 +25,6 @@ def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
             f"Knowledge source not found: {path}"
         )
 
-    # If a directory is supplied, collect all Markdown files.
     if path.is_dir():
         files = sorted(path.glob("*.md"))
     else:
@@ -42,41 +38,58 @@ def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
     chunks = []
 
     for file_path in files:
-        text = file_path.read_text(encoding="utf-8")
+        lines = file_path.read_text(
+            encoding="utf-8"
+        ).splitlines()
 
-        paragraphs = [
-            paragraph.strip()
-            for paragraph in text.split("\n\n")
-            if paragraph.strip()
-        ]
-
+        headings = []
         current_chunk = ""
 
-        for paragraph in paragraphs:
+        for line in lines:
 
-            # Split unusually long paragraphs into smaller pieces.
-            if len(paragraph) > chunk_size:
+            stripped_line = line.strip()
+
+            # Track Markdown heading hierarchy.
+            if stripped_line.startswith("#"):
+                heading_level = len(stripped_line) - len(
+                    stripped_line.lstrip("#")
+                )
+
+                heading_text = stripped_line[heading_level:].strip()
+
+                headings = [
+                    heading for level, heading in headings
+                    if level < heading_level
+                ]
+
+                headings.append(
+                    (heading_level, heading_text)
+                )
+
+            if not stripped_line:
+                continue
+
+            heading_context = "\n".join(
+                heading for level, heading in headings
+            )
+
+            content = (
+                f"{heading_context}\n\n{stripped_line}"
+                if heading_context
+                else stripped_line
+            )
+
+            if len(current_chunk) + len(content) + 2 > chunk_size:
                 if current_chunk:
                     chunks.append(current_chunk)
-                    current_chunk = ""
 
-                for start in range(0, len(paragraph), chunk_size):
-                    chunks.append(
-                        paragraph[start:start + chunk_size]
-                    )
-
-            elif len(current_chunk) + len(paragraph) + 2 > chunk_size:
-
-                if current_chunk:
-                    chunks.append(current_chunk)
-
-                current_chunk = paragraph
+                current_chunk = content
 
             else:
                 current_chunk = (
-                    current_chunk + "\n\n" + paragraph
+                    current_chunk + "\n\n" + content
                     if current_chunk
-                    else paragraph
+                    else content
                 )
 
         if current_chunk:
@@ -88,6 +101,8 @@ def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
         )
 
     return chunks
+
+
 
 
 def build_knowledge_index(chunks, model):
