@@ -2,6 +2,9 @@
 
 ## Consultancy
 
+
+**Important:** Keep each employer's responsibilities, projects and technologies associated only with that employer. Never transfer a location or responsibility from one employer to another.
+
 ### Almond Knowledge Design — Basel, Switzerland
 **Independent Technical Writing and Requirements Engineering Consultant**  
 May 2014 – Present
@@ -9,6 +12,17 @@ May 2014 – Present
 Independent consultancy providing technical writing, documentation, business analysis and requirements engineering services to international clients across software, banking, life sciences and enterprise technology.
 
 Client engagements include Appfire, European Parliament, Novartis, Deutsche Bank, Roche, ARM, VULOG, World Programming, Spitch, Philip Morris, Expert System and ADP HR Solutions.
+### Employer and Location Reference
+
+| Employer | Location | Role |
+|---|---|---|
+| Symantec | United Kingdom | Senior Information Developer |
+| ADP HR Solutions | Bristol, United Kingdom | Technical Writer |
+| Innovation UK | United Kingdom | Technical Writer |
+| Novartis | Prague, Czech Republic | Business Analyst / Technical Writer |
+| Expert System / expert.ai | Modena, Italy | Technical Writer / Documentation Manager |
+| ARM | Cambridge, United Kingdom | Information Developer |
+| VULOG | Nice, France | Technical Writer / Documentation Lead |
 
 **Responsibilities and professional activities:**
 - Deliver technical writing and documentation services for complex software and enterprise technology projects.
