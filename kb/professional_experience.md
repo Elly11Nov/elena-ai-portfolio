@@ -336,8 +336,6 @@ Following a serious illness in the family and subsequent bereavement, Elena took
 
 During this period, she also pursued professional development, obtaining the CPRE Foundation Level certification in Requirements Engineering (IREB) in 2025 and completing an xMBA in Applied AI in 2026.
 
-## Artificial Intelligence, LLMs, AI projects and Applied AI Experience
-
 ## Artificial Intelligence, LLMs, AI Projects and Applied AI Experience
 
 Elena's experience with artificial intelligence spans three areas: professional exposure to AI-powered software platforms, applied AI education, and the design and development of personal AI applications.
