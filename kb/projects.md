@@ -752,3 +752,21 @@ Activities include:
 - Applying AI tools to support independent application development and problem-solving.
 
 These activities represent independent learning and hands-on experimentation, rather than claims of deploying AI solutions for clients.
+
+## AI-Assisted Application Development — Lovable
+
+I have designed and built a portfolio of independent web applications using Lovable, an AI-assisted application development platform. I use natural-language prompts to define application requirements, shape user experiences, generate application components, and iteratively refine functionality and design.
+
+My projects include:
+
+- **Almond Knowledge Design:** A professional knowledge design and portfolio website showcasing my expertise, projects, and professional profile.
+- **LinkedIn Insights:** An application exploring and analysing LinkedIn-related content and insights.
+- **Contract Career Compass:** An application supporting contract career exploration and opportunities.
+- **Sky High Models:** An independent web application developed as part of my experimentation with AI-assisted application development.
+- **Deal Compass:** An application focused on deal-related information and analysis.
+- **Insight Layout Maker:** An application for creating and structuring information layouts.
+- **Term Sheet Negotiator:** A prototype for analysing seed investment terms and calculating post-money valuation, investor equity, and founder ownership.
+
+These projects demonstrate my ability to translate ideas and requirements into working application concepts, use AI-assisted development tools, refine generated solutions through iterative prompting, and explore practical applications of AI in different business contexts.
+
+My role has focused on application conception, requirements definition, prompt design, functional refinement, and user experience rather than traditional software engineering or manual implementation of the underlying code.
