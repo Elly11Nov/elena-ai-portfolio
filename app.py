@@ -350,7 +350,6 @@ def initialise_rag(knowledge_fingerprint):
 
     return chunks, embedding_model, embeddings
 
-
 def retrieve_context(question):
     """Retrieve the most relevant passages for the current question."""
 
@@ -365,6 +364,26 @@ def retrieve_context(question):
         embeddings,
         embedding_model,
         top_k=7
+    )
+
+    if not results:
+        return "No relevant passages were retrieved from the knowledge base."
+
+    passages = []
+    for number, result in enumerate(results, start=1):
+        passages.append(
+            f"Passage {number} (similarity: {result['score']:.3f}):\n"
+            f"{result['text']}"
+        )
+
+    context = "\n\n".join(passages)
+
+    st.write("### RAG diagnostic — Retrieved passages")
+    st.code(context)
+
+    return context
+
+       
     )
 
     if not results:
