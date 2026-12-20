@@ -382,7 +382,7 @@ def retrieve_context(question):
     st.write("### RAG diagnostic — Retrieved passages")
     st.code(context)
 
-    return context
+
 
   return context
 
