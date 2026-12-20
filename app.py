@@ -383,28 +383,6 @@ def retrieve_context(question):
 
     return context
 
-       
-    )
-
-    if not results:
-        return "No relevant passages were retrieved from the knowledge base."
-
-    passages = []
-    for number, result in enumerate(results, start=1):
-        passages.append(
-            f"Passage {number} (similarity: {result['score']:.3f}):\n"
-            f"{result['text']}"
-        )
-
-    context = "\n\n".join(passages)
-
-    st.write("### RAG diagnostic — Retrieved passages")
-    st.code(context)
-
-
-
-  return context
-
 
 # =========================================================
 # 4. GEMINI CLIENT - CACHED RESOURCE
