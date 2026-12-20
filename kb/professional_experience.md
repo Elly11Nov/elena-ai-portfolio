@@ -336,9 +336,22 @@ Following a serious illness in the family and subsequent bereavement, Elena took
 
 During this period, she also pursued professional development, obtaining the CPRE Foundation Level certification in Requirements Engineering (IREB) in 2025 and completing an xMBA in Applied AI in 2026.
 
-## Artificial Intelligence, LLMs and Applied AI Experience
+## Artificial Intelligence, LLMs, AI projects and Applied AI Experience
 
-My experience with artificial intelligence spans professional exposure to AI-powered software platforms, applied AI education and the development of personal AI applications.
+## Artificial Intelligence, LLMs, AI Projects and Applied AI Experience
+
+Elena's experience with artificial intelligence spans three areas: professional exposure to AI-powered software platforms, applied AI education, and the design and development of personal AI applications.
+
+Her AI experience includes:
+
+1. **Professional experience with AI-powered technology:** At Spitch, she worked on developer documentation for CodyFi and VeryFi, AI-powered speech recognition and speaker-verification platforms. At Expert System (now expert.ai), she documented semantic software solutions and NLP-related technologies.
+
+2. **Personal AI application projects:** She designed and developed two independent AI applications: Digital Twin and Elena AI Portfolio. The latter incorporates Retrieval-Augmented Generation (RAG), a structured Markdown knowledge base, semantic embeddings and Gemini API integration.
+
+3. **Applied AI education and experimentation:** She completed an xMBA in Applied AI in 2026, focusing on practical AI applications, LLMs, prompt engineering and AI-enabled workflows.
+
+Her contribution has focused on technical documentation, knowledge architecture, application development and the practical integration of AI technologies, rather than training or developing foundation models.
+
 
 **Spitch — AI-powered speech technology**
 
