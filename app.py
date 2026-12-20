@@ -765,9 +765,6 @@ if user_prompt:
             with st.spinner("Searching Elena's knowledge base..."):
                 retrieved_context = retrieve_context(user_prompt)
 
-            with st.expander("RAG diagnostic — retrieved passages"):
-                st.text(retrieved_context)
-
             answer = st.write_stream(
                 stream_gemini_response(
                     client,
