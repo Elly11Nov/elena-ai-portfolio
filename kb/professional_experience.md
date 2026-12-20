@@ -111,7 +111,7 @@ Worked on the NAVIFY clinical platform and associated website and developer docu
 January 2019 – March 2019
 
 - Maintained and updated the ARM Software Integrator Manual (SIM) and Technical Reference Manual (TRM).
-- Collaborated with hardware and software engineers to gather and verify technical information.
+- Collaborated with software engineers to gather and verify technical information.
 - Interviewed subject-matter experts to clarify technical content.
 - Tracked and reported documentation progress through Jira.
 - Worked within an Agile/Scrum environment using DITA CMS / IXIASOFT CCMS, Jira and Confluence.
