@@ -377,7 +377,14 @@ def retrieve_context(question):
             f"{result['text']}"
         )
 
-    return "\n\n".join(passages)
+    context = "\n\n".join(passages)
+
+    st.write("### RAG diagnostic — Retrieved passages")
+    st.code(context)
+
+    return context
+
+  return context
 
 
 # =========================================================
