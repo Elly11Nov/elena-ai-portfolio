@@ -760,7 +760,7 @@ if user_prompt:
         start_time = time.perf_counter()
 
         try:
-    try:
+
 
         client = get_gemini_client()
 
