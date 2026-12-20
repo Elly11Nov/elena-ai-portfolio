@@ -773,7 +773,7 @@ if user_prompt:
             st.text(retrieved_context)
 
         # Stream response progressively.
-        answer = st.write_stream(
+       if answer = st.write_stream(
             stream_gemini_response(
                 client,
                 st.session_state.messages,
