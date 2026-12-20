@@ -327,6 +327,11 @@ Documentation development for Cogito Connected for SharePoint, a semantic soluti
 
 **Technologies and tools:** FrameMaker, XML, DITA.
 
+### ADP HR Solutions — Software Documentation
+**Organisation:** ADP HR, Bristo, UK  
+**Period:** March 2014 – June 2014  
+**Role:** Technical Writer
+
 ## 3. Enterprise Platforms, Knowledge Management and Information Design
 
 ### Amadeus — Selling Platform Classic Documentation
