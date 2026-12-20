@@ -34,8 +34,11 @@ Enterprise software documentation focused on ACLI and related product workflows.
 - Improved content organisation and navigation.
 - Knowledge-base content and documentation improvements.
 
+**Technologies and tools:**  Jira, Confluence. Agile/Scrum environment.
+
+
 ### European Parliament — IT Service Catalogue Redesign
-**Organisation:** European Parliament, Brussels  
+**Organisation:** European Parliament, Luxembourg
 **Period:** March 2021 – December 2021  
 **Role:** Business Analyst / Technical Writer  
 **Domain:** Enterprise IT and public sector
@@ -76,6 +79,8 @@ Business and technical requirements documentation for cloud-based solutions.
 - Business and technical requirements.
 - Structured technical specifications.
 - Requirements documentation supporting engineering handover.
+  
+**Technologies and tools:**  Jira, Confluence. Agile/Scrum environment, AWS, Google docs.
 
 ### Deutsche Bank — Infrastructure and Operational Process Analysis
 **Organisation:** Deutsche Bank, Germany  
@@ -130,7 +135,7 @@ NAVIFY clinical platform and its associated website and developer documentation.
 - Tooltips, contextual help and interface text.
 - Structured technical documentation based on architecture and sequence diagrams.
 
-**Technologies and tools:** Jira, AWS, WordPress, Stoplight.
+**Technologies and tools:** Jira,Confluence, AWS, WordPress, Stoplight.
 
 ### ARM — Software Integrator and Technical Reference Manuals
 **Organisation:** ARM, Cambridge, United Kingdom  
@@ -153,7 +158,7 @@ Maintenance and development of technical reference documentation for ARM softwar
 - Updated Technical Reference Manual.
 - Verified technical content based on engineering input.
 
-**Technologies and tools:** DITA CMS / IXIASOFT CCMS, Jira, Confluence. Agile/Scrum environment.
+**Technologies and tools:** DITA CMS / IXIASOFT CCMS, Jira, Confluence, Sharepoint, Agile/Scrum environment.
 
 ### VULOG — Documentation Architecture and Developer Documentation
 **Organisation:** VULOG, Nice, France  
@@ -189,7 +194,7 @@ Establishment of a structured documentation environment and developer documentat
 - Administration guides and user documentation.
 - Web content, mock-ups, wireframes and UX text.
 
-**Technologies and tools:** Swagger, REST APIs, XML, Help & Manual CMS, Agile/Scrum.
+**Technologies and tools:** Swagger, REST APIs, XML, Madcap Flare CMS, Agile/Scrum.
 
 ### World Programming — SAS Language Reference Documentation
 **Organisation:** World Programming, Romsey, United Kingdom  
@@ -213,7 +218,7 @@ Development and maintenance of technical reference documentation for software ba
 - Tested and verified function descriptions.
 - Software defect reports supporting documentation accuracy.
 
-**Technologies and tools:** SAS language, Workbench, Bugzilla, Git, Markdown, Docs-as-Code.
+**Technologies and tools:** SAS language, Workbench, Bugzilla, Git, Jekyll, Jenkins, Markdown, Docs-as-Code.
 
 ### Spitch — CodyFi and VeryFi Documentation Suite
 **Organisation:** Spitch, Zurich, Switzerland  
@@ -297,7 +302,7 @@ Policy Framework project supporting the development of the IT infrastructure hub
 - Technical specifications.
 - Reviewed and updated SOPs.
 
-**Technologies and tools:** Microsoft Word, Pivot Charts.
+**Technologies and tools:** Microsoft Word, Google docs, Pivot Charts.
 
 ### Expert System — Semantic Software Documentation
 **Organisation:** Expert System (now expert.ai), Modena, Italy  
@@ -325,10 +330,10 @@ Documentation development for Cogito Connected for SharePoint, a semantic soluti
 - Documentation workflow.
 - Website content and training materials.
 
-**Technologies and tools:** FrameMaker, XML, DITA.
+**Technologies and tools:** XML, DITA, Sharepoint, Cogito technology, Knowledge Graph (Sensigrafo).
 
 ### ADP HR Solutions — Software Documentation
-**Organisation:** ADP HR, Bristo, UK  
+**Organisation:** ADP HR, Bristol, UK  
 **Period:** March 2014 – June 2014  
 **Role:** Technical Writer
 
@@ -415,7 +420,7 @@ A targeted documentation initiative aimed at reducing recurring customer support
 - Worked with the Technical Support team to ensure the documentation addressed real customer needs and recurring queries.
 - Achieved a 40% reduction in support tickets through this initiative.
 
-**Technologies and tools:** MadCap Flare, Vasont, XMetaL, Acrolinx, XML, DITA, Agile.
+**Technologies and tools:** MadCap Flare, Vasont, XMetaL, Acrolinx, XML, DITA, Jira, Confluence, Agile.
 
 ### Innovation Insurer — Insurance Software Documentation
 **Organisation:** Innovation, United Kingdom  
@@ -467,7 +472,7 @@ Content management and localisation for the Nokia Music Store in Spain.
 - Managed music catalogue and associated digital assets.
 - Content management and localisation documentation.
 
-**Technologies and tools:** HTML, XML, Regex, Dreamweaver, Fireworks.
+**Technologies and tools:** HTML, XML, Regex (Regular Expressions), Dreamweaver, Fireworks.
 
 ## 4. Healthcare IT, Software Support and Infrastructure Projects
 
@@ -523,7 +528,8 @@ REMAS was an environmental project demonstrating the benefits of Environmental M
 - Localised information and communication materials.
 - Documentation for dissemination across Europe.
 - Educational materials.
-
+**Technologies and tools:** MS Office, HTML.
+  
 ### IT Harmonisation Project
 **Organisation:** Environment Agency, United Kingdom  
 **Period:** September 1998 – September 2000  
