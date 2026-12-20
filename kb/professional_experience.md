@@ -335,3 +335,28 @@ September 1998 – September 2000
 Following a serious illness in the family and subsequent bereavement, Elena took a career break to attend to family matters and personal responsibilities.
 
 During this period, she also pursued professional development, obtaining the CPRE Foundation Level certification in Requirements Engineering (IREB) in 2025 and completing an xMBA in Applied AI in 2026.
+
+## Artificial Intelligence, LLMs and Applied AI Experience
+
+My experience with artificial intelligence spans professional exposure to AI-powered software platforms, applied AI education and the development of personal AI applications.
+
+**Spitch — AI-powered speech technology**
+
+As Senior Technical Writer and Documentation Lead, I worked on the CodyFi and VeryFi platforms, which incorporated AI-powered speech recognition and speaker verification. My contribution included developer documentation for REST APIs, SDKs and enterprise integrations. This provided direct professional exposure to the technical requirements of AI-powered software products and their integration into enterprise environments.
+
+**Expert System (now expert.ai) — Semantic and NLP technology**
+
+As Technical Writer and Documentation Manager, I delivered documentation for semantic software solutions, including Cogito Connected for SharePoint and related semantic tools. My work involved explaining complex semantic technology and its functionality to technical and business users. My contribution was in technical documentation and knowledge transfer, rather than developing the underlying semantic technology.
+
+**Applied AI education**
+
+I completed an xMBA in Applied AI in 2026, focusing on practical applications of artificial intelligence, large language models, prompt engineering and AI-enabled workflows in business and technology environments.
+
+**Personal AI application development**
+
+I have applied this knowledge through two independent AI portfolio projects:
+
+- **Digital Twin:** An interactive AI-powered professional portfolio developed using Python, Streamlit and Google's Gemini API, with Google NotebookLM supporting knowledge preparation.
+- **Elena AI Portfolio:** A separate conversational AI application developed using Python, Streamlit and Gemini API, incorporating Retrieval-Augmented Generation (RAG) to retrieve contextual information from a structured Markdown knowledge base.
+
+These projects have involved AI-assisted application development, prompt engineering, knowledge-base design, LLM integration and experimentation with retrieval-based information delivery.
