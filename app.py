@@ -314,8 +314,22 @@ AUTHORISED PERSONALITY PROFILE:
 # =========================================================
 
 @st.cache_resource(show_spinner=False)
-def initialise_rag():
-    """Load all Markdown knowledge files and build their embedding index."""
+def get_knowledge_fingerprint(knowledge_path):
+    """Create a fingerprint of all Markdown knowledge files."""
+
+    path = Path(knowledge_path)
+    hasher = hashlib.sha256()
+
+    for file_path in sorted(path.glob("*.md")):
+        hasher.update(file_path.name.encode("utf-8"))
+        hasher.update(file_path.read_bytes())
+
+    return hasher.hexdigest()
+
+
+@st.cache_resource(show_spinner=False)
+def initialise_rag(knowledge_fingerprint):
+    """Load Markdown files and build the embedding index."""
 
     knowledge_path = Path(__file__).parent / "kb"
     chunks = load_knowledge(knowledge_path)
@@ -332,14 +346,17 @@ def initialise_rag():
 def retrieve_context(question):
     """Retrieve the most relevant passages for the current question."""
 
-    chunks, embedding_model, embeddings = initialise_rag()
+    knowledge_path = Path(__file__).parent / "kb"
+    fingerprint = get_knowledge_fingerprint(knowledge_path)
+
+    chunks, embedding_model, embeddings = initialise_rag(fingerprint)
 
     results = retrieve_relevant_chunks(
         question,
         chunks,
         embeddings,
         embedding_model,
-        top_k=8
+        top_k=7
     )
 
     if not results:
