@@ -65,12 +65,11 @@ def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
                 headings.append(
                     (heading_level, heading_text)
                 )
-
             if not stripped_line:
                 continue
 
             heading_context = "\n".join(
-                heading for level, heading in headings
+                heading[1] for heading in headings
             )
 
             content = (
