@@ -56,20 +56,22 @@ def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
                 )
 
                 heading_text = stripped_line[heading_level:].strip()
+
+                # Remove headings at the same or deeper level.
                 headings = [
                     item for item in headings
                     if item[0] < heading_level
                 ]
 
+                # Add the current heading once.
                 headings.append(
                     (heading_level, heading_text)
                 )
-                headings.append(
-                    (heading_level, heading_text)
-                )
+
             if not stripped_line:
                 continue
 
+            # Include the full heading hierarchy as context.
             heading_context = "\n".join(
                 heading[1] for heading in headings
             )
@@ -80,6 +82,7 @@ def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
                 else stripped_line
             )
 
+            # Split content into manageable chunks.
             if len(current_chunk) + len(content) + 2 > chunk_size:
                 if current_chunk:
                     chunks.append(current_chunk)
@@ -104,8 +107,6 @@ def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
     return chunks
 
 
-
-
 def build_knowledge_index(chunks, model):
     """Convert every knowledge chunk into an embedding."""
 
@@ -123,9 +124,9 @@ def retrieve_relevant_chunks(
     chunks,
     embeddings,
     model,
-    top_k=4
+    top_k=10
 ):
-    """Find the knowledge chunks most relevant to a question."""
+    """Find the most relevant knowledge chunks."""
 
     if not question.strip():
         return []
