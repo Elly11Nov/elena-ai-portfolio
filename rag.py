@@ -56,12 +56,14 @@ def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
                 )
 
                 heading_text = stripped_line[heading_level:].strip()
-
                 headings = [
-                    heading for level, heading in headings
-                    if level < heading_level
+                    item for item in headings
+                    if item[0] < heading_level
                 ]
 
+                headings.append(
+                    (heading_level, heading_text)
+                )
                 headings.append(
                     (heading_level, heading_text)
                 )
