@@ -334,7 +334,7 @@ AUTHORISED PERSONALITY PROFILE:
 # 3A. RAG KNOWLEDGE BASE - CACHED RESOURCE
 # =========================================================
 
-@st.cache_resource(show_spinner=False)
+
 def get_knowledge_fingerprint(knowledge_path):
     """Create a fingerprint of all Markdown knowledge files."""
 
