@@ -386,6 +386,7 @@ Documentation for Amadeus Selling Platform Classic, an enterprise reservation pl
 **Project context**
 
 Work across enterprise SaaS documentation, technical support knowledge management and the development of a commercial e-commerce website.
+
 **Technical documentation and knowledge management**
 - Produced highly technical documentation for Symantec's enterprise SaaS offerings in collaboration with software engineers.
 - Created, designed and implemented a knowledge base for the technical support team, analysing user-assistance outputs to establish its content and structure.
