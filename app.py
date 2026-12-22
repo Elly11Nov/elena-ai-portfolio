@@ -388,9 +388,9 @@ def retrieve_context(question):
             f"Passage {number} (similarity: {result['score']:.3f}):\n"
             f"{result['text']}"
         )
-
+        
     context = "\n\n".join(passages)
-
+    print("RETRIEVED CONTEXT:\n", context)
     return context
 
 
