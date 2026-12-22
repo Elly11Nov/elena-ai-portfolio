@@ -840,11 +840,13 @@ if user_prompt:
                 )
             else:
                 st.warning("The AI returned an empty response. Please try again.")
+                
+        except Exception:
+            import traceback
+            st.error("Application error — full traceback:")
+            st.code(traceback.format_exc(), language="text")
 
-        except Exception as e:
-            st.error("Gemini API error:")
-            st.write(f"Error type: {type(e).__name__}")
-            st.code(str(e), language="text")
+
 
             if st.session_state.messages and st.session_state.messages[-1].get("role") == "user":
                 st.session_state.messages.pop()
