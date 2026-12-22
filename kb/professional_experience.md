@@ -240,6 +240,12 @@ Worked across enterprise SaaS documentation, knowledge management and the develo
 - Developed and improved documentation authoring processes, working within Agile delivery environments and established authoring standards.
 - Participated in a team of Senior Information Developers planning and successfully migrating corporate documentation from MadCap Flare to the Vasont content management system.
 - Managed documentation localisation projects.
+- 
+**Business products — Symantec Hosted Services (formerly MessageLabs)**
+- Email Anti-Virus
+- Email Anti-Spam
+- Email Image Control
+- Email Content Control
 
 **Commercial e-commerce website — UX and interface content**
 - Worked as a Technical Writer within the development team for a commercial e-commerce website.
