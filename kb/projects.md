@@ -386,6 +386,19 @@ Documentation for Amadeus Selling Platform Classic, an enterprise reservation pl
 **Project context**
 
 Work across enterprise SaaS documentation, technical support knowledge management and the development of a commercial e-commerce website.
+**Technical documentation and knowledge management**
+- Produced highly technical documentation for Symantec's enterprise SaaS offerings in collaboration with software engineers.
+- Created, designed and implemented a knowledge base for the technical support team, analysing user-assistance outputs to establish its content and structure.
+- Designed, created and maintained a dedicated Wiki sub-portal for technical support staff; acted as Wiki administrator.
+- Developed and improved documentation authoring processes, working within Agile delivery environments and established authoring standards.
+- Participated in a team of Senior Information Developers planning and successfully migrating corporate documentation from MadCap Flare to the Vasont content management system.
+- Managed documentation localisation projects.
+  
+**Business products — Symantec Hosted Services (formerly MessageLabs)**
+- Email Anti-Virus
+- Email Anti-Spam
+- Email Image Control
+- Email Content Control
 
 **My contribution — Enterprise SaaS and knowledge management**
 - Produced highly technical documentation for Symantec's enterprise SaaS offerings in collaboration with software engineers.
