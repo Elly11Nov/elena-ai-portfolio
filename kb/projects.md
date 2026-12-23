@@ -16,6 +16,15 @@ It provides project-level detail about the business and technical context, my re
 
 Enterprise software documentation focused on ACLI and related product workflows. The work involved improving the structure, organisation, usability and maintainability of product documentation.
 
+**Products**
+- BigPicture
+- Bitbucket CLI
+- Dashboard Hub
+- Dashboard for Data Center
+- Comala
+- JSU (Jira Suite Utilities)
+- Configuration Manager
+
 **My contribution**
 - Owned and prioritised the ACLI documentation backlog.
 - Refined user stories and acceptance criteria with Product and Engineering.
@@ -230,6 +239,10 @@ Development and maintenance of technical reference documentation for software ba
 
 Design and creation of the complete documentation suite for Spitch CodyFi and Spitch VeryFi, software products for speech recognition and speaker verification.
 
+**Products**
+- Spitch CodyFi — speech recognition.
+- Spitch VeryFi — speaker verification.
+
 **My contribution**
 - Designed and created the complete technical documentation suite.
 - Established the documentation structure and applied a topic-based approach to organising technical content.
@@ -314,6 +327,12 @@ Policy Framework project supporting the development of the IT infrastructure hub
 
 Documentation development for Cogito Connected for SharePoint, a semantic solution for SharePoint, and the Sensigrafo, Test Bench and Dbgrafo semantic tools.
 
+**Products and solutions**
+- Cogito Connected for SharePoint — semantic solution for SharePoint.
+- Sensigrafo — semantic tool.
+- Test Bench — semantic tool.
+- Dbgrafo — semantic tool.
+
 **My contribution**
 - Designed and created documentation suites for the products.
 - Worked closely with engineers to establish documentation requirements and coordinate publication.
@@ -348,6 +367,12 @@ Documentation development for Cogito Connected for SharePoint, a semantic soluti
 **Project context**
 
 Documentation for Amadeus Selling Platform Classic, an enterprise reservation platform covering hotels, car rental and major European railway services.
+
+**Products and services**
+- Hotels Plus
+- Car rental
+- Cruise
+- Major European railway services
 
 **My contribution**
 - Held responsibility for the end-to-end development, maintenance and publication of online Help and PDF documentation.
@@ -395,11 +420,13 @@ Work across enterprise SaaS documentation, technical support knowledge managemen
 - Participated in a team of Senior Information Developers planning and successfully migrating corporate documentation from MadCap Flare to the Vasont content management system.
 - Managed documentation localisation projects.
   
-**Business products — Symantec Hosted Services (formerly MessageLabs)**
-- Email Anti-Virus
-- Email Anti-Spam
-- Email Image Control
-- Email Content Control
+**Products and services**
+- Symantec Hosted Services (formerly MessageLabs)
+  - Email Anti-Virus
+  - Email Anti-Spam
+  - Email Image Control
+  - Email Content Control
+- ClientNet — customer portal, including the Track and Trace tool.
 
 **My contribution — Enterprise SaaS and knowledge management**
 - Produced highly technical documentation for Symantec's enterprise SaaS offerings in collaboration with software engineers.
