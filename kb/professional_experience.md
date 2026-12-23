@@ -155,6 +155,7 @@ Worked as part of a team developing and maintaining technical reference document
 - Identified and reported software defects through Bugzilla.
 - Used Git for version control and publication.
 - Supported the documentation lifecycle through a Docs-as-Code workflow.
+- Used oXygen XML Editor for XML authoring and editing.
 
 ### Spitch — Zurich, Switzerland
 **Senior Technical Writer / Documentation Lead | Contract**  
@@ -270,8 +271,9 @@ Worked across enterprise SaaS documentation, knowledge management and the develo
 - Created, designed and implemented a knowledge base for the technical support team, analysing user-assistance outputs to establish its content and structure.
 - Designed, created and maintained a dedicated Wiki sub-portal for technical support staff; acted as Wiki administrator.
 - Developed and improved documentation authoring processes, working within Agile delivery environments and established authoring standards.
-- Participated in a team of Senior Information Developers planning and successfully migrating corporate documentation from MadCap Flare to the Vasont content management system.
+- Participated in a team of Senior Information Developers planning and successfully migrating corporate documentation from  MadCap Flare to the Vasont content management system.
 - Managed documentation localisation projects.
+- Used XMetaL for XML authoring and editing of technical documentation.
   
 **Business products — Symantec Hosted Services (formerly MessageLabs)**
 - Email Anti-Virus
