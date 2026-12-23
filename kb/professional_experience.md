@@ -305,7 +305,7 @@ Worked on Innovation Insurer, a complex Java-based insurance application incorpo
 
 - Developed technical reference documentation for developers, covering APIs based on Java, JavaScript and XML.
 - Created user guides for ancillary applications, including Business Tools.
-- Converted technical specifications into operational procedures (SOPs).
+- Developed operational procedures and SOPs based on technical specifications.
 - Created document templates with appropriate styles for different document types, establishing consistency across the documentation.
 
 
