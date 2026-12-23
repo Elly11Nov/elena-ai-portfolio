@@ -42,6 +42,15 @@ March 2022 – August 2024
 
 Worked with Product and Engineering teams on enterprise software documentation, with a focus on ACLI and related product workflows.
 
+**Products**
+- BigPicture
+- Bitbucket CLI
+- Dashboard Hub
+- Dashboard for Data Center
+- Comala
+- JSU (Jira Suite Utilities)
+- Configuration Manager
+
 - Owned and prioritised the ACLI documentation backlog.
 - Refined user stories and acceptance criteria in collaboration with Product and Engineering.
 - Analysed software functionality and worked with developers to clarify authentication and integration requirements.
@@ -161,6 +170,16 @@ Worked on documentation for Spitch CodyFi and VeryFi, speech recognition and spe
 - Worked closely with subject-matter experts to understand the products and translate technical information into clear, structured documentation.
 - Integrated documentation into the engineering workflow using a Docs-as-Code approach.
 - Worked in an Agile environment, collaborating with engineering stakeholders throughout the documentation process.
+- 
+**Products**
+- CodyFi
+- VeryFi
+
+**Documentation scope**
+- REST APIs and SDKs
+- Deployment guides
+- Toolkit guides
+- Configuration documentation
 
 ### Philip Morris — Neuchâtel, Switzerland
 **Technical / Regulatory Writer | Contract**  
@@ -197,15 +216,28 @@ August 2014 – September 2015
 - Established the documentation repository and designed the documentation workflow.
 - Wrote and edited content for the company website.
 - Created training materials.
+
+  **Products / Platforms**
+- Cogito Connected for SharePoint
+- Sensigrafo
+- Test Bench
+- Dbgrafo
+  
 ### ADP HR Solutions — Bristol, United Kingdom
 - Framemaker, XML
+- 
 ### Amadeus — Nice, France
 **Senior Technical Writer / Technical Writer**  
 October 2011 – February 2014
 
 Worked as part of a large, international Technical Publications team responsible for the documentation of Amadeus Selling Platform Classic, an enterprise reservation platform covering hotels, car rental and major European railway services.
-
 Held responsibility for end-to-end development, maintenance and publication of online Help and PDF documentation, while managing and mentoring a team of four technical writers based in Antwerp and coordinating with the localisation team.
+**Product / Platform**
+- Amadeus Selling Platform Classic
+  - Hotels Plus
+  - Car rental
+  - Cruise
+  - Major European railway services
 
 **Documentation development and publication**
 - Single-handedly maintained and published online Help and PDF documentation for Amadeus Selling Platform Classic.
@@ -240,7 +272,7 @@ Worked across enterprise SaaS documentation, knowledge management and the develo
 - Developed and improved documentation authoring processes, working within Agile delivery environments and established authoring standards.
 - Participated in a team of Senior Information Developers planning and successfully migrating corporate documentation from MadCap Flare to the Vasont content management system.
 - Managed documentation localisation projects.
-- 
+  
 **Business products — Symantec Hosted Services (formerly MessageLabs)**
 - Email Anti-Virus
 - Email Anti-Spam
@@ -276,6 +308,8 @@ Worked on Innovation Insurer, a complex Java-based insurance application incorpo
 - Converted technical specifications produced by software architects into operational procedures (SOPs).
 - Created document templates with appropriate styles for different document types, establishing consistency across the documentation.
 - Organised and structured the documentation repository in SharePoint.
+
+**Business products — Innovation insurer,a Java-based application**
 
 ### Nokia — United Kingdom
 **HTML Editor | Contract**  
