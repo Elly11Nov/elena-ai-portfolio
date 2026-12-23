@@ -476,7 +476,6 @@ Technical documentation for Innovation Insurer, a complex Java-based insurance a
 **My contribution**
 - Developed technical reference documentation for developers, covering APIs based on Java, JavaScript and XML.
 - Created user guides for ancillary applications, including Business Tools.
-- Converted technical specifications produced by software architects into operational procedures (SOPs).
 - Created document templates with appropriate styles for different document types, establishing consistency across the documentation.
 - Organised and structured the documentation repository in SharePoint.
 
@@ -486,7 +485,6 @@ Technical documentation for Innovation Insurer, a complex Java-based insurance a
 - User guides for ancillary applications.
 - Operational procedures.
 - Document templates.
-- Structured SharePoint documentation repository.
 
 **Technologies and tools:** Java, JavaScript, XML, SharePoint.
 
