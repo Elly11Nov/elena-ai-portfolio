@@ -132,7 +132,7 @@ March 2018 – February 2019
 Led documentation activities and worked on documentation architecture and developer documentation for mobility technology.
 
 - Defined and established the company's documentation structure, format and writing standards in collaboration with Development and Support.
-- Lead the creation of REST API documentation.
+- Created REST API documentation.
 - Designed and implemented a structured, XML-based documentation ecosystem.
 - Led the migration of documentation to a Content Management System using MadCap Flare CMS.
 - Created and launched an online Help environment.
