@@ -1,20 +1,137 @@
-
 from pathlib import Path
 import re
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-# Embedding model: keep the same model used by the existing application.
+
+# =========================================================
+# 1. CONFIGURATION
+# =========================================================
+
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
-# Target size for each knowledge chunk.
 CHUNK_SIZE = 1600
 
 
+# Employer names and recognised variations.
+# These are used for direct employer-specific retrieval.
+
+EMPLOYER_ALIASES = {
+    "Symantec": [
+        "symantec",
+        "messagelabs"
+    ],
+    "ARM": [
+        "arm"
+    ],
+    "Expert System": [
+        "expert system",
+        "expert.ai",
+        "expert ai"
+    ],
+    "ADP HR Solutions": [
+        "adp hr solutions",
+        "adp"
+    ],
+    "Amadeus": [
+        "amadeus"
+    ],
+    "VULOG": [
+        "vulog"
+    ],
+    "Appfire": [
+        "appfire",
+        "appfire technologies"
+    ],
+    "Spitch": [
+        "spitch"
+    ],
+    "World Programming": [
+        "world programming"
+    ],
+    "Novartis": [
+        "novartis"
+    ],
+    "Roche": [
+        "roche"
+    ],
+    "European Parliament": [
+        "european parliament"
+    ],
+    "Deutsche Bank": [
+        "deutsche bank"
+    ],
+    "Philip Morris": [
+        "philip morris"
+    ],
+    "Innovation": [
+        "innovation uk"
+    ],
+    "Nokia": [
+        "nokia"
+    ],
+    "GE Healthcare": [
+        "ge healthcare"
+    ],
+    "Environment Agency": [
+        "environment agency"
+    ],
+    "PTC": [
+        "ptc"
+    ]
+}
+
+
+def normalise_text(text):
+    """Normalise text for reliable name matching."""
+
+    text = text.lower()
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return " ".join(text.split())
+
+
+def identify_employer(text):
+    """Identify an employer mentioned in a heading or question."""
+
+    normalised = normalise_text(text)
+
+    # Check longer names first to avoid matching a shorter
+    # alias when a more specific employer name is available.
+    aliases = []
+
+    for employer, names in EMPLOYER_ALIASES.items():
+        for name in names:
+            aliases.append((employer, normalise_text(name)))
+
+    aliases.sort(
+        key=lambda item: len(item[1]),
+        reverse=True
+    )
+
+    for employer, alias in aliases:
+
+        if not alias:
+            continue
+
+        if re.search(
+            r"(?<!\w)" + re.escape(alias) + r"(?!\w)",
+            normalised
+        ):
+            return employer
+
+    return None
+
+
+# =========================================================
+# 2. LOAD KNOWLEDGE AND CREATE EMPLOYER-AWARE CHUNKS
+# =========================================================
+
 def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
     """
-    Load Markdown knowledge files and create chunks based on
-    their sections, retaining the heading hierarchy.
+    Load Markdown knowledge files.
+
+    Preserve heading hierarchy and employer identity
+    in every generated chunk.
     """
 
     path = Path(source_path)
@@ -43,75 +160,92 @@ def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
         ).splitlines()
 
         headings = []
-        section_content = []
+        section_lines = []
+        current_employer = None
 
         def save_section():
-            """Split the current section into manageable chunks."""
+            """Save the current section as employer-aware chunks."""
 
-            if not section_content:
+            if not section_lines:
                 return
 
             heading_context = "\n".join(
-                heading[1] for heading in headings
+                f"{'#' * level} {heading}"
+                for level, heading in headings
             )
 
-            section_text = "\n".join(section_content).strip()
+            employer_label = (
+                current_employer
+                if current_employer
+                else "Not specified"
+            )
 
-            if not section_text:
-                return
-
-            full_text = (
+            prefix = (
                 f"Source: {file_path.name}\n"
-                f"{heading_context}\n\n"
-                f"{section_text}"
+                f"Employer: {employer_label}\n"
             )
 
-            paragraphs = full_text.split("\n\n")
-            current_chunk = ""
+            if heading_context:
+                prefix += heading_context + "\n"
 
-            for paragraph in paragraphs:
+            current_chunk = prefix
 
-                paragraph = paragraph.strip()
+            for line in section_lines:
 
-                if not paragraph:
+                line = line.strip()
+
+                if not line:
                     continue
 
+                proposed_chunk = (
+                    current_chunk + "\n" + line
+                )
+
                 if (
-                    current_chunk
-                    and len(current_chunk) + len(paragraph) + 2
-                    > chunk_size
+                    len(proposed_chunk) > chunk_size
+                    and current_chunk != prefix
                 ):
-                    chunks.append(current_chunk)
-                    current_chunk = paragraph
+                    chunks.append(current_chunk.strip())
+
+                    current_chunk = prefix + "\n" + line
 
                 else:
-                    current_chunk = (
-                        current_chunk + "\n\n" + paragraph
-                        if current_chunk
-                        else paragraph
-                    )
+                    current_chunk = proposed_chunk
 
-            if current_chunk:
-                chunks.append(current_chunk)
+                # Handle an individual line longer than the
+                # chunk size without losing its content.
+                if len(current_chunk) > chunk_size * 2:
+                    chunks.append(current_chunk.strip())
+                    current_chunk = prefix
+
+            if current_chunk.strip() != prefix.strip():
+                chunks.append(current_chunk.strip())
 
         for line in lines:
 
             stripped_line = line.strip()
 
-            # Detect Markdown headings.
-            match = re.match(r"^(#{1,6})\s+(.+)$", stripped_line)
+            heading_match = re.match(
+                r"^(#{1,6})\s+(.+)$",
+                stripped_line
+            )
 
-            if match:
+            if heading_match:
 
-                # Save the content under the previous heading.
+                # Save the content belonging to the previous
+                # heading before moving to the next section.
                 save_section()
-                section_content = []
+                section_lines = []
 
-                heading_level = len(match.group(1))
-                heading_text = match.group(2).strip()
+                heading_level = len(
+                    heading_match.group(1)
+                )
 
-                # Keep parent headings and replace headings
-                # at the same or deeper level.
+                heading_text = (
+                    heading_match.group(2).strip()
+                )
+
+                # Remove headings at the same or deeper level.
                 headings = [
                     item for item in headings
                     if item[0] < heading_level
@@ -121,10 +255,24 @@ def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
                     (heading_level, heading_text)
                 )
 
-            elif stripped_line:
-                section_content.append(stripped_line)
+                # Identify the employer from the heading
+                # hierarchy, retaining the parent employer
+                # for headings underneath it.
+                heading_text_all = " ".join(
+                    item[1] for item in headings
+                )
 
-        # Save the final section in the file.
+                detected_employer = identify_employer(
+                    heading_text_all
+                )
+
+                if detected_employer:
+                    current_employer = detected_employer
+
+            elif stripped_line:
+                section_lines.append(stripped_line)
+
+        # Save the final section.
         save_section()
 
     if not chunks:
@@ -135,8 +283,12 @@ def load_knowledge(source_path, chunk_size=CHUNK_SIZE):
     return chunks
 
 
+# =========================================================
+# 3. BUILD SEMANTIC KNOWLEDGE INDEX
+# =========================================================
+
 def build_knowledge_index(chunks, model):
-    """Convert every knowledge chunk into an embedding."""
+    """Convert knowledge chunks into numerical embeddings."""
 
     embeddings = model.encode(
         chunks,
@@ -147,6 +299,10 @@ def build_knowledge_index(chunks, model):
     return embeddings
 
 
+# =========================================================
+# 4. RETRIEVE RELEVANT KNOWLEDGE
+# =========================================================
+
 def retrieve_relevant_chunks(
     question,
     chunks,
@@ -155,11 +311,19 @@ def retrieve_relevant_chunks(
     top_k=14
 ):
     """
-    Retrieve relevant knowledge while avoiding too many
-    repeated chunks from the same section.
+    Retrieve knowledge using two approaches:
+
+    1. Direct employer matching for questions naming a company.
+    2. Semantic similarity for general questions.
+
+    Employer-specific questions return all chunks associated
+    with that employer, regardless of their similarity score.
     """
 
-    if not question.strip() or len(chunks) == 0:
+    if not question or not question.strip():
+        return []
+
+    if len(chunks) == 0:
         return []
 
     question_embedding = model.encode(
@@ -183,71 +347,58 @@ def retrieve_relevant_chunks(
             "index": index
         })
 
-    # Rank all chunks by semantic similarity.
+    # -----------------------------------------------------
+    # A. Direct employer-specific retrieval
+    # -----------------------------------------------------
+
+    requested_employer = identify_employer(question)
+
+    if requested_employer:
+
+        employer_results = []
+
+        for item in candidates:
+
+            employer_match = re.search(
+                r"^Employer:\s*(.+)$",
+                item["text"],
+                flags=re.MULTILINE
+            )
+
+            if not employer_match:
+                continue
+
+            chunk_employer = employer_match.group(1).strip()
+
+            if chunk_employer == requested_employer:
+
+                employer_results.append(item)
+
+        if employer_results:
+
+            # Preserve the original knowledge-base order.
+            employer_results.sort(
+                key=lambda item: item["index"]
+            )
+
+            return [
+                {
+                    "text": item["text"],
+                    "score": item["score"]
+                }
+                for item in employer_results
+            ]
+
+    # -----------------------------------------------------
+    # B. Semantic retrieval for general questions
+    # -----------------------------------------------------
+
     candidates.sort(
         key=lambda item: item["score"],
         reverse=True
     )
 
-    # First, select the strongest chunk from each section.
-    selected = []
-    selected_indices = set()
-    section_counts = {}
-
-    candidate_pool = candidates[:max(top_k * 8, 40)]
-
-    for item in candidate_pool:
-
-        headings = [
-            line.strip()
-            for line in item["text"].splitlines()
-            if line.strip().startswith("#")
-        ]
-
-        section = headings[-1] if headings else "General"
-
-        if section_counts.get(section, 0) == 0:
-
-            selected.append(item)
-            selected_indices.add(item["index"])
-            section_counts[section] = 1
-
-            if len(selected) >= top_k:
-                break
-
-    # Then fill any remaining places with the next-best chunks,
-    # allowing a second chunk from a section where useful.
-    if len(selected) < top_k:
-
-        for item in candidate_pool:
-
-            if item["index"] in selected_indices:
-                continue
-
-            headings = [
-                line.strip()
-                for line in item["text"].splitlines()
-                if line.strip().startswith("#")
-            ]
-
-            section = headings[-1] if headings else "General"
-
-            if section_counts.get(section, 0) < 2:
-
-                selected.append(item)
-                selected_indices.add(item["index"])
-                section_counts[section] = (
-                    section_counts.get(section, 0) + 1
-                )
-
-            if len(selected) >= top_k:
-                break
-
-    # Return the selected chunks in relevance order.
-    selected.sort(
-        key=lambda item: item["score"],
-        reverse=True
-    )
+    selected = candidates[:top_k]
 
     return [
         {
@@ -256,5 +407,3 @@ def retrieve_relevant_chunks(
         }
         for item in selected
     ]
-
-
