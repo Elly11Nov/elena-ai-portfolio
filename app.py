@@ -379,7 +379,7 @@ def retrieve_context(question):
         chunks,
         embeddings,
         embedding_model,
-        top_k=7
+        top_k=14
     )
 
     if not results:
