@@ -117,6 +117,7 @@ def build_knowledge_index(chunks, model):
     return embeddings
 
 
+
 def retrieve_relevant_chunks(
     question,
     chunks,
@@ -124,32 +125,110 @@ def retrieve_relevant_chunks(
     model,
     top_k=10
 ):
-    """Find the most relevant knowledge chunks."""
+    """Retrieve relevant chunks using semantic and keyword matching."""
 
-    if not question.strip():
+    if not question.strip() or len(chunks) == 0:
         return []
 
-    if len(chunks) == 0:
-        return []
-
+    # 1. Semantic similarity
     question_embedding = model.encode(
         [question],
         convert_to_numpy=True,
         normalize_embeddings=True
     )[0]
 
-    # Compare the question with every stored knowledge chunk.
     similarities = np.dot(embeddings, question_embedding)
 
-    # Retrieve the highest-scoring chunks.
-    best_indexes = np.argsort(similarities)[::-1][:top_k]
+    # 2. Extract meaningful keywords from the question
+    stop_words = {
+        "what", "which", "where", "when", "who", "why", "how",
+        "does", "did", "has", "have", "had", "was", "were",
+        "is", "are", "the", "and", "or", "for", "with", "from",
+        "her", "his", "she", "he", "elena", "about", "tell",
+        "me", "experience", "used", "use", "any", "particular"
+    }
 
+    keywords = {
+        word.lower()
+        for word in re.findall(r"\b[\w.+-]+\b", question)
+        if len(word) > 1 and word.lower() not in stop_words
+    }
+
+    # 3. Score each chunk using semantic and keyword relevance
     results = []
 
-    for index in best_indexes:
+    for index, chunk in enumerate(chunks):
+        chunk_lower = chunk.lower()
+
+        matched_keywords = sum(
+            1 for keyword in keywords
+            if keyword in chunk_lower
+        )
+
+        keyword_score = (
+            matched_keywords / len(keywords)
+            if keywords else 0
+        )
+
+        semantic_score = float(similarities[index])
+
+        combined_score = (
+            0.75 * semantic_score
+            + 0.25 * keyword_score
+        )
+
         results.append({
-            "text": chunks[index],
-            "score": float(similarities[index])
+            "text": chunk,
+            "score": combined_score,
+            "semantic_score": semantic_score,
+            "keyword_score": keyword_score
         })
 
-    return results
+    # 4. Rank by combined relevance
+    results.sort(
+        key=lambda item: item["score"],
+        reverse=True
+    )
+
+    # 5. Diversify results to reduce repeated employer passages
+    selected = []
+    employer_counts = {}
+
+    employer_names = [
+        "symantec",
+        "arm",
+        "expert system",
+        "expert.ai",
+        "adp hr solutions",
+        "vulog",
+        "amadeus",
+        "appfire",
+        "spitch",
+        "world programming"
+    ]
+
+    for result in results:
+        text_lower = result["text"].lower()
+
+        employer = next(
+            (
+                name for name in employer_names
+                if name in text_lower
+            ),
+            "other"
+        )
+
+        # Allow no more than two chunks per employer.
+        if employer_counts.get(employer, 0) >= 2:
+            continue
+
+        selected.append(result)
+        employer_counts[employer] = (
+            employer_counts.get(employer, 0) + 1
+        )
+
+        if len(selected) >= top_k:
+            break
+
+    return selected
+
