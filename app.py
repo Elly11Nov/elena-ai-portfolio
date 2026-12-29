@@ -232,11 +232,6 @@ DETAILED PROFESSIONAL EXPERIENCE AND EVIDENCE:
 - For questions about a particular skill or technology, draw on
   examples from all relevant employers and roles represented
   in the retrieved knowledge.
-- When retrieved knowledge explicitly identifies a tool,
-  platform, CMS or authoring environment, name it in the
-  answer and attribute it to the correct employer.
-- Do not replace a specific tool name with a generic
-  description when the specific evidence is available.
 - For example, when discussing DITA/XML experience, consider
   the documented experience at Symantec, ARM, Expert System,
   ADP HR Solutions and VULOG, where relevant.
