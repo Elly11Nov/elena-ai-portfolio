@@ -1,9 +1,7 @@
-
 from pathlib import Path
-
+import re
 import numpy as np
 from sentence_transformers import SentenceTransformer
-
 
 # Embedding model: converts text into numerical representations.
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
