@@ -231,7 +231,7 @@ August 2014 – September 2015
 **Senior Technical Writer / Technical Writer**  
 October 2011 – February 2014
 
-Worked as part of a large, international Technical Publications team responsible for the documentation of Amadeus Selling Platform Classic, an enterprise reservation platform covering hotels, car rental and major European railway services.
+Worked as part of a large, international Technical Publications team responsible for the documentation of Amadeus Selling Platform Classic, an enterprise reservation platform covering hotels, car rental, cruises and major European railway services.
 Held responsibility for end-to-end development, maintenance and publication of online Help and PDF documentation, while managing and mentoring a team of four technical writers based in Antwerp and coordinating with the localisation team.
 **Product / Platform**
 - Amadeus Selling Platform Classic
