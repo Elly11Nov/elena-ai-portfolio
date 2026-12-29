@@ -183,7 +183,7 @@ Establishment of a structured documentation environment and developer documentat
 - Defined and established the company's documentation structure, format and writing standards in collaboration with Development and Support.
 - Drove the creation of REST API documentation.
 - Designed and implemented a structured, XML-based documentation ecosystem.
-- Led the migration of documentation to a Content Management System using Help & Manual CMS.
+- Led the migration of documentation to MadCap Flare Content Management System CMS.
 - Created and launched a functioning online Help environment.
 - Rewrote and restructured existing documentation.
 - Developed administration guides and user-facing documentation.
