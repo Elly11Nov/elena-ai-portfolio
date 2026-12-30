@@ -89,7 +89,6 @@ def normalise_text(text):
     text = re.sub(r"[^a-z0-9]+", " ", text)
     return " ".join(text.split())
 
-
 def identify_employer(text):
     """Identify an employer mentioned in a heading or question."""
 
@@ -118,9 +117,42 @@ def identify_employer(text):
             normalised
         ):
             return employer
-
     return None
 
+def identify_employers(text):
+    """Identify all employers mentioned in a question."""
+
+    normalised = normalise_text(text)
+
+    aliases = []
+
+    for employer, names in EMPLOYER_ALIASES.items():
+        for name in names:
+            aliases.append(
+                (employer, normalise_text(name))
+            )
+
+    # Check longer names first.
+    aliases.sort(
+        key=lambda item: len(item[1]),
+        reverse=True
+    )
+
+    found_employers = []
+
+    for employer, alias in aliases:
+
+        if not alias:
+            continue
+
+        if re.search(
+            r"(?<!\w)" + re.escape(alias) + r"(?!\w)",
+            normalised
+        ):
+            if employer not in found_employers:
+                found_employers.append(employer)
+
+    return found_employers
 
 # =========================================================
 # 2. LOAD KNOWLEDGE AND CREATE EMPLOYER-AWARE CHUNKS
@@ -351,9 +383,9 @@ def retrieve_relevant_chunks(
     # A. Direct employer-specific retrieval
     # -----------------------------------------------------
 
-    requested_employer = identify_employer(question)
+    requested_employers = identify_employers(question)
 
-    if requested_employer:
+    if requested_employers:
 
         employer_results = []
 
@@ -370,13 +402,11 @@ def retrieve_relevant_chunks(
 
             chunk_employer = employer_match.group(1).strip()
 
-            if chunk_employer == requested_employer:
-
+            if chunk_employer in requested_employers:
                 employer_results.append(item)
 
         if employer_results:
 
-            # Preserve the original knowledge-base order.
             employer_results.sort(
                 key=lambda item: item["index"]
             )
